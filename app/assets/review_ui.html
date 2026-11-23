@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Visual Annotation Review</title>
+  <style>
+    :root { color-scheme: light; font: 15px/1.45 system-ui, sans-serif; color: #17212b; background: #f3f5f7; }
+    body { margin: 0; }
+    header { background: #14283d; color: white; padding: 1rem 1.5rem; }
+    h1 { margin: 0; font-size: 1.25rem; }
+    main { padding: 1rem; display: grid; gap: 1rem; grid-template-columns: minmax(0, 1.7fr) minmax(330px, 1fr); }
+    section { background: white; border: 1px solid #d5dce3; border-radius: 8px; padding: 1rem; min-width: 0; }
+    .selectors, .actions, .edit-grid { display: flex; flex-wrap: wrap; gap: .55rem; align-items: end; }
+    label { display: grid; gap: .2rem; font-size: .85rem; }
+    input, select, textarea, button { font: inherit; }
+    input, select, textarea { padding: .45rem; border: 1px solid #aeb9c4; border-radius: 4px; min-width: 8rem; }
+    textarea { width: 100%; min-height: 3.5rem; box-sizing: border-box; }
+    button { padding: .48rem .7rem; border: 1px solid #8797a6; border-radius: 4px; background: #f8fafb; cursor: pointer; }
+    button.primary { color: white; background: #1769aa; border-color: #1769aa; }
+    button.danger { color: #8d1b1b; }
+    button:disabled { opacity: .5; cursor: not-allowed; }
+    .image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1rem; }
+    .image-pair figure { margin: 0; min-width: 0; }
+    figcaption { font-size: .8rem; font-weight: 650; margin-bottom: .35rem; }
+    .stage { position: relative; width: fit-content; max-width: 100%; background: #202b35; }
+    .stage img { display: block; max-width: 100%; height: auto; }
+    #overlay { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; }
+    .scroll { max-height: 250px; overflow: auto; }
+    .annotation-row { display: block; text-align: left; width: 100%; margin: .25rem 0; }
+    .annotation-row.selected { border-color: #1769aa; background: #e8f3fc; }
+    .muted { color: #5b6874; font-size: .85rem; }
+    .status { padding: .5rem; margin: .4rem 0; background: #eef2f5; border-radius: 4px; white-space: pre-wrap; }
+    .edit-grid > label { flex: 1 1 8rem; }
+    .wide { flex-basis: 100% !important; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 250px; overflow: auto; background: #f3f5f7; padding: .6rem; }
+    .validation-panel { grid-column: 1 / -1; }
+    .workflow-panel { grid-column: 1 / -1; }
+    .validation-evidence { display: block; max-width: 100%; max-height: 65vh; margin-top: .75rem; background: #202b35; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    @media (max-width: 620px) { .image-pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header><h1>Visual Annotation Review</h1></header>
+  <main>
+    <section class="workflow-panel">
+      <h2 style="margin-top:0">Production run dashboard</h2>
+      <p class="muted">Load the selected run's scene status, approvals, validation, failures, composition, and provider-reported costs.</p>
+      <button class="primary" id="loadRunOverviewButton">Load run overview</button>
+      <div id="runOverviewMessage" class="status" role="status">No run overview loaded.</div>
+      <div class="edit-grid">
+        <label>Workflow reviewer<input id="workflowReviewer" placeholder="reviewer name"></label>
+        <label class="wide">Approval reason<textarea id="workflowApprovalReason" maxlength="1000" placeholder="Required for final-composition decisions"></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="approveFinalButton" disabled>Approve final composition</button>
+        <button class="danger" id="rejectFinalButton" disabled>Reject final composition</button>
+      </div>
+      <pre id="runOverview">Run data will appear here.</pre>
+    </section>
+    <section>
+      <div class="selectors">
+        <label>Project<select id="projectSelect"></select></label>
+        <label>Scene<select id="sceneSelect"></select></label>
+        <label>Reference image<select id="assetSelect"></select></label>
+      </div>
+      <div class="actions" style="margin-top:.7rem">
+        <button class="primary" id="analyzeButton">Analyze image</button>
+        <button id="refreshButton">Refresh preview</button>
+        <label>First version<select id="firstVersionSelect"></select></label>
+        <label>Compare with<select id="compareSelect"></select></label>
+        <label>Second version<select id="secondVersionSelect"></select></label>
+        <button id="compareButton">Compare references</button>
+      </div>
+      <div id="status" class="status" role="status">Choose a project and reference image.</div>
+      <div class="image-pair">
+        <figure><figcaption>Clean original (editable overlay is separate)</figcaption>
+          <div class="stage"><img id="originalImage" alt="Original reference"><canvas id="overlay"></canvas></div>
+          <p class="muted">Normalized coordinates. Choose a placement mode, then click or drag on the image.</p>
+        </figure>
+        <figure><figcaption>Annotated review preview (never used as generation input)</figcaption>
+          <img id="previewImage" alt="Annotated preview">
+        </figure>
+      </div>
+      <h3>Reference comparison suggestions</h3>
+      <pre id="comparison">No comparison run.</pre>
+    </section>
+
+    <section>
+      <h2 style="margin-top:0">Suggestions and annotations</h2>
+      <div class="actions">
+        <label>Placement mode<select id="modeSelect">
+          <option value="add">Add annotation</option>
+          <option value="anchor">Move anchor</option>
+          <option value="label">Move label</option>
+          <option value="box">Draw bounding box</option>
+        </select></label>
+        <label>Type<select id="typeSelect">
+          <option>label</option><option>arrow</option><option>leader_line</option>
+          <option>point</option><option>marker</option><option>bounding_box</option>
+          <option>highlight</option><option>numbered_callout</option>
+        </select></label>
+      </div>
+      <div class="edit-grid" style="margin-top:.7rem">
+        <label>Label<input id="labelInput" maxlength="160"></label>
+        <label>Anchor x<input id="anchorX" type="number" min="0" max="1" step=".001"></label>
+        <label>Anchor y<input id="anchorY" type="number" min="0" max="1" step=".001"></label>
+        <label class="wide">Description<textarea id="descriptionInput" maxlength="1000"></textarea></label>
+      </div>
+      <div class="actions">
+        <button id="saveButton">Save edits</button>
+        <button id="addButton">Start adding</button>
+        <button class="primary" id="approveButton">Approve</button>
+        <button class="danger" id="rejectButton">Reject</button>
+      </div>
+      <div class="edit-grid" style="margin-top:.7rem">
+        <label>Link existing object<select id="objectSelect"></select></label>
+        <button id="linkButton">Confirm link</button>
+        <label>New object ID<input id="newObjectId" placeholder="stable-id"></label>
+        <button id="createObjectButton">Create and link</button>
+      </div>
+      <p class="muted" id="identityHint">AI object matches remain proposals until confirmed here.</p>
+      <h3>Correct object identity</h3>
+      <div class="edit-grid">
+        <label>Merge source<select id="mergeSource"></select></label>
+        <label>Merge into<select id="mergeTarget"></select></label>
+        <button id="mergeButton">Merge records</button>
+        <label>Split selected annotation to ID<input id="splitObjectId" placeholder="new-stable-id"></label>
+        <label>New object name<input id="splitName"></label>
+        <button id="splitButton">Split selected</button>
+        <label>Reviewer<input id="reviewer" placeholder="reviewer name"></label>
+        <label class="wide">Reason<textarea id="identityReason" placeholder="Explain the identity correction"></textarea></label>
+      </div>
+      <h3>Scene/project annotations</h3>
+      <div id="annotationList" class="scroll"></div>
+      <h3>Selected annotation history</h3>
+      <pre id="history">Select an annotation to view its version history.</pre>
+    </section>
+    <section class="validation-panel">
+      <h2 style="margin-top:0">Video validation review</h2>
+      <p class="muted">Start this workbench with <code>--run-directory</code>. Validation is never triggered from this panel; use <code>assets validate-run</code> or opt in with <code>--validate-before-compose</code>.</p>
+      <div class="actions">
+        <button id="loadValidationButton">Load validation results</button>
+        <button id="compareValidationButton">Compare selected evidence</button>
+        <label>First evidence<select id="firstEvidenceSelect"></select></label>
+        <label>Second evidence<select id="secondEvidenceSelect"></select></label>
+      </div>
+      <div id="validationMessage" class="status" role="status">No validation report loaded.</div>
+      <div class="image-pair">
+        <div>
+          <h3>Findings</h3>
+          <div id="validationList" class="scroll"></div>
+          <h3>Selected finding</h3>
+          <pre id="validationDetail">Choose a finding to inspect its evidence and recommendation.</pre>
+          <img id="validationEvidence" class="validation-evidence" alt="Validation evidence frame">
+        </div>
+        <div>
+          <h3>Reviewer decision</h3>
+          <div class="edit-grid">
+            <label>Reviewer<input id="validationReviewer" placeholder="reviewer name"></label>
+            <label class="wide">Reason<textarea id="validationReason" maxlength="1000" placeholder="Required for review decisions and regeneration requests"></textarea></label>
+          </div>
+          <div class="actions">
+            <button id="approveFindingButton">Approve finding</button>
+            <button id="dismissFindingButton">Dismiss</button>
+            <button id="intentionalFindingButton">Mark intentional</button>
+            <button class="primary" id="requestRegenerationButton">Request selective regeneration</button>
+          </div>
+          <h3>Validation history and evidence comparisons</h3>
+          <pre id="validationHistory">No validation history loaded.</pre>
+          <pre id="validationComparison">No evidence comparison run.</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const state = { projectId: "", sceneId: "", assetId: "", annotations: [], objects: [], selectedId: "", dragStart: null, previewUrl: "", validation: null, selectedFindingId: "", evidenceObjectUrl: "" };
+  const setStatus = text => { $("status").textContent = text; };
+  const request = async (url, body) => {
+    const response = await fetch(url, body ? { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {});
+    const contentType = response.headers.get("content-type") || "";
+    const result = contentType.includes("application/json") ? await response.json() : await response.blob();
+    if (!response.ok) throw new Error(result.error || `Request failed (${response.status})`);
+    return result;
+  };
+  const options = (select, items, value, label) => {
+    select.replaceChildren();
+    for (const item of items) {
+      const option = document.createElement("option");
+      option.value = value(item);
+      option.textContent = label(item);
+      select.append(option);
+    }
+  };
+  const currentAnnotation = () => state.annotations.find(item => item.annotation_id === state.selectedId);
+  const point = (event) => {
+    const rect = $("overlay").getBoundingClientRect();
+    return { x: Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width)), y: Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height)) };
+  };
+  const assetUrl = kind => `/api/assets/${encodeURIComponent(state.assetId)}/image?kind=${kind}&v=${Date.now()}`;
+  const loadVersions = async (assetId, select) => {
+    if (!assetId) return;
+    const versions = await request(`/api/assets/${encodeURIComponent(assetId)}/history`);
+    const optionsWithCurrent = [{ version: "", label: "Current" }, ...versions.map(item => ({ version: item.version, label: `Version ${item.version}${item.approval_status === "approved" ? " · approved" : ""}` }))];
+    options(select, optionsWithCurrent, x => x.version, x => x.label);
+  };
+  const drawOverlay = () => {
+    const image = $("originalImage"), canvas = $("overlay");
+    if (!image.complete || !image.naturalWidth) return;
+    canvas.width = image.naturalWidth;
+    canvas.height = image.naturalHeight;
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const item of state.annotations) {
+      if (item.approval_status === "rejected") continue;
+      const active = item.annotation_id === state.selectedId;
+      ctx.strokeStyle = active ? "#00e0ff" : "#ffd43b";
+      ctx.fillStyle = active ? "#00e0ff" : "#ffd43b";
+      ctx.lineWidth = Math.max(2, canvas.width / 500);
+      if (item.bounding_box) {
+        const b = item.bounding_box;
+        ctx.strokeRect(b.x * canvas.width, b.y * canvas.height, b.width * canvas.width, b.height * canvas.height);
+      }
+      if (item.anchor_coordinates) {
+        const p = item.anchor_coordinates;
+        ctx.beginPath(); ctx.arc(p.x * canvas.width, p.y * canvas.height, Math.max(4, canvas.width / 180), 0, Math.PI * 2); ctx.fill();
+      }
+      if (item.label_coordinates) {
+        const p = item.label_coordinates;
+        ctx.font = `${Math.max(14, canvas.width / 60)}px sans-serif`;
+        ctx.fillText(item.label, p.x * canvas.width, p.y * canvas.height);
+      }
+    }
+  };
+  const loadAnnotations = async () => {
+    if (!state.assetId) return;
+    state.annotations = await request(`/api/assets/${encodeURIComponent(state.assetId)}/annotations`);
+    renderAnnotations();
+    $("originalImage").src = assetUrl("original");
+    $("previewImage").src = assetUrl("preview");
+  };
+  const renderAnnotations = () => {
+    const list = $("annotationList");
+    list.replaceChildren();
+    for (const item of state.annotations) {
+      const button = document.createElement("button");
+      button.className = `annotation-row${item.annotation_id === state.selectedId ? " selected" : ""}`;
+      const proposal = item.proposed_object_id ? ` · proposed ${item.proposed_object_id}` : "";
+      button.textContent = `${item.approval_status.toUpperCase()} · ${item.label}${proposal}`;
+      button.onclick = () => selectAnnotation(item.annotation_id);
+      list.append(button);
+    }
+    drawOverlay();
+  };
+  const selectAnnotation = async id => {
+    state.selectedId = id;
+    const item = currentAnnotation();
+    if (!item) return;
+    $("labelInput").value = item.label;
+    $("descriptionInput").value = item.description || "";
+    $("typeSelect").value = item.annotation_type || "label";
+    $("anchorX").value = item.anchor_coordinates?.x ?? "";
+    $("anchorY").value = item.anchor_coordinates?.y ?? "";
+    const relationships = (item.suggested_relationships || []).map(x => `${x.relation_type} → ${x.target_object_id || x.target_label}`).join("; ");
+    $("identityHint").textContent = item.identity_assessment ? `Identity: ${item.identity_assessment}${item.proposed_object_id ? ` · proposed ID: ${item.proposed_object_id}` : ""}${item.object_category ? ` · category: ${item.object_category}` : ""}${item.confidence !== null && item.confidence !== undefined ? ` · confidence: ${item.confidence}` : ""}${item.evidence ? ` · Evidence: ${item.evidence}` : ""}${relationships ? ` · Relationships (suggested): ${relationships}` : ""}` : "Manual annotation.";
+    options($("objectSelect"), [{ object_id: "", name: "(unlinked)" }, ...state.objects], x => x.object_id, x => x.object_id ? `${x.name} (${x.object_id})` : x.name);
+    options($("mergeSource"), state.objects, x => x.object_id, x => `${x.name} (${x.object_id})`);
+    options($("mergeTarget"), state.objects, x => x.object_id, x => `${x.name} (${x.object_id})`);
+    if (item.object_id || item.proposed_object_id) $("objectSelect").value = item.object_id || item.proposed_object_id;
+    renderAnnotations();
+    $("history").textContent = JSON.stringify(await request(`/api/annotations/${encodeURIComponent(id)}/history`), null, 2);
+  };
+  const refreshObjects = async () => {
+    if (!state.projectId) return;
+    state.objects = await request(`/api/objects?project_id=${encodeURIComponent(state.projectId)}`);
+    if (state.selectedId) await selectAnnotation(state.selectedId);
+  };
+  const refreshScenes = async () => {
+    state.projectId = $("projectSelect").value;
+    const scenes = await request(`/api/scenes?project_id=${encodeURIComponent(state.projectId)}`);
+    options($("sceneSelect"), ["", ...scenes], x => x, x => x || "All scenes");
+    state.sceneId = "";
+    await refreshAssets();
+    await refreshObjects();
+  };
+  const refreshAssets = async () => {
+    if (!state.projectId) return;
+    state.sceneId = $("sceneSelect").value;
+    const assets = await request(`/api/assets?project_id=${encodeURIComponent(state.projectId)}&scene_id=${encodeURIComponent(state.sceneId)}`);
+    options($("assetSelect"), assets, x => x.asset_id, x => `${x.name} · ${x.scene_ids.join(", ")}`);
+    options($("compareSelect"), assets, x => x.asset_id, x => x.name);
+    state.assetId = $("assetSelect").value;
+    state.selectedId = "";
+    if (state.assetId) await loadAnnotations();
+    else { state.annotations = []; $("originalImage").removeAttribute("src"); $("previewImage").removeAttribute("src"); renderAnnotations(); }
+    if (state.assetId) await loadVersions(state.assetId, $("firstVersionSelect"));
+    if ($("compareSelect").value) await loadVersions($("compareSelect").value, $("secondVersionSelect"));
+  };
+  const edit = async updates => {
+    if (!state.selectedId) throw new Error("Select an annotation first.");
+    await request(`/api/annotations/${encodeURIComponent(state.selectedId)}/edit`, { updates });
+    await loadAnnotations();
+    await selectAnnotation(state.selectedId);
+  };
+  const reload = async () => {
+    await loadAnnotations();
+    if (state.selectedId) await selectAnnotation(state.selectedId);
+  };
+  const selectValidationFinding = async id => {
+    state.selectedFindingId = id;
+    const finding = (state.validation?.findings || []).find(item => item.finding_id === id);
+    if (!finding) return;
+    $("validationDetail").textContent = JSON.stringify(finding, null, 2);
+    if (state.evidenceObjectUrl) URL.revokeObjectURL(state.evidenceObjectUrl);
+    state.evidenceObjectUrl = "";
+    $("validationEvidence").removeAttribute("src");
+    const evidenceId = finding.evidence_frame_ids?.[0];
+    if (evidenceId) {
+      const image = await request(`/api/validation/frames/${encodeURIComponent(evidenceId)}`);
+      state.evidenceObjectUrl = URL.createObjectURL(image);
+      $("validationEvidence").src = state.evidenceObjectUrl;
+    }
+    for (const selectorId of ["firstEvidenceSelect", "secondEvidenceSelect"]) {
+      const selector = $(selectorId);
+      const evidence = (state.validation?.sampled_frames || []).find(item => item.sample_id === selector.value);
+      if (!evidence || evidence.role === finding.evidence_image_role) selector.value = evidenceId || "";
+    }
+    renderValidation();
+  };
+  const renderValidation = () => {
+    const list = $("validationList");
+    list.replaceChildren();
+    const findings = state.validation?.findings || [];
+    for (const item of findings) {
+      const button = document.createElement("button");
+      button.className = `annotation-row${item.finding_id === state.selectedFindingId ? " selected" : ""}`;
+      button.textContent = `${item.severity} · ${item.scene_id} · ${item.category} · ${item.review_status}`;
+      button.onclick = () => selectValidationFinding(item.finding_id).catch(e => $("validationMessage").textContent = e.message);
+      list.append(button);
+    }
+    const frames = state.validation?.sampled_frames || [];
+    const frameLabel = item => `${item.role} · ${item.timestamp_seconds === null || item.timestamp_seconds === undefined ? "image" : `${item.timestamp_seconds.toFixed(2)}s`} · ${item.sha256.slice(0, 12)}`;
+    options($("firstEvidenceSelect"), frames, item => item.sample_id, frameLabel);
+    options($("secondEvidenceSelect"), frames, item => item.sample_id, frameLabel);
+    const attempts = state.validation?.attempts || [];
+    $("validationHistory").textContent = JSON.stringify({
+      status: state.validation?.status || "not_validated",
+      summary: state.validation?.summary || {},
+      attempts,
+      comparisons: state.validation?.comparisons || []
+    }, null, 2);
+    if (state.validation) {
+      $("validationMessage").textContent = `${state.validation.status || "not_validated"} · ${findings.length} finding(s) · ${frames.length} evidence image(s)`;
+    }
+  };
+  const loadValidation = async () => {
+    state.validation = await request("/api/validation");
+    renderValidation();
+    const selected = (state.validation.findings || []).find(item => item.finding_id === state.selectedFindingId);
+    if (selected) await selectValidationFinding(selected.finding_id);
+    else if (state.validation.findings?.length) await selectValidationFinding(state.validation.findings[0].finding_id);
+  };
+  const decideValidation = async decision => {
+    const reviewer = $("validationReviewer").value.trim();
+    const reason = $("validationReason").value.trim();
+    if (!state.selectedFindingId || !reviewer || !reason) throw new Error("Select a finding and provide reviewer and reason.");
+    await request(`/api/validation/findings/${encodeURIComponent(state.selectedFindingId)}/decision`, { decision, reviewer, reason });
+    await loadValidation();
+    $("validationMessage").textContent = `Finding ${decision}; reviewer history saved.`;
+  };
+  $("projectSelect").onchange = async () => { try { await refreshScenes(); } catch (e) { setStatus(e.message); } };
+  $("sceneSelect").onchange = async () => { try { await refreshAssets(); } catch (e) { setStatus(e.message); } };
+  $("assetSelect").onchange = async () => { state.assetId = $("assetSelect").value; state.selectedId = ""; try { await loadAnnotations(); await loadVersions(state.assetId, $("firstVersionSelect")); } catch (e) { setStatus(e.message); } };
+  $("originalImage").onload = drawOverlay;
+  $("overlay").addEventListener("pointerdown", event => { if ($("modeSelect").value === "box") { $("overlay").setPointerCapture(event.pointerId); state.dragStart = point(event); } });
+  $("overlay").addEventListener("pointerup", async event => {
+    if (!state.assetId) return;
+    const p = point(event), mode = $("modeSelect").value, selected = currentAnnotation();
+    try {
+      if (mode === "box" && state.dragStart) {
+        const a = state.dragStart; state.dragStart = null;
+        const box = { x: Math.min(a.x, p.x), y: Math.min(a.y, p.y), width: Math.abs(p.x-a.x), height: Math.abs(p.y-a.y) };
+        if (box.width <= 0 || box.height <= 0) throw new Error("Drag a non-empty bounding box.");
+        if (selected) await edit({ annotation_type: "bounding_box", bounding_box: box, anchor_coordinates: p });
+        else await request("/api/annotations", { asset_id: state.assetId, project_id: state.projectId, scene_id: state.sceneId || null, label: $("labelInput").value || "Object", description: $("descriptionInput").value, annotation_type: "bounding_box", bounding_box: box, anchor_coordinates: p, label_coordinates: p, source: "manual" }).then(loadAnnotations);
+      } else if (mode === "add") {
+        const label = $("labelInput").value.trim();
+        if (!label) throw new Error("Enter a label before placing it.");
+        await request("/api/annotations", { asset_id: state.assetId, project_id: state.projectId, scene_id: state.sceneId || null, label, description: $("descriptionInput").value, annotation_type: $("typeSelect").value, anchor_coordinates: p, label_coordinates: { x: Math.min(1, p.x + .04), y: Math.max(0, p.y - .04) }, source: "manual" });
+        await loadAnnotations();
+      } else if (mode === "anchor" && selected) await edit({ anchor_coordinates: p });
+      else if (mode === "label" && selected) await edit({ label_coordinates: p });
+      else if (!selected) throw new Error("Select an annotation first.");
+      setStatus("Coordinates saved in normalized image space.");
+    } catch (e) { setStatus(e.message); }
+  });
+  $("analyzeButton").onclick = async () => {
+    if (!state.assetId) return setStatus("Select a reference image first.");
+    $("analyzeButton").disabled = true;
+    setStatus("Running explicit visual analysis. The original image is sent to the configured vision provider.");
+    try { await request("/api/analyze", { asset_id: state.assetId }); await loadAnnotations(); setStatus("Analysis suggestions added as pending; review before approval."); }
+    catch (e) { setStatus(e.message); }
+    finally { $("analyzeButton").disabled = false; }
+  };
+  $("refreshButton").onclick = async () => { try { await reload(); setStatus("Preview refreshed."); } catch (e) { setStatus(e.message); } };
+  $("saveButton").onclick = async () => {
+    try {
+      const updates = { label: $("labelInput").value, description: $("descriptionInput").value, annotation_type: $("typeSelect").value };
+      if ($("anchorX").value !== "" && $("anchorY").value !== "") updates.anchor_coordinates = { x: Number($("anchorX").value), y: Number($("anchorY").value) };
+      await edit(updates); setStatus("Annotation edits saved as a new version.");
+    } catch (e) { setStatus(e.message); }
+  };
+  $("addButton").onclick = () => { $("modeSelect").value = "add"; setStatus("Click the original image to place the new annotation."); };
+  $("approveButton").onclick = async () => { try { await request(`/api/annotations/${encodeURIComponent(state.selectedId)}/approve`, { reviewer: $("reviewer").value || null }); await reload(); setStatus("Approved annotation saved."); } catch (e) { setStatus(e.message); } };
+  $("rejectButton").onclick = async () => { try { await request(`/api/annotations/${encodeURIComponent(state.selectedId)}/reject`, { reviewer: $("reviewer").value || null }); await reload(); setStatus("Suggestion rejected; history retained."); } catch (e) { setStatus(e.message); } };
+  $("linkButton").onclick = async () => { try { const id = $("objectSelect").value; if (!id) throw new Error("Choose an existing object ID."); await request(`/api/annotations/${encodeURIComponent(state.selectedId)}/link-object`, { object_id: id, reviewer: $("reviewer").value || null }); await reload(); setStatus(`Confirmed link to ${id}.`); } catch (e) { setStatus(e.message); } };
+  $("createObjectButton").onclick = async () => { try { const id = $("newObjectId").value.trim(); if (!id) throw new Error("Enter a stable object ID explicitly."); await request(`/api/annotations/${encodeURIComponent(state.selectedId)}/create-object`, { object_id: id, name: $("labelInput").value, reviewer: $("reviewer").value || null }); await refreshObjects(); await reload(); setStatus(`Created and linked ${id}.`); } catch (e) { setStatus(e.message); } };
+  $("mergeButton").onclick = async () => {
+    try {
+      const source = $("mergeSource").value, target = $("mergeTarget").value, reason = $("identityReason").value.trim();
+      if (!source || !target || !reason) throw new Error("Choose both objects and provide an identity-correction reason.");
+      if (!window.confirm(`Merge ${source} into ${target}? This records a new version and redirects current links.`)) return;
+      await request("/api/objects/merge", { project_id: state.projectId, source_object_id: source, target_object_id: target, reviewer: $("reviewer").value || "local reviewer", reason });
+      await refreshObjects(); await reload(); setStatus(`Merged ${source} into ${target}; history retained.`);
+    } catch (e) { setStatus(e.message); }
+  };
+  $("splitButton").onclick = async () => {
+    try {
+      const annotation = currentAnnotation(), objectId = $("splitObjectId").value.trim(), reason = $("identityReason").value.trim();
+      if (!annotation?.object_id || !objectId || !reason) throw new Error("Select an object-linked annotation, enter a new ID, and provide a reason.");
+      const source = state.objects.find(item => item.object_id === annotation.object_id);
+      if (!source) throw new Error("The annotation's source object is not active in this project.");
+      await request("/api/objects/split", {
+        project_id: state.projectId,
+        source_object_id: source.object_id,
+        new_object: { project_id: state.projectId, object_id: objectId, name: $("splitName").value.trim() || annotation.label, description: annotation.description || "", object_type: source.object_type, source: "manual", scene_ids: annotation.scene_id ? [annotation.scene_id] : [] },
+        annotation_ids: [annotation.annotation_id],
+        reviewer: $("reviewer").value || "local reviewer",
+        reason
+      });
+      await refreshObjects(); await reload(); setStatus(`Split annotation into ${objectId}; source record and history retained.`);
+    } catch (e) { setStatus(e.message); }
+  };
+  $("compareButton").onclick = async () => {
+    const second = $("compareSelect").value;
+    if (!state.assetId || !second) return setStatus("Choose a reference to compare.");
+    if (second === state.assetId && $("firstVersionSelect").value === $("secondVersionSelect").value) return setStatus("Choose different versions when comparing the same reference.");
+    $("compareButton").disabled = true;
+    try { const result = await request("/api/compare", { first_asset_id: state.assetId, first_version: $("firstVersionSelect").value ? Number($("firstVersionSelect").value) : null, second_asset_id: second, second_version: $("secondVersionSelect").value ? Number($("secondVersionSelect").value) : null }); $("comparison").textContent = JSON.stringify(result, null, 2); setStatus("Comparison findings are suggestions only."); }
+    catch (e) { setStatus(e.message); }
+    finally { $("compareButton").disabled = false; }
+  };
+  $("compareSelect").onchange = async () => { try { await loadVersions($("compareSelect").value, $("secondVersionSelect")); } catch (e) { setStatus(e.message); } };
+  $("loadValidationButton").onclick = async () => { try { await loadValidation(); } catch (e) { $("validationMessage").textContent = e.message; } };
+  $("loadRunOverviewButton").onclick = async () => {
+    try {
+      const overview = await request("/api/run");
+      $("runOverview").textContent = JSON.stringify(overview, null, 2);
+      $("runOverviewMessage").textContent = `${overview.run_id} · ${overview.manifest_status || "unknown"} · ${overview.scenes.length} scene(s)`;
+      const approvalReady = overview.workflow?.status === "REQUIRES_REVIEW"
+        && overview.workflow?.requires_final_approval === true
+        && Boolean(overview.final_composition);
+      $("approveFinalButton").disabled = !approvalReady;
+      $("rejectFinalButton").disabled = !approvalReady;
+    } catch (e) { $("runOverviewMessage").textContent = e.message; }
+  };
+  const decideFinalWorkflow = async approve => {
+    const reviewer = $("workflowReviewer").value.trim();
+    const reason = $("workflowApprovalReason").value.trim();
+    if (!reviewer || !reason) throw new Error("Provide a reviewer and reason.");
+    await request("/api/workflow/final-approval", { reviewer, reason, approve });
+    $("runOverviewMessage").textContent = approve
+      ? "Final composition approved."
+      : "Final composition rejected; review history retained.";
+    await $("loadRunOverviewButton").onclick();
+  };
+  $("approveFinalButton").onclick = async () => {
+    try { await decideFinalWorkflow(true); }
+    catch (e) { $("runOverviewMessage").textContent = e.message; }
+  };
+  $("rejectFinalButton").onclick = async () => {
+    try { await decideFinalWorkflow(false); }
+    catch (e) { $("runOverviewMessage").textContent = e.message; }
+  };
+  $("approveFindingButton").onclick = async () => { try { await decideValidation("approved"); } catch (e) { $("validationMessage").textContent = e.message; } };
+  $("dismissFindingButton").onclick = async () => { try { await decideValidation("dismissed"); } catch (e) { $("validationMessage").textContent = e.message; } };
+  $("intentionalFindingButton").onclick = async () => { try { await decideValidation("intentional"); } catch (e) { $("validationMessage").textContent = e.message; } };
+  $("requestRegenerationButton").onclick = async () => {
+    try {
+      const reviewer = $("validationReviewer").value.trim(), reason = $("validationReason").value.trim();
+      if (!state.selectedFindingId || !reviewer || !reason) throw new Error("Select a finding and provide reviewer and reason.");
+      const requestResult = await request(`/api/validation/findings/${encodeURIComponent(state.selectedFindingId)}/request-regeneration`, { reviewer, reason });
+      await loadValidation();
+      $("validationMessage").textContent = `Request recorded; no generation was started.\n${requestResult.command || `Recommended action: ${requestResult.action}`}`;
+    } catch (e) { $("validationMessage").textContent = e.message; }
+  };
+  $("compareValidationButton").onclick = async () => {
+    const first = $("firstEvidenceSelect").value, second = $("secondEvidenceSelect").value;
+    if (!first || !second || first === second) return $("validationMessage").textContent = "Choose two different evidence images.";
+    $("compareValidationButton").disabled = true;
+    try {
+      const comparison = await request("/api/validation/compare", { first_sample_id: first, second_sample_id: second });
+      $("validationComparison").textContent = JSON.stringify(comparison, null, 2);
+      await loadValidation();
+    } catch (e) { $("validationMessage").textContent = e.message; }
+    finally { $("compareValidationButton").disabled = false; }
+  };
+  window.addEventListener("resize", drawOverlay);
+  request("/api/projects").then(projects => {
+    options($("projectSelect"), projects, x => x.project_id, x => x.name);
+    if (projects.length) refreshScenes();
+    else setStatus("No indexed projects yet. Sync a storyboard or register a reference asset first.");
+  }).catch(e => setStatus(e.message));
+})();
+</script>
+</body>
+</html>

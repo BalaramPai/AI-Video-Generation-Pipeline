@@ -14,6 +14,10 @@ class VideoProviderCapabilities:
     last_frame: bool
     video_extension: bool
     supported_aspect_ratios: tuple[str, ...]
+    minimum_duration_seconds: int | None = None
+    maximum_duration_seconds: int | None = None
+    supported_output_formats: tuple[str, ...] = (".mp4",)
+    maximum_reference_images: int | None = None
 
 
 @dataclass(frozen=True)

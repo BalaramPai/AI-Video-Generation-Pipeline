@@ -1,8 +1,9 @@
 # AI Video Generation Pipeline
 
 This pipeline takes an existing storyboard JSON, generates scene images with
-Stable Diffusion, animates them with a selectable video model, preserves visual
-continuity between scenes, and joins the generated clips into one MP4.
+Stable Diffusion or Runway's Grok Imagine Image 2, animates them with a
+selectable video model, preserves visual continuity between scenes, and joins
+the generated clips into one MP4.
 
 ## Setup
 
@@ -21,6 +22,14 @@ continuity between scenes, and joins the generated clips into one MP4.
    ```
 
    The secret is sent only to Runway's API and must not be committed.
+
+   To use Grok Imagine Image 2 for the initial image, set
+   `IMAGE_PROVIDER=grok`. `IMAGE_PROVIDER=stable_diffusion` remains the
+   default and local fallback. Before a Grok image request, the CLI displays
+   the exact prompt and output path and requires typing `APPROVE PAID IMAGE`;
+   declining or missing this approval stops before the Runway request. The
+   API task response records estimated and final credit costs. The public
+   pricing guide does not state this model's base image price.
 
    Later scenes use the previous clip's extracted ending frame directly by
    default. To use the existing Stable Diffusion img2img continuity path
@@ -44,6 +53,8 @@ continuity between scenes, and joins the generated clips into one MP4.
    To use Grok Imagine Video 1.5 through Runway instead, set
    `RUNWAY_MODEL=grok_imagine_1_5`. These are Runway API model IDs; no code
    changes are needed to switch between them. Both use the same Runway secret.
+   `IMAGE_PROVIDER` selects only the initial-image generator; it does not
+   change `VIDEO_PROVIDER`, `RUNWAY_MODEL`, or video-generation behavior.
 
 ## Generate a real video
 
@@ -79,12 +90,21 @@ submitting that scene's video request. When resuming an existing Runway task,
 the review pause is skipped because Runway restores the input image saved with
 the submitted task.
 
+To continue a run after completed scenes, pass its existing directory with
+`--resume-run-dir path\to\run_directory`. The pipeline verifies the saved
+storyboard snapshot, provider/model, contiguous completed-scene records, clip
+hashes, and normalized timing, then starts at the first uncompleted scene
+without regenerating the completed prefix. A matching video-prompt file left
+by an interrupted manifest write is preserved; other partial artifacts for
+the next scene cause resume to stop rather than overwrite evidence. This
+option cannot be combined with `--run-id` or image-import options.
+
 Use `--preflight` to validate storyboard references, scene durations, and
-continuity, then compile the actual initial-image and motion prompts without
-generating images or videos:
+continuity, then compile the actual image and motion prompts for every scene
+without generating images or videos:
 
 ```powershell
-python -m app.main path\to\storyboard.json --preflight
+python -m app.main path\to\storyboard.json --preflight --show-image-prompt
 ```
 
 Preflight reports all prompt-limit failures together, including scene IDs,
@@ -93,13 +113,624 @@ generation runs the same preflight before creating scene assets and then uses
 the compiled prompts, so an invalid later-scene prompt cannot trigger earlier
 paid generation requests.
 
+Image prompts use the selected image provider's limit: Stable Diffusion uses
+its 75 CLIP-token budget, while Grok Imagine Image 2 uses Runway's 2,500
+UTF-16-code-unit maximum. Grok's output ratio is selected to match the
+storyboard aspect ratio using the API's 1K resolution options. Ratios without
+a sufficiently close API image size are rejected during local preflight.
+
+For example, set `IMAGE_PROVIDER=grok` in `.env`, inspect the compiled prompt
+locally, then start the normal interactive generation flow:
+
+```powershell
+python -m app.main storyboards\your_storyboard.json --preflight --show-image-prompt
+python -m app.main storyboards\your_storyboard.json --review-images
+```
+
+The second command asks for `APPROVE PAID IMAGE` before the Runway image
+request. Machine Animation also retains its separate post-generation image
+review before any video request.
+
+To generate just one initial reference image and exit without starting any
+video generation, use the dedicated image-only mode:
+
+```powershell
+python -m app.main storyboards\your_storyboard.json --generate-initial-image-only
+```
+
+To register an already-approved external JPEG without making an image
+generation API request, create a separate, unique import run:
+
+```powershell
+python -m app.main storyboards\your_storyboard.json --import-initial-image app\assets\references\initial.jpg
+```
+
+The import validates the JPEG extension and file contents, verifies its
+dimensions against the storyboard aspect ratio, calculates SHA-256, preserves
+the source, and records the external provider and approval provenance in the
+run manifest. It copies the image as `scene_001.jpg`; it does not convert or
+rename the image to PNG. To use that registered image in a separate video run,
+pass the import run directory:
+
+```powershell
+python -m app.main storyboards\your_storyboard.json --initial-image-run-dir outputs\run_<import-id> --review-images
+```
+
+The pipeline validates that the import is successful and approved for the
+same storyboard, verifies the image hash again, and copies the JPEG into the
+new video run as scene 001's first frame. The normal scene review and paid
+video-generation safeguards remain active; scenes after scene 001 continue to
+use the existing previous-scene continuity workflow.
+
+This mode requires `IMAGE_PROVIDER=grok`, shows the exact prompt, model,
+resolution, quality, output count, and available cost information before
+asking for `APPROVE PAID IMAGE`. The public pricing guide does not publish a
+pre-submit base price for Grok Imagine Image 2; Runway returns its estimate
+after task submission. The image, prompt, and task/cost metadata are preserved
+in a unique run directory, and the command exits after printing the image
+path. It does not generate later-scene images or submit video requests.
+
+If image-task polling is interrupted or times out after Runway has returned a
+task ID, recover that existing task without submitting another generation
+request:
+
+```powershell
+python -m app.main --recover-image-task <task-id> --run-dir outputs\run_<run-id>
+```
+
+Recovery verifies that the task ID is recorded in the run manifest, makes a
+single authenticated `GET /v1/tasks/{id}`, and downloads and validates the
+image only when the provider reports `SUCCEEDED`. `RUNNING` and `PENDING`
+statuses are recorded and reported without resubmission; provider failures
+and available estimated/final costs are also preserved in the run evidence.
+
+## Genre-aware prompt strategies
+
+The storyboard may optionally specify a top-level `video_type` to select how
+its existing structured content is prioritized when compiling prompts:
+
+```json
+{
+  "video_type": "machine_animation",
+  "genre_config": {
+    "color_palette": ["steel gray", "copper"]
+  },
+  "project": {
+    "title": "How a mechanism works",
+    "description": "A concise mechanical explainer.",
+    "duration_seconds": 5,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean technical animation"
+  }
+}
+```
+
+Registered strategies are `motion_graphics`, `avatar_explainer`,
+`multi_character_interaction`, `machine_animation`, and `cartoon`. Common
+names such as `Motion Graphics`, `Avatar Based`, `Interaction Based`,
+`Machine Based Virtual Animation`, and `Cartoons` are normalized to their
+canonical values. Any other nonblank `video_type` is accepted as a
+user-defined genre and uses the shared generic prompt path; it does not need a
+subject-specific Python strategy. If `video_type` is omitted, the existing
+legacy prompt builders remain in use.
+
+Each genre strategy only prepares prompts; the shared image/video generation,
+provider, continuity, and FFmpeg pipeline remains responsible for execution.
+The common context separates assets assigned to the current scene from
+storyboard-referenced assets reused across scenes. Strategies select different
+essential image sections and motion-context priorities for graphic layout,
+presenter identity, participant interactions, complete machine systems, and
+cartoon character/style continuity. Machine motion prompts include the stable
+location geometry and names of props assigned anywhere in the storyboard,
+while their active-component details come from the current scene. Unassigned
+catalog props are excluded. The optional `genre_config.color_palette` (or
+`palette`) value is included when provided; other unspecified details are not
+invented.
+
+Image prompts use the selected provider's documented limit: the existing
+Stable Diffusion tokenizer and 75-token budget, or Grok's 2,500 UTF-16
+code-unit maximum.
+Genre-specific essential composition sections are never silently dropped; if
+they do not fit, preflight reports the scene and overflow. Motion prompts use
+the existing Runway UTF-16 counting convention and are capped at 1,000 code
+units for genre-aware storyboards, including when a selected model supports a
+higher legacy limit. Lower-priority context is omitted as whole sections, and
+preflight diagnostics record the genre, scene, selected and omitted prompt
+sections, final length, and whether optimization was needed.
+
+An optional specialized genre strategy can be added by implementing a
+`GenreStrategy` with its own image and motion priorities and registering its
+canonical identifier and aliases. The shared prompt fitters and generation
+engine remain common; new subjects do not require new strategies or builders.
+
 Runway task IDs and the submitted first-frame image are saved beside each
-scene video while generation is pending. If polling times out or you interrupt
-the CLI, rerunning with the same storyboard and output directory resumes that
-task instead of submitting another paid request. If the model, prompt,
-duration, or aspect ratio changed, the pipeline refuses to submit until the
-saved task is resolved; inspect the remote task before manually removing its
-`scene_NNN.runway-task.json` state file.
+scene video while generation is pending. A submission marker is written
+before the request; if the connection fails before a task ID is received, the
+CLI blocks resubmission until you check Runway task history and resolve the
+marker. If polling times out or you interrupt the CLI, rerunning with the same
+scene output path and identical request fingerprint lets the Runway provider
+poll the saved task instead of submitting another paid request. If the model,
+prompt, duration, or aspect ratio changed, the provider refuses to reuse that
+task; inspect the remote task before manually removing its
+`scene_NNN.runway-task.json` state file and matching
+`scene_NNN.runway-input.*` snapshot. The run-level `--resume-run-dir` option
+is for clean scene boundaries and deliberately refuses partial evidence for
+the next scene, including a pending task sidecar. Successful diagnostics
+record the task ID, status and request parameters. When Runway returns them,
+the manifest records estimated and final video costs in credits; it leaves
+either field null when that cost is unavailable. The submission estimate is
+also retained with the resumable task state.
+
+## Scene planning, backend routing, and references
+
+Use `--plan-only` to inspect the structured requirements and available backend
+route for every scene without generating media or calling a provider:
+
+```powershell
+python -m app.main path\to\storyboard.json --plan-only
+python -m app.main path\to\storyboard.json --plan-only --scene-backend scene_002=veo
+```
+
+The planner derives scene objectives, geometry and motion requirements,
+continuity, and storyboard references. Optional per-scene planning data lives
+under `genre_config.scene_planning`, keyed by scene ID; it can declare
+`required_capabilities`, `geometry_requirements`, `motion_requirements`,
+`reference_requirements`, `backend`, and named `capability_groups`. Use
+`--scene-backend SCENE_ID=BACKEND_ID` to override a route; repeat the option
+for multiple scenes. The pipeline routes each scene independently and can
+mix `runway`, `veo`, `ffmpeg`, and Blender scenes in one composition.
+
+Capability groups expose additional compatible routes for inspection, but do
+not by themselves define executable layer media or composition. A workflow
+using multiple backends within one scene must declare those components as
+`scene_specification.layers`; preflight blocks capability-group-only composite
+plans rather than letting them fail after execution begins.
+
+The ordinary video run currently uses the configured `IMAGE_PROVIDER` for its
+initial generated frame. Per-scene image backend selection is available in the
+separate scene-reference preparation flow through `reference_backend` or
+`--reference-backend`; that flow checks the image backend capability catalog.
+Continuity img2img currently uses Stable Diffusion, while direct predecessor
+frame reuse makes no image-generation request.
+
+Automatic deterministic Blender routing is deliberately conservative. It is
+selected only when the compiled Scene IR is ready and explicitly specifies
+renderable entity shapes, positions and dimensions, a camera position and
+target, and timed actions when actions are present. Timed `follow_path` actions
+and explicit `camera_move`/`camera_focus` actions are translated to Blender
+keyframes. Free-text camera movement instead requires a backend with
+`camera.prompted_motion` (Runway/Veo); this is prompt-based, not deterministic.
+If a scene combines precise 3D requirements with unstructured camera motion,
+preflight reports that no backend satisfies the combined requirements rather
+than silently dropping either one. An explicit CLI or storyboard backend
+choice takes precedence. Plans expose the selected backend, required
+capabilities, selection rationale, alternatives, unsupported requirements,
+and any available cost estimate.
+
+### Hybrid per-scene layers
+
+A scene can also declare multiple independent layers in its
+`scene_specification.layers` array. The current executor supports exactly one
+`base` plus zero or more `overlay` layers: the base can be Runway or Veo video,
+or local video/image media; overlays can be Blender transparent animations or
+local video/image graphics. The planner selects each layer's backend from its
+capabilities and the layer's entity/action references, and an optional layer
+`backend_id` pins that route. A generated Runway/Veo base can therefore be
+combined with a deterministic Blender geometry overlay when both routes meet
+their declared capabilities. Each route records its reason and alternatives.
+Existing scenes without `layers` keep the single-backend execution path.
+
+For example, the following layer definitions can be added to a scene
+specification that also declares the `GEAR` entity and the timed
+`rotate-gear` action:
+
+```json
+{
+  "layers": [
+    {
+      "layer_id": "base-video",
+      "layer_type": "video",
+      "role": "base",
+      "backend_id": "runway",
+      "generation_requirements": {
+        "prompt": "A clean, neutral product demonstration."
+      }
+    },
+    {
+      "layer_id": "gear-overlay",
+      "layer_type": "animation",
+      "role": "overlay",
+      "backend_id": "blender",
+      "dependencies": ["base-video"],
+      "entity_ids": ["GEAR"],
+      "action_ids": ["rotate-gear"],
+      "start_time_seconds": 1.0,
+      "end_time_seconds": 4.5,
+      "z_order": 1,
+      "position": [0.05, 0.05],
+      "scale": [0.4, 0.4],
+      "opacity": 1.0
+    }
+  ]
+}
+```
+
+Layer IDs and dependencies are validated before execution. Layer artifacts,
+provider task IDs, reported costs, fingerprints, attempts, and failures are
+recorded in the run manifest; matching completed layer artifacts and a
+verified composite are reused on resume. FFmpeg composites overlays in
+`z_order`, applies their timing, position, scale and opacity, normalizes the
+scene to its requested duration/resolution/frame rate, and preserves base
+audio when present. The resulting composite is the scene clip passed to the
+existing continuity, validation, and final-video composition steps.
+
+`workflow plan` and `workflow run --dry-run` report planned layer routes and
+reject unavailable or unsupported combinations without generating media. A
+local-only scene can use a `source_uri` on its base layer and local overlay
+media without hosted provider calls. If a layer uses Runway or Veo, execution
+still requires the workflow's provider-call authorization and the usual
+generation approvals. The current executor intentionally supports only the
+`base` and `overlay` roles; automatic subject tracking and scene-aware
+occlusion are not implemented.
+
+Blender is optional and is discovered on `PATH` or through
+`BLENDER_EXECUTABLE`. Check availability without loading a storyboard:
+
+```powershell
+python -m app.main --check-blender
+```
+
+The offline scene compiler now adds a backend-neutral scene specification to
+each scene plan. It carries storyboard-declared characters, props, environment,
+camera, continuity states, candidate actions, and dependencies. Its deterministic
+verb/entity matching is deliberately conservative: missing targets, unknown
+actions, and unspecified timing remain review findings rather than guessed
+geometry or keyframes.
+
+Generic Blender execution still requires enough explicit spatial information
+to render faithfully. Declare entity `shape`, `position`, and `dimensions`,
+camera `position` and `target`, and action timing plus operation parameters in
+`genre_config.scene_planning.SCENE_ID.scene_specification`. The generic Blender
+adapter translates timed paths and common transform/visibility operations,
+and accepts explicit camera destinations for `camera_move` and
+`camera_focus`. It does not provide a general physics simulator: collision or
+buoyancy requirements are rejected unless a registered backend advertises
+`physics.simulation`. Other registered actions need a suitable specialized
+builder or operation adapter. For example:
+
+```json
+{
+  "genre_config": {
+    "scene_planning": {
+      "scene_001": {
+        "backend": "blender",
+        "scene_specification": {
+          "scene_id": "scene_001",
+          "duration_seconds": 5,
+          "environment": {
+            "entity_id": "ROOM",
+            "name": "Room",
+            "description": "A neutral studio."
+          },
+          "camera": {
+            "shot_type": "Three-quarter view",
+            "position": [6, -8, 5],
+            "target": [0, 0, 0]
+          },
+          "entities": [
+            {
+              "entity_id": "ROOM",
+              "name": "Room",
+              "entity_type": "environment"
+            },
+            {
+              "entity_id": "GEAR",
+              "name": "Gear",
+              "entity_type": "object",
+              "shape": "cylinder",
+              "position": [0, 0, 0],
+              "orientation": [0, 0, 0],
+              "dimensions": [2, 0.3, 2],
+              "appearance": {
+                "color": [0.2, 0.45, 0.8, 1],
+                "metallic": 0.6
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "rotate-gear",
+              "operation": "rotate",
+              "sequence_order": 0,
+              "start_time_seconds": 0.5,
+              "end_time_seconds": 4.5,
+              "target_entity_id": "GEAR",
+              "parameters": {
+                "destination_orientation": [0, 0, 6.28]
+              }
+            }
+          ]
+        },
+        "required_capabilities": [
+          "video.render",
+          "geometry.3d",
+          "geometry.deterministic",
+          "animation.keyframes"
+        ]
+      }
+    }
+  }
+}
+```
+
+For legacy scenes, the existing `backend_configuration.blender` object or
+registered specialized builder remains supported. `workflow plan` includes the
+compiled IR and validates that a Blender-routed scene has executable geometry
+before execution; it remains offline and does not contact generation
+providers.
+
+The scene duration and storyboard aspect ratio set the animation frame range
+and output dimensions. Object primitives, transforms, colors, keyframes, and
+supported asset imports are validated before launching headless Blender.
+Blender scenes render their own explicitly specified starting still and
+animation. An external scene-reference image is retained as review evidence;
+it is not converted into geometry or used as a Blender render plate.
+Blender animation frames are rendered to a temporary PNG sequence and encoded
+with the project's local FFmpeg installation; temporary frames are removed
+after encoding.
+
+The wastewater treatment storyboard also contains the reusable
+`wastewater_separator` builder configuration for all nine scene states. It
+models the three-compartment cutaway, partitions, inlet and transfer tees,
+outlet, skimmer belt and receiver, and sludge drain. Its state-specific
+animation keeps each transfer staged: tee one, chamber two fill and separation,
+skimming, tee two, then final discharge. The storyboard's normal provider
+routes are unchanged; select Blender explicitly for the scenes to render with
+it.
+
+Before routing a production scene to Blender, run a small local still render
+followed by a ten-second animation. The smoke command never calls an image or
+video provider and refuses to reuse an existing output directory:
+
+```powershell
+$env:BLENDER_EXECUTABLE = "C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
+python -m app.video.blender_smoke --output-dir outputs\blender_smoke_test
+```
+
+The still is rendered first; an error stops the command before the animation.
+For a high-quality local preview, use the separate 1920x1080, 24 FPS preset.
+It renders a four-second establishing still and a ten-second animation with
+64 EEVEE samples, enhanced lighting, and a smooth wide-to-skimming close-up
+camera move:
+
+```powershell
+python -m app.video.blender_smoke --preset high-quality --output-dir outputs\wastewater_separator_preview_test
+```
+
+The output directory must be new. The preset writes
+`wastewater_separator_establishing.png` and
+`wastewater_separator_preview.mp4`. Resolution, frame rate, duration, and
+sample count can be overridden with `--resolution`, `--frame-rate`,
+`--duration-seconds`, and `--render-samples`. Keep the duration at nine
+seconds or longer to include the final transfer and discharge stages. All
+rendering is local.
+
+For the wastewater storyboard, select Blender scene-by-scene only after the
+smoke render and visual inspection:
+
+```powershell
+python -m app.main storyboards\wastewater_treatment_machine_animation_final.json --plan-only --scene-backend scene_001=blender --scene-backend scene_002=blender
+```
+
+Then run the same storyboard with desired per-scene
+`--scene-backend scene_NNN=blender` overrides (and any required approval options). Blender
+renders are local, but do not replace the pipeline's normal plan, review, and
+validation steps.
+
+Prepare independent references for every scene, inspect their contact sheet,
+then explicitly review/approve them before using them in a video run:
+
+```powershell
+python -m app.main path\to\storyboard.json --prepare-scene-references
+python -m app.main path\to\storyboard.json --scene-reference-run-dir outputs\run_<reference-run-id> --review-scene-references
+python -m app.main path\to\storyboard.json --scene-reference-run-dir outputs\run_<reference-run-id>
+```
+
+You can route reference stills separately from video, or import an existing
+scene image without an image-generation request:
+
+```powershell
+python -m app.main path\to\storyboard.json --prepare-scene-references --reference-backend scene_002=blender
+python -m app.main path\to\storyboard.json --prepare-scene-references --import-scene-reference scene_002=path\to\scene_002.png
+```
+
+Reference preparation uses the configured image provider. With
+`IMAGE_PROVIDER=grok`, each image request requires the separate paid-image
+approval; `--review-images` additionally pauses for visual review. Only
+references with approved status and matching recorded hashes are accepted by
+the video run. These references intentionally replace the corresponding
+scene-image step; they do not change the separate previous-scene ending-frame
+continuity workflow when no scene-reference run is selected.
+
+## Visual annotations and asset index
+
+The pipeline maintains a project-scoped JSON index at
+`outputs/asset_registry.json` by default. Override its location with
+`AI_VIDEO_ASSET_REGISTRY` or the asset CLI's `--registry` option. Storyboard
+objects, Blender object IDs, reference images, first-frame images, and video
+versions are indexed with stable IDs, hashes, scene relationships, and
+provenance. Video and image prompts, plus scene execution plans, include relevant
+registered object descriptions and approved visual annotations when they fit
+the provider's existing prompt limit. Clean approved reference images are
+supplied only to video backends that advertise multi-image reference support;
+annotation overlays are never used as provider inputs.
+
+Synchronize a storyboard, search its objects or assets, and inspect scene
+dependencies:
+
+```powershell
+python -m app.main assets sync-storyboard path\to\storyboard.json
+python -m app.main assets search-objects --query pump
+python -m app.main assets search-assets --asset-type reference_image --approval-status approved
+python -m app.main assets dependencies <PROJECT_ID> <OBJECT_ID>
+```
+
+Annotations use normalized image coordinates and are tied to a specific asset
+version. Add or edit annotations with JSON, review them explicitly, and render
+a separate PNG preview:
+
+```powershell
+python -m app.main assets add-annotation --annotation-json '{"asset_id":"ASSET_ID","project_id":"PROJECT_ID","scene_id":"scene_001","object_id":"PUMP","label":"Pump inlet","anchor_coordinates":{"x":0.32,"y":0.48},"label_coordinates":{"x":0.12,"y":0.14}}'
+python -m app.main assets review-annotation ANNOTATION_ID approve --reviewer "reviewer name"
+python -m app.main assets render-annotations ASSET_ID
+python -m app.main assets edit-annotation ANNOTATION_ID --updates-json '{"label_coordinates":{"x":0.18,"y":0.16}}'
+python -m app.main assets annotation-history ANNOTATION_ID
+```
+
+## Vision analysis and review workbench
+
+Visual analysis is opt-in. The default `VISION_PROVIDER=manual` makes no
+vision-provider requests; storyboard-derived suggestions remain coordinate
+free. To enable the optional OpenAI Responses vision adapter, configure
+`OPENAI_API_KEY` and:
+
+```powershell
+$env:VISION_PROVIDER = "openai"
+$env:VISION_MODEL = "gpt-4.1-mini"
+$env:VISION_TIMEOUT_SECONDS = "60"
+$env:VISION_RETRY_LIMIT = "1"
+$env:VISION_CACHE_DIR = "outputs\vision_cache"
+```
+
+Analysis and reference comparison are initiated only by explicit
+`suggest-annotations` or `compare-assets` commands, or the corresponding
+workbench buttons. They use clean original images, not rendered annotation
+previews. Validated suggestions stay pending until edited and approved.
+Responses include normalized positions, optional boxes,
+confidence, evidence, and tentative relationship and identity suggestions.
+Name similarity alone never links a stable object ID; confirm an existing ID
+or explicitly create a new one in the workbench. Cache entries are keyed by
+image content hash, model/provider settings, and relevant object context, so
+unchanged inputs do not incur repeated analysis. Cache files are local under
+`VISION_CACHE_DIR`. Vision-provider requests may incur provider charges; the
+manual default and explicit per-image action provide the primary cost control.
+
+Start the local, loopback-only browser workbench:
+
+```powershell
+python -m app.main assets review-ui
+```
+
+Choose a project, scene, and indexed reference; inspect the original beside
+the separate annotated preview; add/edit labels and descriptions; click to
+move normalized anchors or labels; drag to create boxes; link/create object
+IDs; approve/reject suggestions; and inspect annotation history. Reference
+comparisons are explicit and produce suggestions, not claims of pixel-perfect
+or physical correctness. To compare indexed images from the CLI:
+
+```powershell
+python -m app.main assets compare-assets FIRST_ASSET_ID SECOND_ASSET_ID
+python -m app.main assets compare-assets ASSET_ID ASSET_ID --first-version 1 --second-version 2
+```
+
+Object merges and splits preserve old versions and audit reasons. A merge
+redirects linked annotations and assets to the chosen target; a split creates
+a distinct object and requires explicit annotation IDs to move:
+
+```powershell
+python -m app.main assets merge-objects PROJECT_ID DUPLICATE_ID CANONICAL_ID --reviewer "reviewer" --reason "confirmed same physical object"
+python -m app.main assets split-object PROJECT_ID OBJECT_ID --new-object-json '{"project_id":"PROJECT_ID","object_id":"OBJECT_B","name":"Second object","object_type":"prop","source":"manual"}' --annotation-id ANNOTATION_ID --reviewer "reviewer" --reason "visually distinct object"
+```
+
+Rendering never overwrites the original. Changes to approved annotation
+meaning or an object's visual identity mark dependent video scenes stale;
+presentation-only changes such as moving a label do not.
+
+Regenerate one scene's reference into a new immutable version, then review it
+before it becomes active:
+
+```powershell
+python -m app.main path\to\storyboard.json --scene-reference-run-dir outputs\run_<reference-run-id> --regenerate-scene-reference scene_002
+python -m app.main path\to\storyboard.json --scene-reference-run-dir outputs\run_<reference-run-id> --review-scene-references
+```
+
+To regenerate scene videos in an existing completed run without replacing
+previous clips, use `--regenerate-scene` with that run's directory. Repeat the
+option in storyboard order to regenerate a connected sequence:
+
+```powershell
+python -m app.main path\to\storyboard.json --resume-run-dir outputs\run_<video-run-id> --regenerate-scene scene_002 --review-images --review-continuity
+python -m app.main path\to\storyboard.json --resume-run-dir outputs\run_<video-run-id> --scene-reference-run-dir outputs\run_<reference-run-id> --regenerate-scene scene_002
+```
+
+Each video regeneration writes a new versioned clip and records its input
+image, prompt, provider task metadata, and hashes. The changed scene's
+transitive dependents are marked stale; a dependent scene cannot be
+regenerated while its immediate predecessor is stale. Review and regenerate
+stale scenes in storyboard order. The final composition is written to a new
+version only after all active scene clips are non-stale; previous clips and
+compositions are not overwritten.
+
+## Automated visual validation
+
+Validation is separate from generation and is not run automatically by
+default. Deterministic validation uses FFprobe, recorded hashes, dimensions,
+durations, required asset approvals, and manifest dependency links. AI-assisted
+validation reuses the configured vision analyzer and compares approved scene
+references, generated first/ending/sampled frames, object-specific references,
+and an ending frame from a predecessor only when that predecessor's video
+asset is approved.
+
+Validate a completed run offline/deterministically, or explicitly opt into
+vision analysis:
+
+```powershell
+python -m app.main assets validate-run outputs\run_<video-run-id> --mode deterministic
+python -m app.main assets validate-run outputs\run_<video-run-id> --mode ai --scene-id scene_002
+python -m app.main assets validate-run outputs\run_<video-run-id> --mode both --sampling-strategy periodic --interval-seconds 3 --max-frames 8
+python -m app.main assets validate-run outputs\run_<video-run-id> --mode ai --sampling-strategy timestamps --timestamp 0 --timestamp 4.5
+```
+
+For an explicit pre-composition pass, add `--validate-before-compose` to a
+generation command. The default validation mode for this opt-in is
+deterministic; `--validation-mode ai` or `both` explicitly enables vision
+requests and requires `VISION_PROVIDER` to be configured. This option records
+the report before composition and does not regenerate scenes automatically.
+
+Sampling defaults are configurable with
+`VISUAL_VALIDATION_SAMPLING_STRATEGY`,
+`VISUAL_VALIDATION_SAMPLING_INTERVAL_SECONDS`, and
+`VISUAL_VALIDATION_MAX_FRAMES`. Per-scene `validation` storyboard settings can
+specify a state transition, object presence/identity/appearance/position/
+orientation/state requirements, required asset IDs, and a sampling strategy.
+Structured `continuity.expected_start` and `continuity.expected_end` may
+describe object-level state without requiring scenes to remain visually
+identical.
+
+Each validation attempt appends findings and hashed evidence frames to
+`generation_manifest.json` and writes a new
+`visual_validation_report_vNNN.md`; prior reports and evidence are retained.
+Statuses distinguish `validated`, `validated_with_warnings`,
+`requires_review`, `failed_validation`, and `not_validated`. AI observations
+remain suggestions with confidence and require human review; semantic analysis
+does not establish physical correctness, exact geometry, or precise position.
+Blender metadata can support deterministic checks where such measurements are
+available.
+
+Review results, compare evidence frames, and record a decision or a
+selective-regeneration request without starting generation:
+
+```powershell
+python -m app.main assets review-ui --run-directory outputs\run_<video-run-id>
+```
+
+The workbench records reviewer identity, reason, and decision history.
+Dismissed, intentional, and resolved findings cannot request regeneration.
+Requests identify affected downstream scenes and are only recorded; the
+displayed CLI command must be explicitly run to generate new versioned
+evidence. Unchanged image inputs and validation context use the existing
+vision cache. AI validation and evidence comparison can incur vision-provider
+charges; no vision request occurs in manual or deterministic mode.
 
 Other applications can call the generation stage directly after constructing
 a validated `Storyboard` model:
@@ -118,7 +749,9 @@ boundaries use exact rational arithmetic and round to the nearest frame, with
 half-frame ties rounded up; each scene receives the difference between its
 rounded cumulative end and start boundaries. The final clip is checked against
 the sum of those scene frame counts, avoiding per-scene rounding drift and
-unnecessary re-encoding during concatenation.
+unnecessary re-encoding during concatenation. Normalization pads clips to the
+storyboard aspect ratio without cropping or stretching, then verifies the
+resulting dimensions before concatenation.
 
 ## Continuity and artifact controls
 
@@ -250,12 +883,238 @@ VIDEO_PROVIDER=ffmpeg
 This fallback creates a camera effect from still images; it is not
 AI-generated motion and is intended only for offline testing.
 
+## Production workflow orchestration
+
+Use the workflow commands to persist a dry-run plan, approve it, execute the
+existing scene pipeline, review results, and resume or selectively regenerate
+without replacing prior runs. Planning and preflight are configuration-only:
+they do not call hosted providers or generate media.
+
+Create a plan:
+
+```powershell
+python -m app.main workflow plan path\to\storyboard.json `
+  --output-dir outputs `
+  --validation-mode deterministic
+```
+
+The JSON response contains the workflow ID, per-scene backend and required
+capabilities, references, object IDs, dependencies, expected outputs,
+approval gates, validation steps, configuration findings, and each
+backend-neutral compiled scene specification (including uncertainty findings).
+It also includes backend-selection rationale and alternatives, structured
+image/video/render/layer/continuity requirements, and explicit cost/resource
+estimate status. Preflight does not invent provider prices: hosted-provider
+cost is reported as unavailable when no estimate is available before
+submission, and resource estimates are marked not calculated. Provider-reported
+costs are recorded with task/layer results when the provider supplies them.
+Route specific scenes with repeated `--backend SCENE_ID=BACKEND_ID` options. Use
+`--require-references` or `--require-annotations` to make the corresponding
+human approvals execution prerequisites. When references are required, first
+use the existing `--prepare-scene-references` and
+`--review-scene-references` commands, then attach the fully approved run:
+
+```powershell
+python -m app.main workflow attach-references WORKFLOW_ID `
+  outputs\reference_run
+python -m app.main workflow approve-plan WORKFLOW_ID `
+  --reviewer "reviewer name" --reason "Plan and references reviewed"
+```
+
+For a single-command flow, `workflow run` creates and displays the same
+offline plan first. Use `--dry-run` to stop there; without it, the CLI asks for
+`APPROVE WORKFLOW` before execution unless `--auto-approve-plan` was explicitly
+selected:
+
+```powershell
+python -m app.main workflow run --storyboard path\to\storyboard.json `
+  --dry-run --output-dir outputs
+```
+
+To execute, omit `--dry-run`. Hosted provider requests additionally require
+`--allow-provider-calls`; scene-image and continuity review options remain
+available. Local-only Blender/FFmpeg runs do not need that permission:
+
+```powershell
+python -m app.main workflow run --storyboard path\to\storyboard.json `
+  --output-dir outputs --review-images --review-continuity
+```
+
+Execute only after reviewing the plan:
+
+```powershell
+python -m app.main workflow execute WORKFLOW_ID `
+  --allow-provider-calls `
+  --review-images `
+  --review-continuity
+```
+
+`--allow-provider-calls` is required when the plan includes hosted video or
+image generation. Grok image generation also asks for the existing explicit
+`APPROVE PAID IMAGE` confirmation. Machine Animation requires a first-frame
+approval. Local-only workflows do not require provider-call permission.
+Optional AI visual validation is also an external provider operation and is
+guarded by the same `--allow-provider-calls` switch.
+
+Validation defaults to deterministic checks. `--validation-mode ai` or
+`both` is available only when `VISION_PROVIDER` and its credential are
+configured. Validation findings remain pending until reviewed in the existing
+workbench; pending or explicitly rejected findings cannot be bypassed by
+automatic approval. To inspect or review results, start the workbench with
+the run directory:
+
+```powershell
+python -m app.main assets review-ui --run-directory outputs\run_DIRECTORY
+```
+
+The dashboard reports scene state, reference and annotation counts,
+validation findings, failures, composition state, provider-reported costs,
+and measured local wall time. Final composition approval can be enabled in a
+plan with `--require-final-approval`; approve or reject it in the dashboard or
+with:
+
+```powershell
+python -m app.main workflow approve-final WORKFLOW_ID `
+  --reviewer "reviewer name" --reason "Final video reviewed"
+```
+
+Resume an interrupted run explicitly:
+
+```powershell
+python -m app.main workflow execute WORKFLOW_ID `
+  --resume --allow-provider-calls
+```
+
+Completed clips are validated against the manifest and their hashes before
+reuse. A saved, submitted Runway task resumes from its task ID and approved
+first-frame snapshot without creating another task. An uncertain
+`submission_pending` marker, changed/missing evidence, or an interrupted
+non-resumable provider task fails closed rather than overwriting evidence or
+silently resubmitting. In those cases, inspect the provider task history and
+start a new workflow only after resolving the original task outcome.
+
+Request regeneration for a validation finding in the workbench, or record the
+same reviewed request through the CLI:
+
+```powershell
+python -m app.main workflow request-regeneration WORKFLOW_ID FINDING_ID `
+  --reviewer "reviewer name" --reason "Requesting a corrected scene"
+```
+
+Then run the selective regeneration:
+
+```powershell
+python -m app.main workflow regenerate WORKFLOW_ID SCENE_ID `
+  --allow-provider-calls
+```
+
+For workflow-backed runs, submitting a regeneration request from the
+workbench records the same workflow-state transition automatically.
+Prior scene versions remain in the run manifest. Downstream scenes and
+composition are marked stale when their dependencies change. Inspect status
+and write a versioned report with:
+
+```powershell
+python -m app.main workflow status WORKFLOW_ID
+python -m app.main workflow report WORKFLOW_ID
+```
+
+Provider costs are recorded only when the provider returns estimated or
+final values. Values remain in provider-specific credit domains; the pipeline
+does not convert credits to currency or invent missing prices. Configure an
+optional budget policy as JSON:
+
+```json
+{
+  "run_limits": {"runway:credits": 100},
+  "scene_limits": {"SCENE_001": {"runway:credits": 25}},
+  "hard_limits": true
+}
+```
+
+Pass it with `--budget-policy-json path\to\budget.json`. A hard budget blocks
+new paid requests when the provider supplies no pre-request estimate, because
+the actual amount cannot be guaranteed in advance. With `hard_limits: false`,
+unknown pre-request amounts are allowed and reported as warnings. Local
+Blender and FFmpeg runs are not assigned provider credits; measured wall time
+is recorded, while CPU time and peak memory remain unknown.
+
+## Production studio (web UI)
+
+The studio is a local browser application on top of the same pipeline. It
+does not render anything itself: every clip is one ordinary workflow run
+(plan → approve → execute) of the existing engine, and the final video is
+joined by the existing FFmpeg composer. The CLI keeps working unchanged.
+
+```powershell
+python -m app.main studio                      # http://127.0.0.1:8765
+python -m app.main studio --mock-providers     # offline: no provider is contacted
+python -m app.main studio --home outputs\studio --port 8765
+```
+
+Mock mode replaces Runway/Veo video and all image generation with labelled
+test patterns (`MOCK` in the UI, `mock: true` in every record). Blender and
+FFmpeg work stays real. The server binds to loopback and has no
+authentication; do not expose it on a network.
+
+Stages (tabs) of a project:
+
+1. **Storyboard** — upload or paste JSON; it is validated with the existing
+   rules. The original file is preserved; edits go to a separate working copy.
+2. **Breakdown** — one clip per scene with stable IDs; edit, split, merge,
+   reorder or revert clips.
+3. **References** (image-first) — *Plan references* derives the needed images
+   from the storyboard data without generating anything: a first frame per
+   clip, an end-state key frame for long clips whose state changes, and a
+   shared anchor for every character, prop or location used by two or more
+   clips. Choose an image provider (Stable Diffusion locally, or Grok
+   Imagine Image 2 via Runway — billable and confirmed explicitly), generate,
+   edit prompts, regenerate, upload your own image, approve or skip. Every
+   image is a new immutable version. An approved first-frame reference
+   becomes that clip's first-frame input for image-to-video backends.
+   End-state and subject references are review aids only: the current
+   Runway integration accepts a first frame and nothing else, and Blender
+   renders from structured geometry, not from images.
+4. **Production** — per-clip recommendation with reasons, requirements and
+   unsupported capabilities; manual override (never silently substituted);
+   hybrid only when the scene declares executable layers. Generation runs as
+   a background job; paid providers need explicit confirmation.
+5. **Clip review** — play, compare versions, approve or reject. Clips are
+   produced in order; changing an approved clip withdraws its approval and
+   flags later clips whose continuity may be affected.
+6. **Master review** — all clips in order, sequence playback, continuity
+   junctions, missing clips.
+7. **Compilation** — when all clips are approved; validates the joined output
+   and writes a report. Replacing one clip only requires recompiling.
+
+Reference prompts are fitted to the image provider selected on the References page (Grok: 2,500 UTF-16 units; Stable Diffusion: 75 CLIP tokens), independent of `IMAGE_PROVIDER`. Grok's API has no negative-prompt field, so exclusions are appended to its prompt as an "Avoid: ..." sentence while they fit; each version records how its negative prompt was handled.
+
+Spending and quality safeguards (generic, data-driven): bulk reference generation covers required references only unless optional ones are included explicitly; queued images can be cancelled before they are sent; regenerating a clip whose inputs are identical to a rejected version asks for confirmation; Generate is disabled when no backend can execute a clip. The storyboard report and the reference cards warn when a scene's start state copies the previous scene's ending although the scenes show different subjects, because generators draw that text literally into the first frame.
+
+Each project lives in its own directory under the studio home
+(`project.json`, `storyboard/`, `references/`, `clips/`, `compilations/`).
+Jobs interrupted by a restart are marked *interrupted*; nothing is reported as
+complete without its file.
+
+Grok note: Grok Imagine Video 1.5 is used through the Runway API by setting
+`RUNWAY_MODEL=grok_imagine_1_5`; the studio labels it accordingly. It is a
+global setting today, not a per-clip choice.
+
+A sample storyboard for trying the studio is in
+`storyboards/samples/coral_reef_explainer.json`.
+
 ## Tests
 
 Run the normal mocked unit suite with:
 
 ```powershell
 pytest
+```
+
+The studio's browser views have Node tests (no browser needed):
+
+```powershell
+node --test app/studio/web/tests/ui.test.mjs
 ```
 
 An optional live-generation test is kept under `tests/optional/` and is skipped

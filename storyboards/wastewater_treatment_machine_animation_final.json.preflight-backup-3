@@ -1,0 +1,421 @@
+{
+  "video_type": "machine_animation",
+  "genre_config": {
+    "color_palette": [
+      "murky olive-brown incoming wastewater with visible suspended solids",
+      "amber-yellow floating oil and grease",
+      "dark-brown settled sediment and sludge",
+      "clearer medium-teal water after separation",
+      "light-blue clarified outlet water"
+    ]
+  },
+  "project": {
+    "title": "Wastewater Treatment – Three-Compartment Separator",
+    "description": "A detailed engineering cutaway showing dirty wastewater entering a three-compartment separator, suspended solids settling, oil and grease rising, a mechanical belt skimmer collecting surface FOG, and clarified water leaving the outlet.",
+    "duration_seconds": 41,
+    "aspect_ratio": "16:9",
+    "visual_style": "Physically plausible engineering 3D cutaway. One fixed wide front three-quarter camera. Preserve the exact horizontal tank, three compartments, two partitions, pipes, transfer tees, surface skimmer, oil collector and lower sludge-drain assembly. Translucent cutaway walls clearly reveal the water and separated materials. No labels, text or unrelated equipment."
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "separator_facility",
+      "name": "Three-compartment wastewater separator",
+      "description": "One horizontal transparent cutaway treatment tank divided into three connected compartments by two fixed internal partitions.",
+      "lighting": "Even industrial lighting with clear visibility through the tank.",
+      "visual_style": "Realistic engineering 3D cutaway with physically plausible water and material movement.",
+      "continuity_anchor": "Fixed left-to-right layout: left inlet, chamber one, first transfer tee, chamber two with surface belt skimmer and oil collector, second transfer tee, chamber three and right outlet. Lower sludge hopper and screw-pump assembly remain beneath the tank. Preserve exact geometry, proportions, pipe positions and camera in every scene."
+    }
+  ],
+  "props": [
+    {
+      "id": "separator_tank",
+      "name": "Separator tank",
+      "description": "Horizontal transparent cutaway tank with three connected compartments and two fixed internal partitions.",
+      "continuity_anchor": "Tank geometry, proportions, three compartments and two partitions never change."
+    },
+    {
+      "id": "inlet_tee",
+      "name": "Inlet tee",
+      "description": "Fixed wastewater inlet pipe with a downward-facing tee at the far left.",
+      "continuity_anchor": "Remains fixed at the left end and discharges into chamber one."
+    },
+    {
+      "id": "first_transfer_tee",
+      "name": "First transfer tee",
+      "description": "Fixed transfer pipe and tee passing through the first internal partition.",
+      "continuity_anchor": "Remains fixed and transfers wastewater from chamber one into chamber two."
+    },
+    {
+      "id": "skimmer_belt",
+      "name": "Surface belt skimmer",
+      "description": "Clearly visible continuous mechanical belt skimmer positioned at the water surface in chamber two.",
+      "continuity_anchor": "The skimmer assembly remains fixed in its original position. Only the belt moves while collecting floating oil and grease."
+    },
+    {
+      "id": "oil_collection_section",
+      "name": "Oil collection section",
+      "description": "Fixed collection receiver beside the chamber-two surface skimmer.",
+      "continuity_anchor": "Remains stationary and receives the oil and grease carried by the skimmer belt."
+    },
+    {
+      "id": "second_transfer_tee",
+      "name": "Second transfer tee",
+      "description": "Fixed transfer pipe and tee passing through the second internal partition.",
+      "continuity_anchor": "Remains fixed and transfers separated water from chamber two into chamber three."
+    },
+    {
+      "id": "outlet_tee",
+      "name": "Clarified-water outlet tee",
+      "description": "Fixed outlet pipe at the far right end of chamber three.",
+      "continuity_anchor": "Remains fixed and discharges clarified water to the right."
+    },
+    {
+      "id": "sludge_drain_screw_pump",
+      "name": "Sludge drain screw-pump assembly",
+      "description": "Lower sludge hopper and screw-pump assembly visible beneath the tank.",
+      "continuity_anchor": "Remains fixed below the tank and inactive throughout this sequence."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "separator_tank"
+      ],
+      "action": "Establish the complete stationary three-compartment separator.",
+      "dialogue": null,
+      "visual_description": "Show the complete empty separator and all major components.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters.",
+        "environment_state": "All tank walls, partitions, pipes and equipment are stationary.",
+        "required_start_state": "Initial empty separator.",
+        "ending_state": "Complete separator geometry is clearly established."
+      },
+      "blocking": "Show the full horizontal tank, all three chambers and both partitions.",
+      "shot_intent": "Establish the equipment geometry before any process action.",
+      "visual_continuity": "Use this exact tank geometry and camera for every following scene.",
+      "negative_prompt": "No extra chambers, pipes, components, labels, text or camera movement."
+    },
+    {
+      "id": "scene_002",
+      "previous_scene_id": "scene_001",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "inlet_tee"
+      ],
+      "action": "Murky dirty wastewater begins entering through the left inlet tee.",
+      "dialogue": null,
+      "visual_description": "Opaque olive-brown wastewater with suspended dark particles enters chamber one.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_001",
+        "character_state": "No characters.",
+        "environment_state": "Tank and all equipment remain stationary.",
+        "required_start_state": "Empty separator; dirty wastewater approaches the left inlet.",
+        "ending_state": "A visible stream of dirty wastewater enters chamber one."
+      },
+      "blocking": "Show dirty water entering chamber one through the left inlet.",
+      "shot_intent": "Make the incoming wastewater visibly dirty from its first appearance.",
+      "visual_continuity": "Preserve the complete tank and fixed camera.",
+      "negative_prompt": "No clean blue influent, no water appearing in other chambers, no moving pipes or partitions."
+    },
+    {
+      "id": "scene_003",
+      "previous_scene_id": "scene_002",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Dirty wastewater accumulates inside chamber one while suspended particles remain mixed throughout it.",
+      "dialogue": null,
+      "visual_description": "Chamber one contains visibly turbid wastewater with many suspended particles.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_002",
+        "character_state": "No characters.",
+        "environment_state": "All equipment remains fixed.",
+        "required_start_state": "Dirty water has just begun entering chamber one.",
+        "ending_state": "Chamber one contains murky wastewater with particles still suspended."
+      },
+      "blocking": "Show the first chamber filling with visibly dirty water; keep particles suspended.",
+      "shot_intent": "Establish that the incoming water carries suspended contaminants.",
+      "visual_continuity": "Keep the same water appearance and tank geometry.",
+      "negative_prompt": "No premature clear water, no sudden sludge mound and no water appearing in chamber three."
+    },
+    {
+      "id": "scene_004",
+      "previous_scene_id": "scene_003",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "first_transfer_tee"
+      ],
+      "action": "Dirty wastewater passes through the first transfer tee into chamber two.",
+      "dialogue": null,
+      "visual_description": "Murky water and suspended particles travel through the first tee into the middle chamber.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_003",
+        "character_state": "No characters.",
+        "environment_state": "Tank, partition and pipes remain stationary.",
+        "required_start_state": "Dirty wastewater is present in chamber one.",
+        "ending_state": "Dirty wastewater has begun entering chamber two through the first transfer tee."
+      },
+      "blocking": "Show dirty water crossing partition one through its fixed tee.",
+      "shot_intent": "Clearly demonstrate the first inter-compartment transfer.",
+      "visual_continuity": "Preserve the same three chambers and fixed pipe positions.",
+      "negative_prompt": "No reverse flow, no teleporting water and no flow through the tank wall."
+    },
+    {
+      "id": "scene_005",
+      "previous_scene_id": "scene_004",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Dirty wastewater spreads through chamber two with suspended solids and oil droplets still mixed in it.",
+      "dialogue": null,
+      "visual_description": "The middle chamber contains murky water, visible suspended grit and small floating oil droplets.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_004",
+        "character_state": "No characters.",
+        "environment_state": "All fixed equipment remains stationary.",
+        "required_start_state": "Dirty wastewater has entered chamber two.",
+        "ending_state": "The middle chamber contains mixed wastewater before separation."
+      },
+      "blocking": "Show the dirty water and contaminants distributed through chamber two; no separation yet.",
+      "shot_intent": "Establish the mixed material state before gravity separation begins.",
+      "visual_continuity": "Keep the same murky influent appearance and fixed tank geometry.",
+      "negative_prompt": "No already-clean water, no completed sludge layer and no operating skimmer yet."
+    },
+    {
+      "id": "scene_006",
+      "previous_scene_id": "scene_005",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Heavier suspended sediment particles gradually sink through the water and collect at the bottom of chamber two.",
+      "dialogue": null,
+      "visual_description": "Individual dark particles descend and form a dark-brown sediment layer on the chamber floor.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_005",
+        "character_state": "No characters.",
+        "environment_state": "Tank and all components remain fixed.",
+        "required_start_state": "Chamber two contains dirty water with suspended solids.",
+        "ending_state": "Most heavier solids have settled into a visible layer at the bottom of chamber two."
+      },
+      "blocking": "Show individual particles moving downward under gravity and accumulating only at the bottom of chamber two.",
+      "shot_intent": "Make sediment settling visibly gradual and understandable.",
+      "visual_continuity": "Keep the water above the settled sediment; preserve the same chamber geometry.",
+      "negative_prompt": "No particles rising, no sludge floating, no sudden solid block appearing and no settling in chamber three."
+    },
+    {
+      "id": "scene_007",
+      "previous_scene_id": "scene_006",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Lighter oil and grease droplets rise through chamber two and merge into a thin amber layer at the water surface.",
+      "dialogue": null,
+      "visual_description": "Amber oil droplets rise and form a distinct floating surface layer above the water.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_006",
+        "character_state": "No characters.",
+        "environment_state": "Tank and equipment remain fixed.",
+        "required_start_state": "Dark-brown sediment is settled at the bottom of chamber two; oil remains dispersed in the water.",
+        "ending_state": "A thin amber FOG layer floats at the surface, above the water and settled sediment."
+      },
+      "blocking": "Show only lighter oil and grease moving upward and collecting at the surface of chamber two.",
+      "shot_intent": "Demonstrate the upward separation of floating oil and grease.",
+      "visual_continuity": "Keep the settled sediment at the bottom and the amber FOG layer at the surface.",
+      "negative_prompt": "No oil sinking, no sludge rising and no FOG appearing in the other chambers."
+    },
+    {
+      "id": "scene_008",
+      "previous_scene_id": "scene_007",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "skimmer_belt"
+      ],
+      "action": "The visible mechanical belt skimmer begins moving along the surface of chamber two and gathers the floating FOG.",
+      "dialogue": null,
+      "visual_description": "The moving belt gathers amber FOG from the water surface.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_007",
+        "character_state": "No characters.",
+        "environment_state": "Tank and skimmer mounting remain fixed; only the belt moves.",
+        "required_start_state": "Amber FOG floats on the surface of chamber two; sediment remains settled below.",
+        "ending_state": "The moving belt has gathered surface FOG and is carrying it toward the collection section."
+      },
+      "blocking": "Belt moves across chamber two and carries FOG toward the collector.",
+      "shot_intent": "Show mechanical belt skimming surface FOG.",
+      "visual_continuity": "Tank fixed; belt moves only.",
+      "negative_prompt": "No other moving parts or camera movement."
+    },
+    {
+      "id": "scene_009",
+      "previous_scene_id": "scene_008",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "skimmer_belt",
+        "oil_collection_section"
+      ],
+      "action": "The moving skimmer belt deposits the collected amber oil and grease into the fixed oil collection section.",
+      "dialogue": null,
+      "visual_description": "Amber FOG drops from the moving belt into the fixed collector.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_008",
+        "character_state": "No characters.",
+        "environment_state": "Tank and collection section remain fixed; belt continues moving.",
+        "required_start_state": "The belt is carrying surface FOG toward the oil collection section.",
+        "ending_state": "Collected FOG is visibly inside the oil receiver; sediment remains at the bottom of chamber two."
+      },
+      "blocking": "Belt deposits amber FOG into the fixed collector.",
+      "shot_intent": "Show FOG entering the collector.",
+      "visual_continuity": "Tank and collector fixed; belt moves only.",
+      "negative_prompt": "No collector movement or sludge transfer."
+    },
+    {
+      "id": "scene_010",
+      "previous_scene_id": "scene_009",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "second_transfer_tee"
+      ],
+      "action": "Separated water from chamber two flows through the second transfer tee into chamber three.",
+      "dialogue": null,
+      "visual_description": "The clearer middle water layer passes through the second tee into the final chamber.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_009",
+        "character_state": "No characters.",
+        "environment_state": "All tank components remain stationary.",
+        "required_start_state": "FOG is in the collector and heavy sediment remains at the bottom of chamber two.",
+        "ending_state": "Separated water has entered chamber three through the second transfer tee."
+      },
+      "blocking": "Show water crossing partition two through its fixed tee.",
+      "shot_intent": "Clearly demonstrate the second transfer without carrying separated material forward.",
+      "visual_continuity": "Preserve all material locations and fixed tank geometry.",
+      "negative_prompt": "No reverse flow, no sludge or FOG passing through the tee and no water teleporting."
+    },
+    {
+      "id": "scene_011",
+      "previous_scene_id": "scene_010",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Clearer, visibly cleaner water accumulates in chamber three, with very few suspended particles.",
+      "dialogue": null,
+      "visual_description": "Chamber three contains translucent light-blue clarified water, visibly cleaner than the dirty influent.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_010",
+        "character_state": "No characters.",
+        "environment_state": "All tank components remain fixed.",
+        "required_start_state": "Separated water is entering chamber three.",
+        "ending_state": "Chamber three visibly contains clarified water; collected FOG and settled sludge remain in their respective locations."
+      },
+      "blocking": "Show the water in chamber three as clearer and lighter than the wastewater in the first chamber.",
+      "shot_intent": "Make the improvement in water clarity visually apparent.",
+      "visual_continuity": "Maintain dirty influent, separated chamber-two layers and clear chamber-three water.",
+      "negative_prompt": "No dirty brown effluent, no FOG or sludge in chamber three and no extra chambers."
+    },
+    {
+      "id": "scene_012",
+      "previous_scene_id": "scene_011",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "outlet_tee"
+      ],
+      "action": "Clarified light-blue water exits through the fixed outlet tee at the far right.",
+      "dialogue": null,
+      "visual_description": "A steady stream of clear light-blue water discharges from the right outlet.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Front",
+        "movement": "Static"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_011",
+        "character_state": "No characters.",
+        "environment_state": "Tank and all equipment remain stationary.",
+        "required_start_state": "Chamber three contains clarified water; FOG is collected and sediment remains settled.",
+        "ending_state": "Clarified water exits at the right while the complete separator remains visible."
+      },
+      "blocking": "Show clarified water exiting through the fixed right outlet.",
+      "shot_intent": "Complete the process with a clear final effluent discharge.",
+      "visual_continuity": "Preserve all three chambers, the collected FOG, settled sediment and fixed camera.",
+      "negative_prompt": "No dirty water exiting, no sludge or FOG in the outlet, no altered tank geometry and no camera movement."
+    }
+  ]
+}

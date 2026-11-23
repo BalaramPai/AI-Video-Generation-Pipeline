@@ -52,7 +52,13 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
                 "Bearer test-runway-secret"
             )
             assert request.headers["X-Runway-Version"] == RUNWAY_API_VERSION
-            return httpx.Response(200, json={"id": "task-123"})
+            return httpx.Response(
+                200,
+                json={
+                    "id": "task-123",
+                    "estimatedCost": {"credits": 12.5},
+                },
+            )
         if request.url.path == "/v1/tasks/task-123":
             poll_count += 1
             if poll_count == 1:
@@ -66,6 +72,7 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
                     "id": "task-123",
                     "status": "SUCCEEDED",
                     "output": ["https://cdn.runwayml.com/clip.mp4"],
+                    "cost": {"credits": 11},
                 },
             )
         if request.url.host == "cdn.runwayml.com":
@@ -99,6 +106,8 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
     assert result.provider == "runway"
     assert result.generation_id == "task-123"
     assert result.duration_seconds == 5
+    assert result.metadata["estimated_cost_credits"] == 12.5
+    assert result.metadata["final_cost_credits"] == 11
 
 
 def test_grok_imagine_uses_model_specific_image_payload(tmp_path):
@@ -140,6 +149,7 @@ def test_grok_imagine_uses_model_specific_image_payload(tmp_path):
     assert "ratio" not in payload
     assert payload["promptText"] == "Continue the previous scene."
     assert result.metadata["model"] == "grok_imagine_1_5"
+    assert result.metadata["provider_task_status"] == "SUCCEEDED"
 
 
 @pytest.mark.parametrize(
@@ -380,6 +390,45 @@ def test_interrupted_runway_task_resumes_without_resubmitting(tmp_path):
     assert result.generation_id == "resumable-task"
     assert not task_state_path.exists()
     assert not (tmp_path / "scene.runway-input.png").exists()
+
+
+def test_indeterminate_runway_submission_blocks_duplicate_request(tmp_path):
+    image_path = tmp_path / "scene.png"
+    image_path.write_bytes(b"image")
+    output_path = tmp_path / "scene.mp4"
+    post_count = 0
+
+    def handle_request(request):
+        nonlocal post_count
+        if request.method == "POST":
+            post_count += 1
+            raise httpx.ReadTimeout("response lost", request=request)
+        pytest.fail(f"Unexpected request: {request.url}")
+
+    with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+        provider = _provider(client)
+        with pytest.raises(VideoProviderError, match="outcome is uncertain"):
+            provider.generate_video(
+                prompt="A test clip.",
+                output_path=output_path,
+                duration_seconds=5,
+                first_frame=image_path,
+            )
+
+        task_state_path = tmp_path / "scene.runway-task.json"
+        task_state = json.loads(task_state_path.read_text(encoding="utf-8"))
+        assert task_state["status"] == "submission_pending"
+        assert (tmp_path / "scene.runway-input.png").is_file()
+
+        with pytest.raises(VideoProviderError, match="may have reached"):
+            provider.generate_video(
+                prompt="A test clip.",
+                output_path=output_path,
+                duration_seconds=5,
+                first_frame=image_path,
+            )
+
+    assert post_count == 1
 
 
 def test_runway_does_not_resubmit_when_saved_request_changed(tmp_path):

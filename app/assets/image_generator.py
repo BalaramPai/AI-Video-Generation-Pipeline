@@ -1,14 +1,22 @@
 import json
 import logging
 import re
+from contextlib import contextmanager
+from contextvars import ContextVar
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Sequence
+from typing import Any, Iterator, Sequence
 
 import torch
 from diffusers import StableDiffusionPipeline
 
-from app.config import IMAGE_TO_IMAGE_STRENGTH
+from app.config import (
+    IMAGE_PROVIDER,
+    IMAGE_TO_IMAGE_STRENGTH,
+    RUNWAY_API_SECRET,
+    RUNWAY_IMAGE_POLL_INTERVAL_SECONDS,
+    RUNWAY_IMAGE_TIMEOUT_SECONDS,
+)
 from app.prompt_validation import PromptLimitError
 from app.storyboard.models import (
     Prop,
@@ -30,6 +38,7 @@ CHARACTER_IMAGE_NEGATIVE_PROMPT = (
 )
 # Keep two CLIP positions free for BOS/EOS, leaving 75 input IDs total.
 IMAGE_PROMPT_MAX_TOKENS = 75
+GROK_IMAGE_PROMPT_MAX_CHARACTERS = 2500
 IMAGE_NUM_INFERENCE_STEPS = 35
 IMAGE_GUIDANCE_SCALE = 6.5
 
@@ -106,10 +115,88 @@ def _token_count(
     return int(encoded["input_ids"].shape[1])
 
 
+# Optional per-request override of the provider whose prompt budget the
+# builders fit to. A ContextVar is local to the current thread/context, so a
+# caller (e.g. the studio previewing a prompt for a provider chosen in the UI)
+# cannot affect concurrent generation. Unset, IMAGE_PROVIDER applies as before.
+_PROMPT_PROVIDER: ContextVar[str | None] = ContextVar(
+    "image_prompt_provider", default=None
+)
+
+
+def _prompt_provider() -> str:
+    return _PROMPT_PROVIDER.get() or IMAGE_PROVIDER
+
+
+@contextmanager
+def image_prompt_provider(provider_name: str | None) -> Iterator[None]:
+    """Fit image prompts built inside this block to ``provider_name``."""
+    token = _PROMPT_PROVIDER.set(
+        provider_name.strip().lower() if provider_name else None
+    )
+    try:
+        yield
+    finally:
+        _PROMPT_PROVIDER.reset(token)
+
+
+def _image_prompt_limit() -> tuple[int, str]:
+    if _prompt_provider() == "grok":
+        return GROK_IMAGE_PROMPT_MAX_CHARACTERS, "UTF-16 code units"
+    return IMAGE_PROMPT_MAX_TOKENS, "tokens"
+
+
+def _image_prompt_length(prompt: str) -> int:
+    if _prompt_provider() == "grok":
+        return len(prompt.encode("utf-16-le")) // 2
+    return _token_count(prompt)
+
+
+def _image_prompt_length_diagnostics(prompt: str) -> dict[str, object]:
+    limit, unit = _image_prompt_limit()
+    diagnostics: dict[str, object] = {
+        "image_prompt_length": _image_prompt_length(prompt),
+        "image_prompt_length_limit": limit,
+        "image_prompt_counting_unit": (
+            "CLIP tokens" if unit == "tokens" else unit
+        ),
+    }
+    if _prompt_provider() != "grok":
+        diagnostics.update(
+            {
+                "image_prompt_token_count": _token_count(prompt),
+                "image_prompt_token_limit": IMAGE_PROMPT_MAX_TOKENS,
+            }
+        )
+    return diagnostics
+
+
+def append_scene_image_context(prompt: str, context: str) -> tuple[str, bool]:
+    """Append relevant optional context only when the provider limit permits."""
+    compact_context = " ".join(context.split())
+    if not compact_context:
+        return prompt, False
+    addition = f"Approved visual context: {compact_context}"
+    candidate = f"{prompt}, {addition}"
+    limit, _ = _image_prompt_limit()
+    if _image_prompt_length(candidate) > limit:
+        logger.info(
+            "Approved visual context omitted to preserve the required image "
+            "prompt within the provider limit.",
+            extra={"image_prompt_context_omitted": True},
+        )
+        return prompt, False
+    return candidate, True
+
+
 def _fit_image_prompt(
     required_components: Sequence[str],
     label: str,
     optional_components: Sequence[tuple[str, str]] = (),
+    *,
+    strict_required: bool = False,
+    scene_id: str | None = None,
+    compilation_diagnostics: dict | None = None,
 ) -> str:
     """Fit complete, prioritized prompt sections without clipping text."""
     required = [
@@ -120,11 +207,46 @@ def _fit_image_prompt(
     if not required:
         raise ValueError(f"{label} has no required scene information.")
 
+    prompt_limit, length_unit = _image_prompt_limit()
+    prompt_length = _image_prompt_length
+    provider_name = (
+        "Grok Imagine Image 2"
+        if _prompt_provider() == "grok"
+        else "Stable Diffusion"
+    )
+    if strict_required:
+        complete_prompt = ", ".join(required)
+        complete_length = prompt_length(complete_prompt)
+        if complete_length > prompt_limit:
+            candidate = ""
+            overflow_fields: list[str] = []
+            for component in required:
+                candidate = (
+                    f"{candidate}, {component}" if candidate else component
+                )
+                if prompt_length(candidate) > prompt_limit:
+                    heading, separator, _ = component.partition(":")
+                    overflow_fields.append(
+                        heading.strip() if separator else component
+                    )
+                    break
+            raise PromptLimitError(
+                f"{label} essential composition details exceed the "
+                f"{provider_name} prompt limit; shorten the storyboard fields. "
+                "Essential genre instructions were not omitted or truncated.",
+                scene_id=scene_id or "unknown scene",
+                prompt_type="genre image prompt",
+                actual_length=complete_length,
+                limit=prompt_limit,
+                length_unit=length_unit,
+                required_fields=tuple(overflow_fields),
+            )
+
     prompt = ""
     omitted_components = []
     for component in required:
         candidate = f"{prompt}, {component}" if prompt else component
-        if _token_count(candidate) <= IMAGE_PROMPT_MAX_TOKENS:
+        if prompt_length(candidate) <= prompt_limit:
             prompt = candidate
         else:
             heading, separator, _ = component.partition(":")
@@ -135,7 +257,7 @@ def _fit_image_prompt(
     if not prompt:
         raise ValueError(
             f"{label} could not fit any complete required section within "
-            f"the {IMAGE_PROMPT_MAX_TOKENS}-token Stable Diffusion limit. "
+            f"the {prompt_limit} {length_unit} {provider_name} limit. "
             "Shorten the storyboard's subject or continuity fields."
         )
 
@@ -151,19 +273,22 @@ def _fit_image_prompt(
             extra={
                 "prompt_label": label,
                 "omitted_components": omitted_components,
-                "token_limit": IMAGE_PROMPT_MAX_TOKENS,
-                "final_token_count": _token_count(prompt),
+                "prompt_limit": prompt_limit,
+                "counting_unit": length_unit,
+                "final_prompt_length": prompt_length(prompt),
             },
         )
 
+    selected_optional: list[str] = []
     omitted: list[str] = []
     for name, component in optional_components:
         compact_component = " ".join(component.split())
         if not compact_component:
             continue
         candidate = f"{prompt}, {compact_component}"
-        if _token_count(candidate) <= IMAGE_PROMPT_MAX_TOKENS:
+        if prompt_length(candidate) <= prompt_limit:
             prompt = candidate
+            selected_optional.append(name)
         else:
             omitted.append(name)
 
@@ -172,6 +297,20 @@ def _fit_image_prompt(
             "Optional Stable Diffusion prompt context omitted to preserve "
             "required scene facts",
             extra={"prompt_label": label, "omitted_context": omitted},
+        )
+    if compilation_diagnostics is not None:
+        compilation_diagnostics.update(
+            {
+                "selected_prompt_sections": [
+                    component.partition(":")[0].strip()
+                    for component in required
+                ] + selected_optional,
+                "omitted_optional_sections": omitted,
+                "omitted_required_sections": [],
+            }
+        )
+        compilation_diagnostics.update(
+            _image_prompt_length_diagnostics(prompt)
         )
     return prompt
 
@@ -232,6 +371,39 @@ def build_initial_scene_negative_prompt(
                 "duplicate objects",
                 "repeated objects",
             )
+        )
+    from app.video.genres import strategy_for_storyboard
+
+    strategy = strategy_for_storyboard(storyboard)
+    if strategy is not None and strategy.initial_image_negative_prompt:
+        custom_negative_prompt = ", ".join(
+            value.strip()
+            for value in (
+                (
+                    scene.negative_prompt
+                    if not scene.initial_image_negative_prompt
+                    else ""
+                ),
+                scene.initial_image_negative_prompt,
+                strategy.initial_image_negative_prompt,
+            )
+            if value.strip()
+        )
+        return build_scene_negative_prompt(
+            scene,
+            negative_prompt=custom_negative_prompt,
+        )
+    if scene.initial_image_negative_prompt:
+        custom_negative_prompt = ", ".join(
+            value.strip()
+            for value in (
+                scene.initial_image_negative_prompt,
+            )
+            if value and value.strip()
+        )
+        return build_scene_negative_prompt(
+            scene,
+            negative_prompt=custom_negative_prompt,
         )
     return build_scene_negative_prompt(scene)
 
@@ -423,7 +595,18 @@ def _compact_prop_prompt(prop: Prop) -> str:
 def build_scene_image_prompt(
     storyboard: Storyboard,
     scene: Scene,
+    compilation_diagnostics: dict | None = None,
 ) -> str:
+    from app.video.genres import strategy_for_storyboard
+
+    strategy = strategy_for_storyboard(storyboard)
+    if strategy is not None:
+        return strategy.build_image_prompt(
+            storyboard,
+            scene,
+            compilation_diagnostics=compilation_diagnostics,
+        )
+
     required, optional = _scene_image_prompt_components(
         storyboard,
         scene,
@@ -432,6 +615,7 @@ def build_scene_image_prompt(
         required,
         "Scene image prompt",
         optional_components=optional,
+        compilation_diagnostics=compilation_diagnostics,
     )
 
 
@@ -440,6 +624,7 @@ def _fit_initial_scene_image_prompt(
     optional_components: Sequence[tuple[str, str]],
     *,
     scene_id: str,
+    compilation_diagnostics: dict | None = None,
 ) -> str:
     def join_section(existing: str, component: str) -> str:
         previous = existing.rstrip().rstrip(".,;")
@@ -454,35 +639,44 @@ def _fit_initial_scene_image_prompt(
     for field, component in normalized_required:
         candidate = join_section(prompt, component)
         prompt = candidate
-    prompt_token_count = _token_count(prompt)
-    if prompt_token_count > IMAGE_PROMPT_MAX_TOKENS:
+    prompt_limit, length_unit = _image_prompt_limit()
+    prompt_length = _image_prompt_length
+    provider_name = (
+        "Grok Imagine Image 2"
+        if _prompt_provider() == "grok"
+        else "Stable Diffusion"
+    )
+    prompt_count = prompt_length(prompt)
+    if prompt_count > prompt_limit:
         crossing_fields: list[str] = []
         candidate = ""
         for field, component in normalized_required:
             candidate = join_section(candidate, component)
-            if _token_count(candidate) > IMAGE_PROMPT_MAX_TOKENS:
+            if prompt_length(candidate) > prompt_limit:
                 crossing_fields.append(field)
                 break
         raise PromptLimitError(
-            "Initial scene composition details exceed the Stable Diffusion "
+            f"Initial scene composition details exceed the {provider_name} "
             "prompt limit; shorten the storyboard fields. Essential "
             "composition details were not omitted or truncated.",
             scene_id=scene_id,
             prompt_type="initial image prompt",
-            actual_length=prompt_token_count,
-            limit=IMAGE_PROMPT_MAX_TOKENS,
-            length_unit="tokens",
+            actual_length=prompt_count,
+            limit=prompt_limit,
+            length_unit=length_unit,
             required_fields=tuple(crossing_fields),
         )
 
+    selected_optional: list[str] = []
     omitted: list[str] = []
     for name, component in optional_components:
         compact_component = " ".join(component.split())
         if not compact_component:
             continue
         candidate = join_section(prompt, compact_component)
-        if _token_count(candidate) <= IMAGE_PROMPT_MAX_TOKENS:
+        if prompt_length(candidate) <= prompt_limit:
             prompt = candidate
+            selected_optional.append(name)
         else:
             omitted.append(name)
 
@@ -493,9 +687,23 @@ def _fit_initial_scene_image_prompt(
             extra={
                 "prompt_label": "Initial scene image prompt",
                 "omitted_context": omitted,
-                "token_limit": IMAGE_PROMPT_MAX_TOKENS,
-                "final_token_count": _token_count(prompt),
+                "prompt_limit": prompt_limit,
+                "counting_unit": length_unit,
+                "final_prompt_length": prompt_length(prompt),
             },
+        )
+    if compilation_diagnostics is not None:
+        compilation_diagnostics.update(
+            {
+                "selected_prompt_sections": [
+                    field for field, _ in normalized_required
+                ] + selected_optional,
+                "omitted_optional_sections": omitted,
+                "omitted_required_sections": [],
+            }
+        )
+        compilation_diagnostics.update(
+            _image_prompt_length_diagnostics(prompt)
         )
     return prompt
 
@@ -503,7 +711,18 @@ def _fit_initial_scene_image_prompt(
 def build_initial_scene_image_prompt(
     storyboard: Storyboard,
     scene: Scene,
+    compilation_diagnostics: dict | None = None,
 ) -> str:
+    from app.video.genres import strategy_for_storyboard
+
+    strategy = strategy_for_storyboard(storyboard)
+    if strategy is not None:
+        return strategy.build_image_prompt(
+            storyboard,
+            scene,
+            compilation_diagnostics=compilation_diagnostics,
+        )
+
     location = next(
         location
         for location in storyboard.locations
@@ -696,14 +915,33 @@ def build_initial_scene_image_prompt(
         required,
         optional,
         scene_id=scene.id,
+        compilation_diagnostics=compilation_diagnostics,
     )
 
 
 MODEL_ID = "runwayml/stable-diffusion-v1-5"
-TOKENIZER = CLIPTokenizer.from_pretrained(
-    MODEL_ID,
-    subfolder="tokenizer",
-)
+
+
+class _LazyClipTokenizer:
+    def __init__(self) -> None:
+        self._tokenizer: CLIPTokenizer | None = None
+
+    def _load(self) -> CLIPTokenizer:
+        if self._tokenizer is None:
+            self._tokenizer = CLIPTokenizer.from_pretrained(
+                MODEL_ID,
+                subfolder="tokenizer",
+            )
+        return self._tokenizer
+
+    def __call__(self, *args: Any, **kwargs: Any) -> Any:
+        return self._load()(*args, **kwargs)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._load(), name)
+
+
+TOKENIZER = _LazyClipTokenizer()
 _pipe = None
 
 def get_pipeline():
@@ -728,14 +966,42 @@ def generate_scene_image(
     negative_prompt: str | None = None,
     aspect_ratio: str = "16:9",
     metadata_path: str | Path | None = None,
+    provider_name: str | None = None,
 ) -> str:
 
     output = Path(output_path)
+    selected_provider = (
+        IMAGE_PROVIDER if provider_name is None else provider_name.strip().lower()
+    )
 
     output.parent.mkdir(
         parents=True,
         exist_ok=True,
     )
+
+    if selected_provider == "grok":
+        from app.assets.runway_image_provider import (
+            GROK_IMAGE_MODEL,
+            RunwayImageGenerationProvider,
+        )
+
+        provider = RunwayImageGenerationProvider(
+            api_secret=RUNWAY_API_SECRET,
+            model=GROK_IMAGE_MODEL,
+            poll_interval_seconds=RUNWAY_IMAGE_POLL_INTERVAL_SECONDS,
+            timeout_seconds=RUNWAY_IMAGE_TIMEOUT_SECONDS,
+        )
+        provider.generate_image(
+            prompt=prompt,
+            output_path=output,
+            aspect_ratio=aspect_ratio,
+            metadata_path=metadata_path,
+        )
+        return str(output)
+    if selected_provider != "stable_diffusion":
+        raise ValueError(
+            f"Unsupported scene image provider {selected_provider!r}."
+        )
 
     effective_negative_prompt = negative_prompt or IMAGE_NEGATIVE_PROMPT
     _validate_pipeline_prompts(prompt, effective_negative_prompt, TOKENIZER)
@@ -788,11 +1054,23 @@ def build_continuity_image_prompt(
     storyboard: Storyboard,
     scene: Scene,
     reference_frames: list[str],
+    compilation_diagnostics: dict | None = None,
 ) -> str:
 
     if not reference_frames:
         raise ValueError(
             "Scene 2 requires continuity reference frames."
+        )
+
+    from app.video.genres import strategy_for_storyboard
+
+    strategy = strategy_for_storyboard(storyboard)
+    if strategy is not None:
+        return strategy.build_image_prompt(
+            storyboard,
+            scene,
+            continuity=True,
+            compilation_diagnostics=compilation_diagnostics,
         )
 
     required, optional = _scene_image_prompt_components(
@@ -804,6 +1082,7 @@ def build_continuity_image_prompt(
         required,
         "Continuity image prompt",
         optional_components=optional,
+        compilation_diagnostics=compilation_diagnostics,
     )
 
 def generate_scene_image_from_reference(

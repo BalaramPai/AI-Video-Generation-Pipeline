@@ -1,0 +1,1035 @@
+{
+  "video_type": "solar_system_explainer",
+  "genre_config": {
+    "scene_planning": {
+      "scene_001": {
+        "resolution": [1280, 720],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_001",
+          "duration_seconds": 5,
+          "resolution": [1280, 720],
+          "frame_rate": 24,
+          "visual_description": "A clean schematic establishing view of the Sun and all eight planets on distinct orbital paths. The scale is intentionally compressed and not astronomically proportional.",
+          "narrative_action": "Establish the complete solar system before orbital movement begins.",
+          "shot_intent": "Show the Sun and Mercury through Neptune together in a wide view.",
+          "visual_continuity": "Use the same deep-space background, body identities, colors, and schematic orbit layout in the next scene.",
+          "negative_prompt": "No extra planets, duplicate celestial bodies, labels, captions, UI, or photorealistic scale claims.",
+          "genre": "solar_system_explainer",
+          "visual_style": "Polished educational 3D schematic; luminous Sun; clearly differentiated planets; dark navy space; intentionally not to scale.",
+          "environment": {
+            "entity_id": "SPACE",
+            "name": "Deep space",
+            "description": "A quiet, uncluttered deep-space background.",
+            "visual_style": "Dark navy with sparse, subtle stars.",
+            "lighting": "Soft fill light with clear planet silhouettes."
+          },
+          "camera": {
+            "shot_type": "Wide establishing shot",
+            "angle": "Elevated oblique view of the orbital plane",
+            "movement": "Locked wide view",
+            "position": [0.0, -32.0, 22.0],
+            "target": [0.0, 0.0, 0.0],
+            "lens_mm": 28.0
+          },
+          "lighting": {
+            "key": "Warm emission from the Sun",
+            "fill": "Low-intensity cool space fill"
+          },
+          "entry_state": {
+            "summary": "All bodies are positioned on their schematic orbital paths before motion.",
+            "entity_states": {
+              "SUN": "Centered and glowing.",
+              "MERCURY": "On the innermost orbit.",
+              "VENUS": "On the second orbit.",
+              "EARTH": "On the third orbit.",
+              "MARS": "On the fourth orbit.",
+              "JUPITER": "On the fifth orbit.",
+              "SATURN": "On the sixth orbit.",
+              "URANUS": "On the seventh orbit.",
+              "NEPTUNE": "On the outermost orbit."
+            }
+          },
+          "exit_state": {
+            "summary": "The wide view holds with all eight planets visible around the Sun."
+          },
+          "entities": [
+            {
+              "entity_id": "SPACE",
+              "name": "Deep space",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Dark navy star field."
+              }
+            },
+            {
+              "entity_id": "SUN",
+              "name": "Sun",
+              "entity_type": "star",
+              "position": [0.0, 0.0, 0.0],
+              "dimensions": [2.8, 2.8, 2.8],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [1.0, 0.56, 0.12, 1.0],
+                "emission_strength": 2.0,
+                "smooth_shading": true
+              },
+              "visual_properties": {
+                "description": "Bright central star."
+              }
+            },
+            {
+              "entity_id": "MERCURY",
+              "name": "Mercury",
+              "entity_type": "planet",
+              "position": [2.8, 0.0, 0.0],
+              "dimensions": [0.3, 0.3, 0.3],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.52, 0.5, 0.46, 1.0],
+                "roughness": 0.8,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 2.8
+              }
+            },
+            {
+              "entity_id": "VENUS",
+              "name": "Venus",
+              "entity_type": "planet",
+              "position": [3.464, 2.0, 0.0],
+              "dimensions": [0.48, 0.48, 0.48],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.88, 0.63, 0.32, 1.0],
+                "roughness": 0.72,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 4.0
+              }
+            },
+            {
+              "entity_id": "EARTH",
+              "name": "Earth",
+              "entity_type": "planet",
+              "position": [-5.5, 0.0, 0.0],
+              "dimensions": [0.52, 0.52, 0.52],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.12, 0.38, 0.88, 1.0],
+                "roughness": 0.6,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 5.5
+              }
+            },
+            {
+              "entity_id": "MARS",
+              "name": "Mars",
+              "entity_type": "planet",
+              "position": [0.0, -7.0, 0.0],
+              "dimensions": [0.38, 0.38, 0.38],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.78, 0.25, 0.16, 1.0],
+                "roughness": 0.82,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 7.0
+              }
+            },
+            {
+              "entity_id": "JUPITER",
+              "name": "Jupiter",
+              "entity_type": "planet",
+              "position": [-7.071, 7.071, 0.0],
+              "dimensions": [0.95, 0.95, 0.95],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.72, 0.51, 0.36, 1.0],
+                "roughness": 0.76,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 10.0
+              }
+            },
+            {
+              "entity_id": "SATURN",
+              "name": "Saturn",
+              "entity_type": "planet",
+              "position": [0.0, 13.0, 0.0],
+              "dimensions": [0.82, 0.82, 0.82],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.88, 0.75, 0.48, 1.0],
+                "roughness": 0.72,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 13.0
+              }
+            },
+            {
+              "entity_id": "URANUS",
+              "name": "Uranus",
+              "entity_type": "planet",
+              "position": [-13.856, -8.0, 0.0],
+              "dimensions": [0.66, 0.66, 0.66],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.42, 0.78, 0.83, 1.0],
+                "roughness": 0.68,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 16.0
+              }
+            },
+            {
+              "entity_id": "NEPTUNE",
+              "name": "Neptune",
+              "entity_type": "planet",
+              "position": [19.0, 0.0, 0.0],
+              "dimensions": [0.64, 0.64, 0.64],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.16, 0.32, 0.86, 1.0],
+                "roughness": 0.68,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 19.0
+              }
+            }
+          ],
+          "actions": [],
+          "layers": [],
+          "issues": []
+        }
+      },
+      "scene_002": {
+        "resolution": [1280, 720],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 7,
+          "resolution": [1280, 720],
+          "frame_rate": 24,
+          "visual_description": "The Sun remains centered as all eight planets move along separate schematic orbital arcs. Inner planets move visibly faster than outer planets. The camera pushes in toward Mercury, Venus, Earth, and Mars.",
+          "narrative_action": "Animate each planet along its own timed orbital path while the view gradually moves toward the inner solar system.",
+          "shot_intent": "Make the different orbital speeds readable and finish with the inner planets prominent.",
+          "visual_continuity": "Begin at the exact body positions and colors from the establishing scene; preserve the Sun as the orbital center.",
+          "negative_prompt": "No planet swaps, duplicate bodies, reversed orbital order, labels, captions, or sudden camera cuts.",
+          "genre": "solar_system_explainer",
+          "visual_style": "Polished educational 3D schematic; luminous Sun; clearly differentiated planets; dark navy space; intentionally not to scale.",
+          "environment": {
+            "entity_id": "SPACE",
+            "name": "Deep space",
+            "description": "The same uncluttered deep-space setting.",
+            "visual_style": "Dark navy with sparse, subtle stars.",
+            "lighting": "Soft fill light with clear planet silhouettes."
+          },
+          "camera": {
+            "shot_type": "Wide-to-medium orbital shot",
+            "angle": "Elevated oblique view of the orbital plane",
+            "movement": "Smooth continuous dolly-in toward the inner planets; no cut during the move.",
+            "position": [0.0, -32.0, 22.0],
+            "target": [-2.0, -1.0, 0.0],
+            "lens_mm": 35.0
+          },
+          "lighting": {
+            "key": "Warm emission from the Sun",
+            "fill": "Low-intensity cool space fill"
+          },
+          "entry_state": {
+            "summary": "All bodies begin at the establishing-shot orbital positions.",
+            "entity_states": {
+              "SUN": "Centered and glowing.",
+              "MERCURY": "At [2.8, 0.0, 0.0].",
+              "VENUS": "At [3.464, 2.0, 0.0].",
+              "EARTH": "At [-5.5, 0.0, 0.0].",
+              "MARS": "At [0.0, -7.0, 0.0].",
+              "JUPITER": "At [-7.071, 7.071, 0.0].",
+              "SATURN": "At [0.0, 13.0, 0.0].",
+              "URANUS": "At [-13.856, -8.0, 0.0].",
+              "NEPTUNE": "At [19.0, 0.0, 0.0]."
+            }
+          },
+          "exit_state": {
+            "summary": "The planets have advanced along their separate paths; Earth ends at [-4.763, -2.75, 0.0], ready for the close-up.",
+            "entity_states": {
+              "SUN": "Centered and stationary.",
+              "MERCURY": "Advanced 240 degrees on its schematic orbit.",
+              "VENUS": "Advanced 80 degrees on its schematic orbit.",
+              "EARTH": "At [-4.763, -2.75, 0.0].",
+              "MARS": "Advanced 20 degrees on its schematic orbit.",
+              "JUPITER": "Advanced 15 degrees on its schematic orbit.",
+              "SATURN": "Advanced 10 degrees on its schematic orbit.",
+              "URANUS": "Advanced 3 degrees on its schematic orbit.",
+              "NEPTUNE": "Advanced 3 degrees on its schematic orbit."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "SPACE",
+              "name": "Deep space",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Dark navy star field."
+              }
+            },
+            {
+              "entity_id": "SUN",
+              "name": "Sun",
+              "entity_type": "star",
+              "position": [0.0, 0.0, 0.0],
+              "dimensions": [2.8, 2.8, 2.8],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [1.0, 0.56, 0.12, 1.0],
+                "emission_strength": 2.0,
+                "smooth_shading": true
+              }
+            },
+            {
+              "entity_id": "MERCURY",
+              "name": "Mercury",
+              "entity_type": "planet",
+              "position": [2.8, 0.0, 0.0],
+              "dimensions": [0.3, 0.3, 0.3],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.52, 0.5, 0.46, 1.0],
+                "roughness": 0.8,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 2.8
+              }
+            },
+            {
+              "entity_id": "VENUS",
+              "name": "Venus",
+              "entity_type": "planet",
+              "position": [3.464, 2.0, 0.0],
+              "dimensions": [0.48, 0.48, 0.48],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.88, 0.63, 0.32, 1.0],
+                "roughness": 0.72,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 4.0
+              }
+            },
+            {
+              "entity_id": "EARTH",
+              "name": "Earth",
+              "entity_type": "planet",
+              "position": [-5.5, 0.0, 0.0],
+              "dimensions": [0.52, 0.52, 0.52],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.12, 0.38, 0.88, 1.0],
+                "roughness": 0.6,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 5.5
+              }
+            },
+            {
+              "entity_id": "MARS",
+              "name": "Mars",
+              "entity_type": "planet",
+              "position": [0.0, -7.0, 0.0],
+              "dimensions": [0.38, 0.38, 0.38],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.78, 0.25, 0.16, 1.0],
+                "roughness": 0.82,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 7.0
+              }
+            },
+            {
+              "entity_id": "JUPITER",
+              "name": "Jupiter",
+              "entity_type": "planet",
+              "position": [-7.071, 7.071, 0.0],
+              "dimensions": [0.95, 0.95, 0.95],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.72, 0.51, 0.36, 1.0],
+                "roughness": 0.76,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 10.0
+              }
+            },
+            {
+              "entity_id": "SATURN",
+              "name": "Saturn",
+              "entity_type": "planet",
+              "position": [0.0, 13.0, 0.0],
+              "dimensions": [0.82, 0.82, 0.82],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.88, 0.75, 0.48, 1.0],
+                "roughness": 0.72,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 13.0
+              }
+            },
+            {
+              "entity_id": "URANUS",
+              "name": "Uranus",
+              "entity_type": "planet",
+              "position": [-13.856, -8.0, 0.0],
+              "dimensions": [0.66, 0.66, 0.66],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.42, 0.78, 0.83, 1.0],
+                "roughness": 0.68,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 16.0
+              }
+            },
+            {
+              "entity_id": "NEPTUNE",
+              "name": "Neptune",
+              "entity_type": "planet",
+              "position": [19.0, 0.0, 0.0],
+              "dimensions": [0.64, 0.64, 0.64],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.16, 0.32, 0.86, 1.0],
+                "roughness": 0.68,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits SUN",
+                "orbit_radius_schematic_units": 19.0
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "orbit-mercury",
+              "operation": "follow_path",
+              "sequence_order": 0,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "MERCURY",
+              "parameters": {
+                "path": [
+                  [2.8, 0.0, 0.0],
+                  [1.4, 2.425, 0.0],
+                  [-1.4, 2.425, 0.0],
+                  [-2.8, 0.0, 0.0],
+                  [-1.4, -2.425, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-venus",
+              "operation": "follow_path",
+              "sequence_order": 1,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "VENUS",
+              "parameters": {
+                "path": [
+                  [3.464, 2.0, 0.0],
+                  [2.571, 3.064, 0.0],
+                  [1.368, 3.759, 0.0],
+                  [0.0, 4.0, 0.0],
+                  [-1.368, 3.759, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-earth",
+              "operation": "follow_path",
+              "sequence_order": 2,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "EARTH",
+              "parameters": {
+                "path": [
+                  [-5.5, 0.0, 0.0],
+                  [-5.416, -0.955, 0.0],
+                  [-5.168, -1.881, 0.0],
+                  [-4.763, -2.75, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-mars",
+              "operation": "follow_path",
+              "sequence_order": 3,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "MARS",
+              "parameters": {
+                "path": [
+                  [0.0, -7.0, 0.0],
+                  [0.61, -6.973, 0.0],
+                  [1.216, -6.894, 0.0],
+                  [1.812, -6.761, 0.0],
+                  [2.394, -6.578, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-jupiter",
+              "operation": "follow_path",
+              "sequence_order": 4,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "JUPITER",
+              "parameters": {
+                "path": [
+                  [-7.071, 7.071, 0.0],
+                  [-7.66, 6.428, 0.0],
+                  [-8.192, 5.736, 0.0],
+                  [-8.66, 5.0, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-saturn",
+              "operation": "follow_path",
+              "sequence_order": 5,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "SATURN",
+              "parameters": {
+                "path": [
+                  [0.0, 13.0, 0.0],
+                  [-0.91, 12.968, 0.0],
+                  [-1.811, 12.873, 0.0],
+                  [-2.257, 12.803, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-uranus",
+              "operation": "follow_path",
+              "sequence_order": 6,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "URANUS",
+              "parameters": {
+                "path": [
+                  [-13.856, -8.0, 0.0],
+                  [-13.419, -8.714, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "orbit-neptune",
+              "operation": "follow_path",
+              "sequence_order": 7,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "target_entity_id": "NEPTUNE",
+              "parameters": {
+                "path": [
+                  [19.0, 0.0, 0.0],
+                  [18.974, 0.995, 0.0]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            },
+            {
+              "action_id": "camera-dolly-in",
+              "operation": "camera_move",
+              "sequence_order": 8,
+              "start_time_seconds": 0.25,
+              "end_time_seconds": 6.75,
+              "duration_seconds": 6.5,
+              "parameters": {
+                "destination_position": [-2.0, -14.0, 9.0],
+                "destination_target": [-2.0, -1.0, 0.0]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "planetary-orbits"
+            }
+          ],
+          "layers": [],
+          "issues": [],
+          "execution_status": "ready"
+        }
+      },
+      "scene_003": {
+        "resolution": [1280, 720],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_003",
+          "duration_seconds": 5,
+          "resolution": [1280, 720],
+          "frame_rate": 24,
+          "visual_description": "A close view of Earth and the Moon in deep space. Earth remains steady while the Moon travels along a complete orbit around it.",
+          "narrative_action": "Hold a close-up on Earth and animate the Moon around Earth on a clear schematic orbital path.",
+          "shot_intent": "Keep Earth and the Moon large and distinct in frame while the Moon completes one orbit.",
+          "visual_continuity": "Earth begins at the ending position from the orbital scene; retain its blue appearance and show the Moon as its natural satellite.",
+          "negative_prompt": "No duplicate Moon, extra planets in the foreground, labels, captions, or abrupt camera movement.",
+          "genre": "solar_system_explainer",
+          "visual_style": "Polished educational 3D schematic; close-up Earth-Moon view; distances and sizes intentionally not to scale.",
+          "environment": {
+            "entity_id": "SPACE",
+            "name": "Deep space",
+            "description": "The same dark, uncluttered space background.",
+            "visual_style": "Dark navy with sparse, subtle stars.",
+            "lighting": "Soft light on Earth and the Moon."
+          },
+          "camera": {
+            "shot_type": "Close-up",
+            "angle": "Three-quarter view of Earth and the orbital plane",
+            "movement": "Locked close-up; keep Earth centered and the Moon's full path visible.",
+            "position": [-4.763, -9.5, 3.5],
+            "target": [-4.763, -2.75, 0.0],
+            "lens_mm": 50.0
+          },
+          "lighting": {
+            "key": "Soft sunlight from frame left",
+            "fill": "Cool, low-intensity space fill"
+          },
+          "entry_state": {
+            "summary": "Earth matches the ending position of the previous scene; the Moon begins beside Earth.",
+            "entity_states": {
+              "EARTH": "At [-4.763, -2.75, 0.0], steady and blue.",
+              "MOON": "At [-3.613, -2.75, 0.2], beginning its orbit around Earth."
+            }
+          },
+          "exit_state": {
+            "summary": "The Moon completes one schematic orbit and returns to its starting orbital position.",
+            "entity_states": {
+              "EARTH": "Remains at [-4.763, -2.75, 0.0].",
+              "MOON": "Returns to [-3.613, -2.75, 0.2] after orbiting Earth."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "SPACE",
+              "name": "Deep space",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Dark navy star field."
+              }
+            },
+            {
+              "entity_id": "EARTH",
+              "name": "Earth",
+              "entity_type": "planet",
+              "position": [-4.763, -2.75, 0.0],
+              "dimensions": [1.8, 1.8, 1.8],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.12, 0.38, 0.88, 1.0],
+                "roughness": 0.6,
+                "smooth_shading": true
+              },
+              "visual_properties": {
+                "description": "Blue planet with simplified green land areas."
+              }
+            },
+            {
+              "entity_id": "MOON",
+              "name": "Moon",
+              "entity_type": "natural_satellite",
+              "position": [-3.613, -2.75, 0.2],
+              "dimensions": [0.32, 0.32, 0.32],
+              "shape": "uv_sphere",
+              "appearance": {
+                "color": [0.68, 0.69, 0.72, 1.0],
+                "roughness": 0.85,
+                "smooth_shading": true
+              },
+              "initial_state": {
+                "spatial_relationship": "orbits EARTH",
+                "orbit_radius_schematic_units": 1.15
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "moon-orbits-earth",
+              "operation": "follow_path",
+              "sequence_order": 0,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 4.7,
+              "duration_seconds": 4.4,
+              "target_entity_id": "MOON",
+              "parameters": {
+                "path": [
+                  [-3.613, -2.75, 0.2],
+                  [-3.767, -2.175, 0.2],
+                  [-4.188, -1.754, 0.2],
+                  [-4.763, -1.6, 0.2],
+                  [-5.338, -1.754, 0.2],
+                  [-5.759, -2.175, 0.2],
+                  [-5.913, -2.75, 0.2],
+                  [-5.759, -3.325, 0.2],
+                  [-5.338, -3.746, 0.2],
+                  [-4.763, -3.9, 0.2],
+                  [-4.188, -3.746, 0.2],
+                  [-3.767, -3.325, 0.2],
+                  [-3.613, -2.75, 0.2]
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "sequential"
+            }
+          ],
+          "layers": [],
+          "issues": []
+        }
+      }
+    },
+    "color_palette": [
+      "warm yellow-orange Sun",
+      "distinct muted gray, gold, blue, red, tan, cyan, and deep blue planet colors",
+      "dark navy space background"
+    ]
+  },
+  "project": {
+    "title": "Generic Solar System Animation Test",
+    "description": "A three-scene, 17-second educational animation showing the Sun and eight planets, their different schematic orbital speeds, a camera move toward the inner planets, and a close-up of the Moon orbiting Earth. Planet sizes and distances are intentionally not to scale.",
+    "duration_seconds": 17,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clear, polished educational 3D schematic; distinct celestial-body colors; restrained star field; no labels or captions; not to scale."
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "SPACE",
+      "name": "Deep space",
+      "description": "A quiet dark-navy space setting with a sparse star field and no foreground objects beyond the celestial bodies specified in each scene.",
+      "lighting": "Soft cool fill light; the Sun is the warm central light source when visible.",
+      "visual_style": "Clean educational 3D schematic, uncluttered and legible.",
+      "continuity_anchor": "Maintain the same dark-navy space background and restrained star field across all three scenes."
+    }
+  ],
+  "props": [
+    {
+      "id": "SUN",
+      "name": "Sun",
+      "description": "The warm, luminous central star around which the eight planets orbit.",
+      "continuity_anchor": "Keep the Sun centered and orange-gold in the wide scenes."
+    },
+    {
+      "id": "MERCURY",
+      "name": "Mercury",
+      "description": "Small muted-gray innermost planet.",
+      "continuity_anchor": "Maintain its gray color and first-orbit position."
+    },
+    {
+      "id": "VENUS",
+      "name": "Venus",
+      "description": "Small warm-gold planet on the second orbit.",
+      "continuity_anchor": "Maintain its gold color and second-orbit position."
+    },
+    {
+      "id": "EARTH",
+      "name": "Earth",
+      "description": "Blue planet on the third orbit; the focal body of the final scene.",
+      "continuity_anchor": "Maintain its blue appearance and preserve its scene-two ending position for the close-up."
+    },
+    {
+      "id": "MARS",
+      "name": "Mars",
+      "description": "Small red-orange planet on the fourth orbit.",
+      "continuity_anchor": "Maintain its red-orange color and fourth-orbit position."
+    },
+    {
+      "id": "JUPITER",
+      "name": "Jupiter",
+      "description": "Large tan planet on the fifth orbit.",
+      "continuity_anchor": "Maintain its tan color and larger schematic size."
+    },
+    {
+      "id": "SATURN",
+      "name": "Saturn",
+      "description": "Gold planet on the sixth orbit.",
+      "continuity_anchor": "Maintain its gold color and sixth-orbit position."
+    },
+    {
+      "id": "URANUS",
+      "name": "Uranus",
+      "description": "Cyan planet on the seventh orbit.",
+      "continuity_anchor": "Maintain its cyan color and seventh-orbit position."
+    },
+    {
+      "id": "NEPTUNE",
+      "name": "Neptune",
+      "description": "Deep-blue planet on the outermost orbit.",
+      "continuity_anchor": "Maintain its deep-blue color and outermost-orbit position."
+    },
+    {
+      "id": "MOON",
+      "name": "Moon",
+      "description": "Small gray natural satellite that orbits Earth.",
+      "continuity_anchor": "Maintain a visibly smaller gray sphere orbiting Earth in the close-up."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 5,
+      "location_id": "SPACE",
+      "character_ids": [],
+      "prop_ids": [
+        "SUN",
+        "MERCURY",
+        "VENUS",
+        "EARTH",
+        "MARS",
+        "JUPITER",
+        "SATURN",
+        "URANUS",
+        "NEPTUNE"
+      ],
+      "action": "Establish a wide view of the Sun and all eight planets arranged on distinct schematic orbits.",
+      "visual_description": "Show the Sun and Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune together in one wide elevated view. Use distinct colors and sizes for readability; orbital distances and body sizes are not to scale.",
+      "camera": {
+        "shot_type": "Wide establishing shot",
+        "angle": "Elevated oblique view of the orbital plane",
+        "movement": "Locked wide view",
+        "lens": "Wide 28 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "Deep-navy space background with a sparse star field.",
+        "required_start_state": "The Sun is centered. Mercury through Neptune are each present once on their ordered schematic orbital paths.",
+        "ending_state": "Hold the complete solar-system layout with all eight planets visible; no planet has begun its orbital movement."
+      },
+      "shot_intent": "Orient the viewer to the Sun and the ordered sequence of eight planets.",
+      "visual_continuity": "Use distinct stable planet colors and preserve this scene's orbital positions at the start of scene_002.",
+      "negative_prompt": "No extra planets, duplicate bodies, labels, captions, interface graphics, or claims of true scale.",
+      "validation": {
+        "state_transition": "The Sun and eight planets are all visible in a single establishing composition.",
+        "object_requirements": [
+          {
+            "object_id": "SUN",
+            "presence": "required",
+            "appearance_requirements": ["Warm luminous orange-gold sphere."]
+          },
+          {
+            "object_id": "MERCURY",
+            "presence": "required",
+            "appearance_requirements": ["Small muted-gray planet."]
+          },
+          {
+            "object_id": "VENUS",
+            "presence": "required",
+            "appearance_requirements": ["Small warm-gold planet."]
+          },
+          {
+            "object_id": "EARTH",
+            "presence": "required",
+            "appearance_requirements": ["Blue planet."]
+          },
+          {
+            "object_id": "MARS",
+            "presence": "required",
+            "appearance_requirements": ["Small red-orange planet."]
+          },
+          {
+            "object_id": "JUPITER",
+            "presence": "required",
+            "appearance_requirements": ["Large tan planet."]
+          },
+          {
+            "object_id": "SATURN",
+            "presence": "required",
+            "appearance_requirements": ["Gold planet."]
+          },
+          {
+            "object_id": "URANUS",
+            "presence": "required",
+            "appearance_requirements": ["Cyan planet."]
+          },
+          {
+            "object_id": "NEPTUNE",
+            "presence": "required",
+            "appearance_requirements": ["Deep-blue planet."]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_002",
+      "previous_scene_id": "scene_001",
+      "duration_seconds": 7,
+      "location_id": "SPACE",
+      "character_ids": [],
+      "prop_ids": [
+        "SUN",
+        "MERCURY",
+        "VENUS",
+        "EARTH",
+        "MARS",
+        "JUPITER",
+        "SATURN",
+        "URANUS",
+        "NEPTUNE"
+      ],
+      "action": "Animate the eight planets along separate orbital paths at different visible rates while the camera gradually moves closer to the inner planets.",
+      "visual_description": "Keep the Sun at the center as Mercury through Neptune advance along distinct schematic orbital arcs. Mercury moves fastest, Venus next, Earth and Mars more slowly, and the outer planets advance only a short distance. During the uninterrupted shot, dolly the camera from the wide system view toward Mercury, Venus, Earth, and Mars.",
+      "camera": {
+        "shot_type": "Wide-to-medium orbital shot",
+        "angle": "Elevated oblique view of the orbital plane",
+        "movement": "Smooth continuous dolly-in toward the inner planets; no cut during the move.",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_001",
+        "character_state": "No characters are present.",
+        "environment_state": "Keep the same deep-space background, Sun, planet identities, colors, and orbit order.",
+        "required_start_state": "Start with every planet at the exact schematic position shown at the end of scene_001; the Sun remains centered.",
+        "ending_state": "The planets have advanced at different rates. Earth ends at [-4.763, -2.75, 0.0], and the camera is ready to cut to the Earth-Moon close-up."
+      },
+      "shot_intent": "Make relative orbital speeds clear while leading the viewer toward Earth and the inner planets.",
+      "visual_continuity": "Do not change planet identity, orbit order, color, or the Sun's central position. Earth ends where scene_003 begins.",
+      "negative_prompt": "No planet swaps, duplicate bodies, reversed orbital order, labels, captions, UI, or abrupt camera cuts.",
+      "validation": {
+        "state_transition": "All eight planets remain identifiable and move along paths centered on the stationary Sun; the camera ends closer to the inner planets.",
+        "object_requirements": [
+          {
+            "object_id": "SUN",
+            "presence": "required",
+            "state_requirement": "Stationary at the shared orbital center."
+          },
+          {
+            "object_id": "MERCURY",
+            "presence": "required",
+            "state_requirement": "Moves farther along its orbit than the outer planets during this scene."
+          },
+          {
+            "object_id": "EARTH",
+            "presence": "required",
+            "state_requirement": "Ends at the stated scene_003 starting position."
+          },
+          {
+            "object_id": "NEPTUNE",
+            "presence": "required",
+            "state_requirement": "Moves only a short distance along the outer orbit."
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_003",
+      "previous_scene_id": "scene_002",
+      "duration_seconds": 5,
+      "location_id": "SPACE",
+      "character_ids": [],
+      "prop_ids": [
+        "EARTH",
+        "MOON"
+      ],
+      "action": "Show a close-up of Earth and the Moon, with the Moon completing a schematic orbit around Earth.",
+      "visual_description": "Cut to Earth at the position where it ended in scene_002. Keep Earth large and steady in frame while the smaller gray Moon follows a complete visible orbital path around it.",
+      "camera": {
+        "shot_type": "Close-up",
+        "angle": "Three-quarter view of Earth and the orbital plane",
+        "movement": "Locked close-up; keep Earth centered and the Moon's full path visible.",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": "scene_002",
+        "character_state": "No characters are present.",
+        "environment_state": "The dark-navy deep-space background remains consistent.",
+        "required_start_state": "Earth begins at [-4.763, -2.75, 0.0], matching the ending position from scene_002. The Moon begins beside Earth on its schematic orbit.",
+        "ending_state": "Earth remains steady and the Moon completes one orbit, returning to its starting orbital position."
+      },
+      "shot_intent": "Make the Earth-Moon relationship and the Moon's orbital movement easy to see.",
+      "visual_continuity": "Preserve Earth's blue appearance and the Moon's smaller gray appearance; keep both bodies distinct.",
+      "negative_prompt": "No duplicate Moon, extra foreground planets, labels, captions, or abrupt camera movement.",
+      "validation": {
+        "state_transition": "Earth is visible throughout; the Moon is visible and follows a complete path around Earth.",
+        "object_requirements": [
+          {
+            "object_id": "EARTH",
+            "presence": "required",
+            "appearance_requirements": ["Blue planet, larger than the Moon."],
+            "state_requirement": "Remains steady at its declared starting position."
+          },
+          {
+            "object_id": "MOON",
+            "presence": "required",
+            "appearance_requirements": ["Small gray natural satellite."],
+            "state_requirement": "Completes one schematic orbit around Earth."
+          }
+        ]
+      }
+    }
+  ]
+}

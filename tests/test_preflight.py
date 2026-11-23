@@ -76,7 +76,10 @@ def test_later_scene_prompt_overflow_blocks_all_generation(
     assert invalid_scene.id in str(exc_info.value)
 
 
-def test_preflight_aggregates_motion_prompt_overflows_with_measurements():
+def test_preflight_aggregates_motion_prompt_overflows_with_measurements(
+    monkeypatch,
+):
+    monkeypatch.setattr(pipeline, "RUNWAY_MODEL", "gen4.5")
     storyboard = _three_scene_storyboard()
     storyboard.scenes[1].action = "scene-two-action " * 300
     storyboard.scenes[2].action = "scene-three-action " * 300
@@ -100,7 +103,7 @@ def test_preflight_checks_initial_image_prompt_token_count(monkeypatch):
     monkeypatch.setattr(
         pipeline,
         "build_initial_scene_image_prompt",
-        lambda *_args: "oversized image prompt " * 80,
+        lambda *_args, **_kwargs: "oversized image prompt " * 80,
     )
 
     with pytest.raises(pipeline.PreflightValidationError) as exc_info:

@@ -166,6 +166,46 @@ def test_normalize_video_clip_trims_extra_frames_and_checks_output(
     assert not normalized_temp.exists()
 
 
+def test_normalize_video_clip_pads_to_requested_aspect_ratio(
+    monkeypatch,
+    tmp_path,
+):
+    source = tmp_path / "generated.mp4"
+    source.write_bytes(b"source")
+    output = tmp_path / "normalized.mp4"
+    infos = iter(
+        [
+            _video_info(Fraction(24), 120, width=1280, height=704),
+            _video_info(Fraction(24), 120, width=1280, height=720),
+        ]
+    )
+    command_holder = {}
+
+    def fake_run(command, check):
+        command_holder["command"] = command
+        assert check is True
+        Path(command[-1]).write_bytes(b"normalized")
+
+    monkeypatch.setattr(composer, "probe_video", lambda _: next(infos))
+    monkeypatch.setattr(composer, "get_ffmpeg", lambda: "ffmpeg")
+    monkeypatch.setattr(composer.subprocess, "run", fake_run)
+
+    info = composer.normalize_video_clip(
+        source,
+        output,
+        target_frame_rate=Fraction(24),
+        target_frame_count=120,
+        target_aspect_ratio="16:9",
+    )
+
+    video_filter = command_holder["command"][
+        command_holder["command"].index("-vf") + 1
+    ]
+    assert "pad=1280:720:(ow-iw)/2:(oh-ih)/2:color=black" in video_filter
+    assert video_filter.endswith("setsar=1")
+    assert (info.width, info.height) == (1280, 720)
+
+
 def test_normalize_video_clip_rejects_short_source_before_encoding(
     monkeypatch,
     tmp_path,
@@ -343,14 +383,20 @@ def test_validated_concatenation_rejects_short_or_failed_join(
     assert not (tmp_path / ".joined.joined.mp4").exists()
 
 
-def _video_info(frame_rate: Fraction, frame_count: int):
+def _video_info(
+    frame_rate: Fraction,
+    frame_count: int,
+    *,
+    width: int = 1280,
+    height: int = 720,
+):
     return composer.VideoInfo(
         frame_rate=frame_rate,
         frame_count=frame_count,
         duration_seconds=Fraction(frame_count, 1) / frame_rate,
         video_codec="h264",
-        width=1280,
-        height=720,
+        width=width,
+        height=height,
         pixel_format="yuv420p",
         audio_codec=None,
         audio_sample_rate=None,

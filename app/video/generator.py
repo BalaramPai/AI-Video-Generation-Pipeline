@@ -60,6 +60,7 @@ def generate_scene_video(
     target_frame_count: int | None = None,
     normalize_output: bool = True,
     on_generation_result: GenerationResultCallback | None = None,
+    provider_name: str | None = None,
 ) -> str:
     image = Path(image_path)
     image_width, image_height = _validate_first_frame_image(image)
@@ -67,7 +68,10 @@ def generate_scene_video(
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    if VIDEO_PROVIDER == "ffmpeg":
+    selected_provider = (
+        VIDEO_PROVIDER if provider_name is None else provider_name.strip().lower()
+    )
+    if selected_provider == "ffmpeg":
         print("\nUsing FFmpeg still-image fallback.\n")
         generated_path = create_motion_clip(
             image_path=str(image),
@@ -75,10 +79,10 @@ def generate_scene_video(
             duration=duration_seconds,
         )
     else:
-        provider = create_video_provider(VIDEO_PROVIDER)
+        provider = create_video_provider(selected_provider)
         if not provider.capabilities.image_to_video:
             raise ValueError(
-                f"VIDEO_PROVIDER={VIDEO_PROVIDER!r} does not support "
+                f"VIDEO_PROVIDER={selected_provider!r} does not support "
                 "image-to-video generation."
             )
         if reference_images and not provider.capabilities.reference_images:
@@ -100,12 +104,12 @@ def generate_scene_video(
             reference_images = ()
         if last_frame_path and not provider.capabilities.last_frame:
             raise ValueError(
-                f"VIDEO_PROVIDER={VIDEO_PROVIDER!r} does not support an "
+                f"VIDEO_PROVIDER={selected_provider!r} does not support an "
                 "explicit last frame."
             )
         if not provider.capabilities.first_frame:
             raise ValueError(
-                f"VIDEO_PROVIDER={VIDEO_PROVIDER!r} cannot use the scene "
+                f"VIDEO_PROVIDER={selected_provider!r} cannot use the scene "
                 "image as a starting frame."
             )
 
@@ -173,5 +177,6 @@ def generate_scene_video(
         output,
         target_frame_rate=target_frame_rate,
         target_frame_count=target_frame_count,
+        target_aspect_ratio=aspect_ratio,
     )
     return str(output)

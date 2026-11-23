@@ -10,7 +10,7 @@ from contextlib import nullcontext
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from threading import Event
-from typing import Sequence
+from typing import Any, Sequence
 from urllib.parse import quote, urljoin, urlsplit
 
 import httpx
@@ -69,6 +69,15 @@ def _fit_runway_prompt(prompt: str, model: str = "gen4.5") -> str:
             "not be truncated by the provider adapter."
         )
     return normalized
+
+
+def _credit_value(value: object) -> int | float | None:
+    if not isinstance(value, dict):
+        return None
+    credits = value.get("credits")
+    if isinstance(credits, bool) or not isinstance(credits, (int, float)):
+        return None
+    return credits
 
 
 def _image_data_uri(image_path: Path) -> str:
@@ -147,6 +156,9 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
                 if model == "gen4.5"
                 else _GROK_RATIOS
             ),
+            minimum_duration_seconds=1,
+            maximum_duration_seconds=_RUNWAY_MODELS[model][1],
+            supported_output_formats=(".mp4",),
         )
 
     def generate_video(
@@ -210,6 +222,18 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             request_fingerprint,
         )
         if saved_task is not None:
+            if saved_task.get("status") == "submission_pending":
+                raise VideoProviderError(
+                    "resume",
+                    "the previous Runway submission may have reached "
+                    "the provider but no task ID was received. Check "
+                    "Runway task history before retrying; remove the "
+                    f"pending marker {task_state_path} and its input "
+                    "snapshot only after confirming that no task was "
+                    "created.",
+                    retryable=False,
+                    provider=self.name,
+                )
             saved_snapshot = Path(saved_task["input_snapshot"])
             if not saved_snapshot.is_file():
                 raise VideoProviderError(
@@ -257,16 +281,51 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
         )
         with client_context as client:
             assert client is not None
+            estimated_cost_credits = None
             if saved_task is None:
-                task_id = self._submit(client, payload, headers)
                 shutil.copyfile(first_frame, input_snapshot_path)
                 self._save_task_state(
                     task_state_path,
                     {
+                        "status": "submission_pending",
+                        "model": self._model,
+                        "request_fingerprint": request_fingerprint,
+                        "input_snapshot": str(input_snapshot_path),
+                        "estimated_cost_credits": None,
+                    },
+                )
+                try:
+                    task_id, estimated_cost_credits = self._submit(
+                        client,
+                        payload,
+                        headers,
+                    )
+                except VideoProviderError as exc:
+                    if exc.retryable or not exc.reason.startswith("HTTP "):
+                        raise VideoProviderError(
+                            "submit",
+                            "the submission outcome is uncertain; a "
+                            f"pending marker is saved at {task_state_path}. "
+                            "Check Runway task history before retrying and "
+                            "remove the marker and input snapshot only after "
+                            "confirming that no task was created.",
+                            retryable=False,
+                            provider=self.name,
+                        ) from exc
+                    self._remove_task_state(
+                        task_state_path,
+                        input_snapshot_path,
+                    )
+                    raise
+                self._save_task_state(
+                    task_state_path,
+                    {
+                        "status": "submitted",
                         "task_id": task_id,
                         "model": self._model,
                         "request_fingerprint": request_fingerprint,
                         "input_snapshot": str(input_snapshot_path),
+                        "estimated_cost_credits": estimated_cost_credits,
                     },
                 )
                 print(
@@ -276,6 +335,14 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
                 )
             else:
                 task_id = str(saved_task["task_id"])
+                saved_estimated_cost = saved_task.get(
+                    "estimated_cost_credits"
+                )
+                if (
+                    not isinstance(saved_estimated_cost, bool)
+                    and isinstance(saved_estimated_cost, (int, float))
+                ):
+                    estimated_cost_credits = saved_estimated_cost
                 print(
                     f"Resuming Runway task {task_id} for {output.name}; "
                     "no new generation request will be submitted."
@@ -324,8 +391,39 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
                 "model": self._model,
                 "aspect_ratio": aspect_ratio,
                 "requested_duration_seconds": requested_duration,
+                "provider_task_status": task.get("status"),
+                "estimated_cost_credits": (
+                    estimated_cost_credits
+                    if estimated_cost_credits is not None
+                    else _credit_value(task.get("estimatedCost"))
+                ),
+                "final_cost_credits": _credit_value(task.get("cost")),
+                "request_parameters": self._request_parameters(
+                    payload,
+                    Path(first_frame),
+                ),
             },
         )
+
+    @staticmethod
+    def _request_parameters(
+        payload: dict[str, str | int],
+        first_frame: Path,
+    ) -> dict[str, object]:
+        image_bytes = first_frame.read_bytes()
+        mime_type, _ = mimetypes.guess_type(first_frame.name)
+        parameters: dict[str, object] = {
+            key: value
+            for key, value in payload.items()
+            if key != "promptImage"
+        }
+        parameters["promptImage"] = {
+            "sha256": hashlib.sha256(image_bytes).hexdigest(),
+            "mime_type": mime_type,
+            "size_bytes": len(image_bytes),
+            "position": "first",
+        }
+        return parameters
 
     def _request_fingerprint(
         self,
@@ -369,15 +467,7 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
                 retryable=False,
                 provider=self.name,
             )
-        task_id = task_state.get("task_id")
         input_snapshot = task_state.get("input_snapshot")
-        if not isinstance(task_id, str) or not task_id.strip():
-            raise VideoProviderError(
-                "resume",
-                f"saved Runway task ID is invalid: {path}",
-                retryable=False,
-                provider=self.name,
-            )
         if task_state.get("request_fingerprint") != request_fingerprint:
             raise VideoProviderError(
                 "resume",
@@ -393,6 +483,16 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             raise VideoProviderError(
                 "resume",
                 f"saved Runway input-frame path is invalid: {path}",
+                retryable=False,
+                provider=self.name,
+            )
+        if task_state.get("status") == "submission_pending":
+            return task_state
+        task_id = task_state.get("task_id")
+        if not isinstance(task_id, str) or not task_id.strip():
+            raise VideoProviderError(
+                "resume",
+                f"saved Runway task ID is invalid: {path}",
                 retryable=False,
                 provider=self.name,
             )
@@ -442,7 +542,7 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
         client: httpx.Client,
         payload: dict[str, str | int],
         headers: dict[str, str],
-    ) -> str:
+    ) -> tuple[str, int | float | None]:
         try:
             response = client.post(
                 f"{self._api_base}/v1/image_to_video",
@@ -471,7 +571,7 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             "Runway generation task submitted",
             extra={"provider": self.name, "generation_id": task_id},
         )
-        return task_id
+        return task_id, _credit_value(body.get("estimatedCost"))
 
     def _poll(
         self,
@@ -682,19 +782,28 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
         return body
 
     def _raise_for_api_error(
-        self,
-        response: httpx.Response,
-        body: dict[str, Any],
-        operation: str,
+    self,
+    response: httpx.Response,
+    body: dict[str, Any],
+    operation: str,
     ) -> None:
         if response.is_success:
             return
+
+        logger.error(
+            "Runway API error | operation=%s | status=%s | response_body=%s",
+            operation,
+            response.status_code,
+            body,
+        )
+
         error = body.get("error")
         reason = (
             error.get("message")
             if isinstance(error, dict)
             else body.get("message")
-        ) or f"HTTP {response.status_code}"
+        ) or str(body)
+
         raise VideoProviderError(
             operation,
             f"HTTP {response.status_code}: {reason}",

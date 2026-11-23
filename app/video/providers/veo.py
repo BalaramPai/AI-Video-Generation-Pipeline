@@ -42,6 +42,10 @@ class VeoVideoGenerationProvider(VideoGenerationProvider):
         last_frame=True,
         video_extension=True,
         supported_aspect_ratios=("16:9", "9:16"),
+        minimum_duration_seconds=1,
+        maximum_duration_seconds=8 + _MAX_EXTENSION_COUNT * _EXTENSION_SECONDS,
+        supported_output_formats=(".mp4",),
+        maximum_reference_images=_MAX_REFERENCE_IMAGES,
     )
 
     def __init__(
