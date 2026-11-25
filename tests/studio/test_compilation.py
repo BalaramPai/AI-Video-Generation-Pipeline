@@ -119,3 +119,45 @@ def test_interrupted_compilation_is_recovered_on_restart(tmp_path, mocked):
     record = revived.get_project(studio.pid)["compile"]["compilations"][0]
     assert record["status"] == "interrupted" and "compile again" in record["error"]
     revived.shutdown(wait=True)
+
+
+def _tone(path, seconds, freq=440):
+    import subprocess
+
+    from app.video.composer import get_ffmpeg
+    subprocess.run([get_ffmpeg(), "-v", "error", "-y", "-f", "lavfi", "-i",
+                    f"sine=frequency={freq}:duration={seconds}", str(path)], check=True)
+    return path.read_bytes()
+
+
+def test_music_and_voiceover_are_mixed_normalised_and_validated(service, tmp_path):
+    studio = new_studio(service, "ancient_rome")
+    _approve_all(studio)
+    service.upload_audio(studio.pid, "music", _tone(tmp_path / "m.wav", 3), "music.wav", "audio/wav")
+    service.upload_audio(studio.pid, "voiceover", _tone(tmp_path / "v.wav", 2, 880), "vo.wav", "audio/wav")
+    service.set_audio_settings(studio.pid, {"music_volume_db": -10, "voiceover_offset_seconds": 1})
+    with pytest.raises(StudioError):
+        service.set_audio_settings(studio.pid, {"music_volume_db": 99})
+    with pytest.raises(StudioError) as caught:
+        service.upload_audio(studio.pid, "music", b"not audio", "x.wav", "audio/wav")
+    assert caught.value.code == "not_audio"
+    audio = studio.view["compile"]["audio"]
+    assert audio["music"]["filename"] == "music.wav" and audio["settings"]["music_volume_db"] == -10
+
+    latest = _compile(service, studio)
+    report = latest["report"]
+    checks = {c["name"]: c for c in report["validation"]["checks"]}
+    assert checks["audio_track"]["passed"] and checks["duration"]["passed"]
+    assert checks["frame_count"]["passed"]  # the picture is stream-copied
+    assert checks["loudness"]["passed"], checks["loudness"]
+    assert report["audio"]["mixed"] and "voiceover" in report["audio"]["sources"]
+    assert any("ducked" in s for s in report["audio"]["sources"])  # music loops under VO
+
+
+def test_clip_audio_can_be_removed(service):
+    studio = new_studio(service, "ancient_rome")
+    _approve_all(studio)
+    service.set_audio_settings(studio.pid, {"keep_clip_audio": False})
+    report = _compile(service, studio)["report"]
+    assert report["media"]["audio_codec"] is None
+    assert report["validation"]["passed"] is True

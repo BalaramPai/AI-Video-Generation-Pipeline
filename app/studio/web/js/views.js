@@ -6,15 +6,21 @@ import {
   completedVersions, activeGeneration,
 } from './rules.js';
 
+// Six stages; Projects is the first (the dashboard). Sub-pages keep their
+// own routes: breakdown belongs to Storyboard, master to Review.
 export const STAGES = [
-  ['storyboard', 'Storyboard'],
-  ['breakdown', 'Breakdown'],
-  ['references', 'References'],
-  ['production', 'Production'],
-  ['review', 'Clip review'],
-  ['master', 'Master review'],
-  ['compile', 'Compilation'],
+  ['storyboard', 'Storyboard', ['storyboard', 'breakdown']],
+  ['references', 'Visual development', ['references']],
+  ['production', 'Production', ['production']],
+  ['review', 'Review', ['review', 'master']],
+  ['compile', 'Final video', ['compile']],
 ];
+const SUBPAGES = {
+  storyboard: [['storyboard', 'Storyboard file'], ['breakdown', 'Clip breakdown']],
+  breakdown: [['storyboard', 'Storyboard file'], ['breakdown', 'Clip breakdown']],
+  review: [['review', 'Clip by clip'], ['master', 'Whole sequence']],
+  master: [['review', 'Clip by clip'], ['master', 'Whole sequence']],
+};
 
 const chip = (label, tone = 'muted', title = '') =>
   `<span class="chip chip-${tone}"${title ? ` title="${esc(title)}"` : ''}>${esc(label)}</span>`;
@@ -73,12 +79,15 @@ export function projectShell(state, inner) {
   const p = state.project;
   const prog = progress(p);
   const hint = nextAction(p);
-  const stageNav = STAGES.map(([key, label]) => {
-    const active = state.route.stage === key;
-    return `<a class="tab${active ? ' active' : ''}" href="#/p/${esc(p.project_id)}/${key}"${active ? ' aria-current="page"' : ''}>${esc(label)}</a>`;
+  const stageNav = `<a class="tab tab-step" href="#/"><span class="step">1</span>Projects</a>` + STAGES.map(([key, label, routes], i) => {
+    const active = routes.includes(state.route.stage);
+    return `<a class="tab tab-step${active ? ' active' : ''}" href="#/p/${esc(p.project_id)}/${key}"${active ? ' aria-current="page"' : ''}><span class="step">${i + 2}</span>${esc(label)}</a>`;
   }).join('');
+  const subs = SUBPAGES[state.route.stage];
+  const subNav = subs ? `<nav class="subtabs" aria-label="Sub-pages">${subs.map(([key, label]) =>
+    `<a class="subtab${state.route.stage === key ? ' active' : ''}" href="#/p/${esc(p.project_id)}/${key}">${esc(label)}</a>`).join('')}</nav>` : '';
   const mock = p.mock_mode
-    ? banner('mock', '<strong>MOCK PROVIDER MODE.</strong> Runway/Veo/image generation is simulated offline; output is labelled MOCK and nothing is sent to any provider. Blender and FFmpeg work is real.')
+    ? banner('mock', '<strong>MOCK PROVIDER MODE.</strong> AI video and image generation is simulated offline; output is labelled MOCK and nothing is sent to any provider. FFmpeg work (compilation, audio, frame checks) is real.')
     : '';
   return `<section class="page">
     <div class="page-head">
@@ -91,7 +100,7 @@ export function projectShell(state, inner) {
         ${p.clips.length ? `<div class="progress"><span style="width:${prog.pct}%"></span></div><span class="small muted">${prog.approved}/${prog.total} approved</span>` : ''}</div>
     </div>
     ${mock}
-    <nav class="tabs" aria-label="Production stages">${stageNav}</nav>
+    <nav class="tabs" aria-label="Production stages">${stageNav}</nav>${subNav}
     <div class="stage">${inner}</div>
   </section>`;
 }
@@ -283,9 +292,46 @@ function optionCard(clip, opt, rec, selection) {
       ${opt.recommended ? chip('recommended', 'info') : ''}${opt.billable ? chip('billable', 'warn') : ''}${opt.mock ? chip('MOCK', 'mock') : ''}${tag}</div>
       ${btn(selected ? 'Selected' : 'Use this', 'set-backend', { mode: 'manual', backend: opt.id }, { kind: selected ? 'primary' : 'secondary', disabled: selected })}</div>
     <p class="small muted">${esc(opt.detail)}</p>
+    ${opt.models ? modelList(opt, selection) : ''}
     ${opt.credentials_configured === false ? `<p class="small warn-text">Credentials are not configured for this provider.</p>` : ''}
     ${reasons ? `<ul class="small bad-text">${reasons}</ul>` : ''}${blocking ? `<ul class="small warn-text">${blocking}</ul>` : ''}
   </div>`;
+}
+
+const MODEL_STATUS = { proven: ['used in real runs', 'ok'], spec_verified: ['request format verified, not yet used here', 'muted'] };
+
+function promptEditor(state, clip, cp, active) {
+  const draft = (state.ui.promptDraft || {})[clip.clip_id];
+  const text = draft ?? cp.text;
+  const length = text.length;
+  const over = cp.model_limit && length > cp.model_limit;
+  return `<p class="small">${cp.authored ? chip('edited by you', 'warn') : chip('from storyboard', 'info')} ${esc(cp.note || '')}</p>
+    <textarea rows="8" class="mono" data-prompt-clip="${esc(clip.clip_id)}" ${active ? 'disabled' : ''}>${esc(text)}</textarea>
+    <p class="hint ${over ? 'bad-text' : ''}">${length}${cp.model_limit ? ` / ${cp.model_limit}` : ''} characters for ${esc(cp.model_id || 'the selected model')}.${over ? ' Too long: shorten it — nothing is cut automatically.' : ''}</p>
+    <div class="row wrap">${btn('Save prompt', 'save-video-prompt', { clip: clip.clip_id }, { kind: 'primary', disabled: active })}
+      ${cp.authored ? btn('Restore storyboard prompt', 'restore-video-prompt', { clip: clip.clip_id }, { disabled: active }) : ''}</div>`;
+}
+
+function modelList(opt, selection) {
+  const rec = opt.model_recommendation || {};
+  const rows = opt.models.map((m) => {
+    const chosen = selection.mode === 'manual' && selection.backend_id === 'runway' && selection.model_id === m.model_id;
+    const dur = m.duration_is_enum ? `${m.duration.join(' or ')} s` : `${m.duration[0]}–${m.duration[1]} s`;
+    const extras = [m.native_audio ? 'audio' : '', m.accepts_last_frame ? 'last frame' : '', m.max_reference_images ? `${m.max_reference_images} refs` : ''].filter(Boolean).join(' · ');
+    const [statusText, statusKind] = MODEL_STATUS[m.status] || [m.status, 'muted'];
+    return `<tr class="${m.compatible ? '' : 'incompatible'}">
+      <td><strong>${esc(m.label)}</strong> <span class="muted small">${esc(m.lab)}</span> ${m.recommended ? chip('recommended', 'info') : ''}<br>${chip(statusText, statusKind)}</td>
+      <td class="small">${esc(dur)}<br>${esc(m.prompt_max)} chars</td>
+      <td class="small">${esc(extras || '—')}</td>
+      <td class="small">${esc(m.cost_credits_per_second ? `${m.cost_credits_per_second} credits/s` : m.cost_note)}</td>
+      <td>${m.compatible
+        ? btn(chosen ? 'Selected' : 'Use', 'set-backend', { mode: 'manual', backend: 'runway', model: m.model_id }, { kind: chosen ? 'primary' : 'secondary', disabled: chosen })
+        : `<span class="small bad-text">${esc(m.incompatible_reasons.join(' '))}</span>`}</td></tr>`;
+  }).join('');
+  return `<details class="small models"${selection.backend_id === 'runway' ? ' open' : ''}><summary>Choose the model (${opt.models.length} via Runway) — using <strong>${esc(opt.label.split(' (')[0])}</strong></summary>
+    ${rec.reason ? `<p class="small">${esc(rec.reason)}</p>` : ''}
+    <div class="table-wrap"><table class="table"><thead><tr><th>Model</th><th>Length · prompt</th><th>Extras</th><th>Cost</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="hint">Runway publishes no list of the models your account can use; limit this list with RUNWAY_ENABLED_MODELS in .env.</p></details>`;
 }
 
 function generationProgress(clip, gen) {
@@ -309,6 +355,100 @@ function versionsTable(project, clip) {
         ${g.resumable ? btn('Resume', 'resume-gen', { clip: clip.clip_id, gen: g.generation_id }) : ''}</td></tr>`).join('')}</tbody></table></div>`;
 }
 
+// ---------------------------------------------------------------- production
+
+const QUICK_DIRECTIONS = [
+  ['Slower', 'slower'], ['Faster', 'faster'], ['Lock the camera', 'locked camera'],
+  ['Push in', 'push in'], ['Pull back', 'pull back'], ['Pan left', 'pan left'], ['Pan right', 'pan right'],
+];
+
+function directorCard(state, clip, plan, cp, active) {
+  if (!plan) return '';
+  const beats = plan.action_beats.length
+    ? `<ol class="beats">${plan.action_beats.map((b) => `<li>${esc(b)}</li>`).join('')}</ol>`
+    : '<p class="small warn-text">No action described — the model will invent its own motion.</p>';
+  const subjects = plan.subjects.length
+    ? plan.subjects.map((s) => chip(s.name, 'muted', s.anchor || '')).join(' ')
+    : '<span class="muted small">none listed</span>';
+  const warnings = plan.warnings.map((w) => banner('warn', esc(w.message))).join('');
+  const authored = cp && cp.authored;
+  const refined = Object.keys(plan.refinements || {}).length;
+  return `<div class="card director"><div class="row between wrap"><h3>Shot plan</h3>
+      <span class="small muted">Image-to-video: the approved first frame decides how it looks; this plan decides how it moves.</span></div>
+    ${warnings}
+    <div class="grid two">
+      <div><h4>Start</h4><p>${esc(plan.start_state || '—')}</p>
+        <h4>What happens</h4>${beats}
+        <h4>End</h4><p>${esc(plan.end_state || '—')}</p></div>
+      <div><h4>Camera</h4><p>${esc(plan.camera.sentence)}.</p>
+        <p class="small muted">${esc([plan.camera.framing, plan.camera.angle, plan.camera.lens].filter(Boolean).join(' · '))}</p>
+        <h4>Pacing</h4><p>${esc(plan.pacing === 'default' ? 'As the action implies' : plan.pacing)}</p>
+        <h4>Subjects to keep consistent</h4><p>${subjects}</p>
+        ${plan.kept_out_of_prompt.length ? `<h4>Kept out of the video prompt</h4><p class="small">${plan.kept_out_of_prompt.map((a) => chip(a, 'muted')).join(' ')}</p><p class="hint">${esc(plan.kept_out_reason)}</p>` : ''}</div>
+    </div>
+    <h4>Direct this shot</h4>
+    ${authored ? '<p class="hint warn-text">You edited the prompt by hand, so it is sent exactly as written; direction changes apply once you restore the composed prompt.</p>' : ''}
+    <div class="row wrap">${QUICK_DIRECTIONS.map(([label, text]) => btn(label, 'direct', { clip: clip.clip_id, text }, { disabled: active })).join('')}
+      ${refined ? btn('Reset direction', 'direct-reset', { clip: clip.clip_id }, { disabled: active }) : ''}</div>
+    <form class="row" data-form="direct" data-clip="${esc(clip.clip_id)}">
+      <input name="text" maxlength="300" placeholder="Describe a change in plain words, e.g. “the steam drifts to the left”" ${active ? 'disabled' : ''}>
+      <button class="btn btn-secondary" type="submit" ${active ? 'disabled' : ''}>Apply</button></form>
+    <p class="hint">Changes are translated into the plan above (pacing, camera, an extra action beat) — never sent as raw instructions. Say what should happen rather than what should not.</p>
+    ${cp && cp.text ? `<details class="small"><summary>Prompt the model will receive (${cp.text.length} characters)</summary><p class="mono small prompt-preview">${esc(cp.text)}</p></details>` : ''}
+  </div>`;
+}
+
+function framesCard(state, p, clip, opt, active) {
+  const ref = clip.reference_image
+    ? `<div class="row"><img class="thumb" alt="First frame" src="${esc(clip.reference_image.url)}?v=${esc(clip.reference_image.sha256.slice(0, 8))}"><div><strong>${esc(clip.reference_image.filename)}</strong>
+       <p class="small muted">${clip.reference_image.width}×${clip.reference_image.height}</p>${btn('Remove', 'clear-reference', { clip: clip.clip_id }, { disabled: active })}</div></div>`
+    : banner('warn', `No approved first frame yet. AI video models animate from an image: approve one in <a href="#/p/${esc(p.project_id)}/references">Visual development</a>, or upload one below.`);
+  const end = opt && opt.end_frame;
+  const endLine = end ? `<p class="small">${chip(end.used ? 'end frame sent' : end.available ? 'end frame: review only' : 'no end frame', end.used ? 'ok' : 'muted')} ${esc(end.reason)}</p>
+      ${end.available ? `<label class="check small"><input type="checkbox" data-change="use-end-frame" data-clip="${esc(clip.clip_id)}" ${clip.settings.use_end_frame === false ? '' : 'checked'} ${active ? 'disabled' : ''}> Send the approved end frame to models that accept one</label>` : ''}` : '';
+  return `<div class="card"><h3>Frames</h3>${ref}
+    <label class="small muted">Upload a first frame (PNG/JPEG/WEBP, project aspect ratio):
+      <input type="file" accept="image/png,image/jpeg,image/webp" data-change="upload-reference" data-clip="${esc(clip.clip_id)}" ${active ? 'disabled' : ''}></label>
+    ${opt && opt.first_frame ? `<p class="small">${chip(opt.first_frame.source.replace(/_/g, ' '), 'info')} ${esc(opt.first_frame.description)}</p>` : ''}
+    ${endLine}</div>`;
+}
+
+function modelCard(state, clip, opt) {
+  if (!opt || opt.loading) return `<div class="card"><h3>Model</h3>${spinner('Analysing scene requirements and models…')}</div>`;
+  if (opt.error) return `<div class="card"><h3>Model</h3>${banner('bad', esc(opt.error))}</div>`;
+  const rec = opt.recommendation;
+  const sel = opt.selection;
+  const ai = opt.options.find((o) => o.id === 'runway');
+  const others = opt.options.filter((o) => o.id !== 'runway');
+  const legacy = opt.blender_guidance ? `<details class="small"><summary>Blender (legacy) suitability</summary>${banner(opt.blender_guidance.structured ? 'ok' : 'warn', esc(opt.blender_guidance.message))}</details>` : '';
+  const layers = opt.layers && opt.layers.length ? `<details><summary>Hybrid layers (${opt.layers.length})</summary><div class="table-wrap"><table class="table"><thead><tr><th>Layer</th><th>Role</th><th>Backend</th><th>Reason</th></tr></thead><tbody>${
+    opt.layers.map((l) => `<tr><td><code>${esc(l.layer_id)}</code></td><td>${esc(l.role)} (${esc(l.layer_type)})</td><td>${chip(l.backend_id, 'info')}</td><td class="small">${esc(l.backend_reason)}</td></tr>`).join('')}</tbody></table></div></details>` : '';
+  return `<div class="card"><h3>Model</h3>
+    ${banner(rec.can_execute ? 'info' : 'warn', `<strong>Recommendation:</strong> ${esc(rec.reason)}`)}
+    <div class="option ${sel.mode === 'auto' ? 'selected' : ''}"><div class="row between"><div><strong>Automatic</strong>
+      <p class="small muted">Uses the recommended model at generation time. Pick a model below to fix your choice; it is never changed silently.</p></div>
+      ${btn(sel.mode === 'auto' ? 'Selected' : 'Use automatic', 'set-backend', { mode: 'auto' }, { kind: sel.mode === 'auto' ? 'primary' : 'secondary', disabled: sel.mode === 'auto' })}</div></div>
+    ${ai ? optionCard(clip, ai, rec, sel) : ''}
+    ${others.length ? `<details class="small"${sel.mode === 'manual' && sel.backend_id !== 'runway' ? ' open' : ''}><summary>Other routes (${others.length})</summary>${others.map((o) => optionCard(clip, o, rec, sel)).join('')}</details>` : ''}
+    ${legacy}${layers}</div>`;
+}
+
+function preflight(opt, clip, selectedOpt) {
+  if (!opt || opt.loading || opt.error) return '';
+  const cp = opt.compiled_prompt || {};
+  const limit = cp.model_limit;
+  const length = cp.text ? cp.text.length : 0;
+  const items = [
+    ['Model', selectedOpt ? selectedOpt.label : 'none', Boolean(selectedOpt && selectedOpt.compatible)],
+    ['Length', `${clip.duration_seconds} s`, Boolean(selectedOpt && selectedOpt.compatible)],
+    ['First frame', opt.first_frame ? opt.first_frame.source.replace(/_/g, ' ') : '—', Boolean(opt.first_frame && opt.first_frame.source !== 'image_provider')],
+    ['End frame', opt.end_frame ? (opt.end_frame.used ? 'sent as last frame' : 'not sent') : '—', true],
+    ['Prompt', cp.text ? `${length}${limit ? ` / ${limit}` : ''} characters` : 'not compiled', Boolean(cp.text) && (!limit || length <= limit)],
+    ['Credentials', selectedOpt && selectedOpt.credentials_configured === false ? 'missing' : 'ok', !(selectedOpt && selectedOpt.credentials_configured === false)],
+  ];
+  return `<ul class="preflight">${items.map(([k, v, ok]) => `<li class="${ok ? 'ok' : 'warn'}"><span>${ok ? '✓' : '!'}</span><strong>${esc(k)}</strong> ${esc(v)}</li>`).join('')}</ul>`;
+}
+
 export function productionView(state) {
   const p = state.project;
   if (!p.storyboard) return empty('No storyboard yet', 'Upload a storyboard first.', btn('Go to Storyboard', 'goto-stage', { stage: 'storyboard' }, { kind: 'primary' }));
@@ -318,84 +458,54 @@ export function productionView(state) {
     `<a class="rail-item${c.clip_id === clip.clip_id ? ' active' : ''}" href="#/p/${esc(p.project_id)}/production/${esc(c.clip_id)}">
       <span class="clip-idx">${i + 1}</span><span class="rail-name">${esc(c.name)}<br><span class="small muted">${c.duration_seconds}s · ${esc(backendLabel(c))}</span></span>${statusChip(c.status)}</a>`).join('')}</aside>`;
   const opt = state.options[clip.clip_id];
+  const ready = opt && !opt.loading && !opt.error;
   const gate = generateState(p, clip);
   const active = activeGeneration(clip);
-  const idx = p.clips.findIndex((c) => c.clip_id === clip.clip_id);
-  const prev = p.clips[idx - 1];
-  const next = p.clips[idx + 1];
-  let backend;
-  if (!opt || opt.loading) backend = spinner('Analysing scene requirements and backends…');
-  else if (opt.error) backend = banner('bad', esc(opt.error));
-  else {
-    const rec = opt.recommendation;
-    const sel = opt.selection;
-    backend = `
-      ${banner(rec.can_execute ? 'info' : 'warn', `<strong>Recommendation:</strong> ${rec.backend_id ? esc(rec.selection === 'hybrid' ? 'Hybrid layer plan' : rec.backend_id) : 'no executable backend'} — ${esc(rec.reason)}`)}
-      <div class="option ${sel.mode === 'auto' ? 'selected' : ''}"><div class="row between"><div><strong>Automatic</strong> ${chip('capability-based', 'info')}
-        <p class="small muted">Uses the planner's recommendation at generation time (currently: ${esc(rec.selection || 'none')}). Switch to a manual choice to override.</p></div>
-        ${btn(sel.mode === 'auto' ? 'Selected' : 'Use automatic', 'set-backend', { mode: 'auto' }, { kind: sel.mode === 'auto' ? 'primary' : 'secondary', disabled: sel.mode === 'auto' })}</div></div>
-      ${opt.options.map((o) => optionCard(clip, o, rec, sel)).join('')}
-      <details class="small"><summary>Blender suitability</summary>${banner(opt.blender_guidance.structured ? 'ok' : 'warn', esc(opt.blender_guidance.message))}</details>
-      ${opt.layers.length ? `<details open><summary>Hybrid layers (${opt.layers.length})</summary><div class="table-wrap"><table class="table"><thead><tr><th>Layer</th><th>Role</th><th>Backend</th><th>Purpose / reason</th><th>Inputs</th></tr></thead><tbody>${
-        opt.layers.map((l) => `<tr><td><code>${esc(l.layer_id)}</code></td><td>${esc(l.role)} (${esc(l.layer_type)})</td><td>${chip(l.backend_id, 'info')}</td><td class="small">${esc(l.backend_reason)}</td><td class="small">${esc((l.input_references || []).join(', ') || l.source_uri || '—')}</td></tr>`).join('')}</tbody></table></div></details>` : ''}`;
-  }
-  const ir = opt && opt.scene_ir;
   const scene = clip.scene;
-  const info = `<div class="card"><h3>${esc(clip.name)} <small class="muted">${esc(clip.clip_id)} · ${esc(clip.scene_id)}</small></h3>
-    <div class="row wrap">${statusChip(clip.status)}${chip(`${clip.duration_seconds}s`, 'muted')}${chip(`${fmtSeconds(clip.start_seconds)}–${fmtSeconds(clip.end_seconds)}`, 'muted')}${clip.modified ? chip('modified', 'warn') : ''}</div>
+  const ir = ready && opt.scene_ir;
+  const info = `<div class="card"><div class="row between wrap"><h3>${esc(clip.name)}</h3>
+      <div class="row wrap">${statusChip(clip.status)}${chip(`${clip.duration_seconds}s`, 'muted')}${chip(`${fmtSeconds(clip.start_seconds)}–${fmtSeconds(clip.end_seconds)}`, 'muted')}${clip.modified ? chip('edited', 'warn') : ''}</div></div>
     ${clip.status_reason && clip.status !== 'approved' ? banner('warn', esc(clip.status_reason)) : ''}${flagsView(clip)}
-    <dl class="facts"><div class="wide"><dt>Description</dt><dd>${esc(scene.visual_description)}</dd></div>
-      <div class="wide"><dt>Action</dt><dd>${esc(scene.action)}</dd></div>
-      <div><dt>Camera</dt><dd>${esc(scene.camera.shot_type)} · ${esc(scene.camera.angle)} · ${esc(scene.camera.movement)}</dd></div>
-      <div><dt>Start → end state</dt><dd>${esc(scene.continuity.required_start_state)} → ${esc(scene.continuity.ending_state)}</dd></div>
-      ${ir && !ir.error ? `<div><dt>Scene IR</dt><dd>${ir.entities.length} entities · ${ir.actions.length} actions · ${ir.layers} layers · ${esc(ir.execution_status)}</dd></div>` : ''}
-      <div><dt>Previous clip</dt><dd>${prev ? `${esc(prev.name)} (${esc(statusMeta(prev.status).label)})` : '—'}</dd></div>
-      <div><dt>Next clip</dt><dd>${next ? esc(next.name) : '—'}</dd></div></dl>
-    <div class="row">${btn('Edit instructions', 'edit-in-breakdown', { clip: clip.clip_id })}</div></div>`;
-  const prompt = opt && opt.compiled_prompt ? `<div class="card"><h3>Generation prompt</h3>
-      ${opt.effective_backend === 'blender' ? banner('info', 'Blender renders from the structured Scene IR, not from this text. The prompt below is what an AI video provider would receive.') : ''}
-      ${opt.compiled_prompt.text ? `<textarea readonly rows="7" class="mono">${esc(opt.compiled_prompt.text)}</textarea>
-        <p class="hint">${opt.compiled_prompt.character_count ? `${opt.compiled_prompt.character_count}${opt.compiled_prompt.character_limit ? ` / ${opt.compiled_prompt.character_limit}` : ''} characters. ` : ''}${esc(opt.compiled_prompt.note || '')}</p>`
-        : banner('bad', esc(opt.compiled_prompt.error || 'The prompt could not be compiled.'))}</div>` : '';
-  const ref = clip.reference_image
-    ? `<div class="row"><img class="thumb" alt="Reference" src="${esc(clip.reference_image.url)}?v=${esc(clip.reference_image.sha256.slice(0, 8))}"><div><strong>${esc(clip.reference_image.filename)}</strong>
-       <p class="small muted">${clip.reference_image.width}×${clip.reference_image.height}</p>${btn('Remove', 'clear-reference', { clip: clip.clip_id })}</div></div>`
-    : `<p class="muted small">No first-frame reference. Generate and approve one in <a href="#/p/${esc(p.project_id)}/references">References</a>, or upload one here (PNG/JPEG/WEBP, matching the project aspect ratio).</p>`;
-  const settings = clip.settings || {};
-  const refPanel = `<div class="card"><h3>First frame &amp; reference</h3>${ref}
-    <input type="file" accept="image/png,image/jpeg,image/webp" data-change="upload-reference" data-clip="${esc(clip.clip_id)}" ${active ? 'disabled' : ''}>
-    ${opt && opt.first_frame ? `<p class="small">${chip(opt.first_frame.source, 'info')} ${esc(opt.first_frame.description)}</p>` : ''}</div>
-    <form class="card" data-form="clip-settings" data-clip="${esc(clip.clip_id)}"><h3>Generation settings</h3>
-      <p class="hint">Applied through the existing scene-planning configuration (used by Blender and local rendering; AI providers use their configured model).</p>
-      <div class="grid two">${field('Resolution width', `<input name="rw" type="number" min="64" placeholder="1280" value="${esc(settings.resolution?.[0] ?? '')}">`)}
-      ${field('Resolution height', `<input name="rh" type="number" min="64" placeholder="720" value="${esc(settings.resolution?.[1] ?? '')}">`)}
-      ${field('Frame rate', `<input name="frame_rate" type="number" min="1" max="120" placeholder="24" value="${esc(settings.frame_rate ?? '')}">`)}
-      ${field('Visual style override', `<input name="visual_style" value="${esc(settings.visual_style ?? '')}">`)}</div>
-      <div class="row">${btn('Save settings', 'save-settings', { clip: clip.clip_id }, { disabled: Boolean(active) })}</div></form>`;
-  const rec = opt && opt.recommendation;
+    <p class="small muted clamp">${esc(scene.visual_description)}</p>
+    <div class="row">${btn('Edit scene', 'edit-in-breakdown', { clip: clip.clip_id })}</div></div>`;
+  const cp = ready ? opt.compiled_prompt : null;
   const effective = clip.backend_selection.mode === 'manual' ? opt?.options?.find((o) => o.id === clip.backend_selection.backend_id) : null;
+  const rec = ready ? opt.recommendation : null;
   const selectedOpt = effective || (opt && opt.options?.find((o) => o.id === rec?.selection));
   const paid = Boolean(selectedOpt && selectedOpt.billable) || Boolean(opt?.first_frame?.billable);
-  const noRoute = Boolean(opt && !opt.loading && !opt.error && opt.recommendation && clip.backend_selection.mode === 'auto' && !opt.recommendation.backend_id);
+  const noRoute = Boolean(ready && opt.recommendation && clip.backend_selection.mode === 'auto' && !opt.recommendation.backend_id);
   const costText = (selectedOpt && selectedOpt.cost_estimate && selectedOpt.cost_estimate.source) || 'No estimate available.';
   const needsAck = opt && opt.first_frame && opt.first_frame.source === 'image_provider' && /machine_animation/.test(p.storyboard.video_type || '');
-  const gen = `<div class="card generate-panel"><h3>Generate</h3>
-    ${opt && !opt.loading && !opt.error ? `<dl class="facts"><div><dt>Will run on</dt><dd>${esc(selectedOpt ? selectedOpt.label : (rec?.backend_id || 'no backend'))}${clip.backend_selection.mode === 'auto' ? ' (automatic)' : ' (your selection)'}</dd></div>
+  const settings = clip.settings || {};
+  const advanced = `<details class="card advanced"><summary><strong>Advanced</strong> <span class="small muted">exact prompt, output settings${ir && !ir.error ? ', scene analysis' : ''}</span></summary>
+    ${cp ? `<h4>Exact video prompt</h4>${cp.text ? promptEditor(state, clip, cp, active) : banner('bad', esc(cp.error || 'The prompt could not be compiled.'))}` : ''}
+    <form data-form="clip-settings" data-clip="${esc(clip.clip_id)}"><h4>Output settings</h4>
+      <div class="grid two">${field('Prompt style', `<select name="prompt_style"><option value="director"${settings.prompt_style !== 'detailed' ? ' selected' : ''}>Motion-first (recommended for image-to-video)</option><option value="detailed"${settings.prompt_style === 'detailed' ? ' selected' : ''}>Detailed scene description (legacy)</option></select>`)}
+      ${field('Visual style override', `<input name="visual_style" value="${esc(settings.visual_style ?? '')}">`)}
+      ${field('Resolution width', `<input name="rw" type="number" min="64" placeholder="model default" value="${esc(settings.resolution?.[0] ?? '')}">`)}
+      ${field('Resolution height', `<input name="rh" type="number" min="64" placeholder="model default" value="${esc(settings.resolution?.[1] ?? '')}">`)}
+      ${field('Frame rate', `<input name="frame_rate" type="number" min="1" max="120" placeholder="24" value="${esc(settings.frame_rate ?? '')}">`)}</div>
+      <p class="hint">Hosted models render at their own resolution; the final compile conforms every clip to one timeline.</p>
+      <div class="row">${btn('Save settings', 'save-settings', { clip: clip.clip_id }, { disabled: Boolean(active) })}</div></form>
+    ${ir && !ir.error ? `<h4>Scene analysis</h4><p class="small muted">${ir.entities.length} entities · ${ir.actions.length} actions · ${esc(ir.execution_status)}</p>` : ''}</details>`;
+  const genPanel = `<div class="card generate-panel"><h3>Generate</h3>
+    ${ready ? `${preflight(opt, clip, selectedOpt)}<dl class="facts"><div><dt>Will run on</dt><dd>${esc(selectedOpt ? selectedOpt.label : (rec?.backend_id || 'no backend'))}${clip.backend_selection.mode === 'auto' ? ' (automatic)' : ' (your selection)'}</dd></div>
       <div class="wide"><dt>Cost</dt><dd>${noRoute ? chip('not executable', 'bad') : paid ? chip('billable provider request', 'warn') : chip('no provider charges', 'ok')} <span class="small muted">${esc(costText)}</span></dd></div></dl>` : ''}
     ${paid ? `<label class="check"><input type="checkbox" data-field="confirmPaid" ${state.ui.confirmPaid ? 'checked' : ''}> I understand this submits a billable provider request and approve it.</label>` : ''}
     ${needsAck ? `<label class="check"><input type="checkbox" data-field="ackFirst" ${state.ui.ackFirst ? 'checked' : ''}> Machine Animation: the generated first frame will be used; I will review it through the resulting clip.</label>` : ''}
-    ${clip.status === 'approved' ? `<p class="hint warn-text">This clip is approved. Generating a new version withdraws its approval; the approved video stays in the history.</p>` : ''}
+    ${clip.status === 'approved' ? '<p class="hint warn-text">This clip is approved. Generating a new version withdraws its approval; the approved video stays in the history.</p>' : ''}
     <div class="row">${btn(clip.status === 'approved' ? 'Generate new version' : clip.generations.length ? 'Generate another version' : 'Generate clip', 'generate', { clip: clip.clip_id },
-      { kind: 'primary', disabled: !gate.allowed || state.ui.busy.generate || noRoute || (opt && !opt.loading && opt.recommendation && !selectedOpt && clip.backend_selection.mode === 'manual'), reason: noRoute ? 'No backend can execute this clip; see Backend above.' : gate.reason })}
-      ${noRoute ? '<span class="small warn-text">No backend can execute this clip. See the reasons under Backend.</span>' : ''}
+      { kind: 'primary', disabled: !gate.allowed || state.ui.busy.generate || noRoute || (ready && opt.recommendation && !selectedOpt && clip.backend_selection.mode === 'manual'), reason: noRoute ? 'No backend can execute this clip.' : gate.reason })}
+      ${noRoute ? '<span class="small warn-text">No backend can execute this clip. See the reasons under Model.</span>' : ''}
       ${!gate.allowed ? `<span class="small warn-text">${esc(gate.reason)}</span>` : ''}</div></div>`;
   const stateNow = active ? generationProgress(clip, active) : '';
-  const failed = clip.generations.length && clip.generations[clip.generations.length - 1].status === 'failed' ? (() => {
-    const g = clip.generations[clip.generations.length - 1];
-    return banner('bad', `<strong>v${g.number} failed:</strong> ${esc(g.error || 'unknown error')} ${g.resumable ? btn('Resume', 'resume-gen', { clip: clip.clip_id, gen: g.generation_id }) : ''} Previous versions are untouched.`);
-  })() : '';
+  const last = clip.generations[clip.generations.length - 1];
+  const failed = last && last.status === 'failed'
+    ? banner('bad', `<strong>v${last.number} failed:</strong> ${esc(last.error || 'unknown error')} ${last.resumable ? btn('Resume', 'resume-gen', { clip: clip.clip_id, gen: last.generation_id }) : ''} Previous versions are untouched.`) : '';
   return `<div class="workspace">${rail}<div class="work">${info}${stateNow}${failed}
-    <div class="card"><h3>Backend</h3>${backend}</div>${prompt}${refPanel}${gen}
+    ${ready ? directorCard(state, clip, opt.shot_plan, cp, active) : ''}
+    <div class="grid two">${framesCard(state, p, clip, opt, active)}${modelCard(state, clip, opt)}</div>
+    ${genPanel}${advanced}
     <div class="card"><h3>Versions</h3>${versionsTable(p, clip)}</div></div></div>`;
 }
 
@@ -419,6 +529,27 @@ function metaFacts(gen) {
     <div class="wide"><dt>Prompt</dt><dd class="clamp mono small">${esc(gen.prompt || '—')}</dd></div>
     ${gen.cost ? `<div><dt>Cost</dt><dd class="small">${gen.cost.final_credits != null ? `${gen.cost.final_credits} credits` : esc(gen.cost.plan_estimate?.source || 'unavailable')}</dd></div>` : ''}</dl>
     ${gen.layers && gen.layers.length ? `<table class="table"><thead><tr><th>Layer</th><th>Backend</th><th>Status</th></tr></thead><tbody>${gen.layers.map((l) => `<tr><td>${esc(l.layer_id)}</td><td>${esc(l.backend || '')}</td><td>${esc(l.status || '')}${l.error ? ` — ${esc(l.error)}` : ''}</td></tr>`).join('')}</tbody></table>` : ''}`;
+}
+
+const SEVERITY_TONE = { problem: 'bad', warning: 'warn', info: 'info' };
+
+function qualityPanel(clip, gen) {
+  const q = gen && gen.quality;
+  if (!gen) return '';
+  if (!q) return `<div class="quality"><h4>Automatic checks</h4><p class="small muted">Not analysed yet.</p>${btn('Analyse frames', 'reanalyse', { clip: clip.clip_id, gen: gen.generation_id })}</div>`;
+  const verdict = { problems: ['problems found', 'bad'], check: ['worth a look', 'warn'], no_issues_detected: ['no signal-level issues', 'ok'], unavailable: ['unavailable', 'muted'] }[q.verdict] || [q.verdict, 'muted'];
+  const findings = (q.findings || []).map((f) => `<li>${chip(f.severity, SEVERITY_TONE[f.severity] || 'muted')} ${chip(`${f.confidence} confidence`, 'muted')}
+      ${f.at_seconds != null ? `<span class="small muted">at ${f.at_seconds.toFixed(1)}s</span> ` : ''}${esc(f.message)}
+      ${f.suggestion ? `<div class="small muted">→ ${esc(f.suggestion)}</div>` : ''}
+      ${f.refinement ? btn(`Apply “${f.refinement}” to the shot`, 'direct', { clip: clip.clip_id, text: f.refinement }, { kind: 'secondary' }) : ''}</li>`).join('');
+  const m = q.metrics || {};
+  const sims = [m.first_frame_similarity != null ? `matches the first frame ${Math.round(m.first_frame_similarity * 100)}%` : '',
+    m.end_frame_similarity != null ? `matches the end frame ${Math.round(m.end_frame_similarity * 100)}%` : ''].filter(Boolean).join(' · ');
+  return `<div class="quality"><div class="row between wrap"><h4>Automatic checks ${chip(verdict[0], verdict[1])}</h4>${btn('Re-analyse', 'reanalyse', { clip: clip.clip_id, gen: gen.generation_id })}</div>
+    ${q.note ? banner('mock', esc(q.note)) : ''}
+    <p class="small">${esc(q.summary || '')}${sims ? ` <span class="muted">(${esc(sims)})</span>` : ''}</p>
+    ${findings ? `<ul class="plain findings">${findings}</ul>` : ''}
+    <p class="hint">${esc(q.limits || '')} You decide whether the content is right.</p></div>`;
 }
 
 export function reviewView(state) {
@@ -462,7 +593,8 @@ export function reviewView(state) {
           ${clip.status === 'approved' && !next ? `<a class="btn btn-primary" href="#/p/${esc(p.project_id)}/master">Open master review →</a>` : ''}
         </div>
         ${!approve.allowed && gen.approval_status !== 'approved' ? `<p class="small warn-text">${esc(approve.reason)}</p>` : ''}</div>
-        <h4>Details</h4>${metaFacts(gen)}` : empty('No generated version', 'Generate this clip from the Production stage.', `<a class="btn btn-primary" href="#/p/${esc(p.project_id)}/production/${esc(clip.clip_id)}">Go to Production</a>`)}
+        ${qualityPanel(clip, gen)}
+        <details><summary>Technical details</summary>${metaFacts(gen)}</details>` : empty('No generated version', 'Generate this clip from the Production stage.', `<a class="btn btn-primary" href="#/p/${esc(p.project_id)}/production/${esc(clip.clip_id)}">Go to Production</a>`)}
     </div></div></div>`;
 }
 
@@ -504,7 +636,41 @@ export function masterView(state) {
       <div id="sequence-player" class="sequence" ${state.ui.sequence ? '' : 'hidden'}>${state.ui.sequence ? `<video id="sequence-video" controls autoplay playsinline src="${esc(state.ui.sequence.queue[state.ui.sequence.index].url)}"></video>
         <p class="small">Now playing: <strong id="sequence-now">${esc(state.ui.sequence.queue[state.ui.sequence.index].name)}</strong> (<span id="sequence-pos">${state.ui.sequence.index + 1}</span>/${state.ui.sequence.queue.length}) ${btn('Stop', 'stop-sequence')}</p>` : ''}</div></div>
     <div class="grid cards">${cards}</div>
-    <div class="card"><h3>Continuity review</h3><div class="table-wrap"><table class="table"><thead><tr><th>Junction</th><th>Previous ending state</th><th>Next required start state</th><th></th></tr></thead><tbody>${junc || '<tr><td colspan="4" class="muted">Only one clip.</td></tr>'}</tbody></table></div></div></div>`;
+    <div class="card"><div class="row between wrap"><h3>Continuity at each cut</h3>${btn('Check cuts', 'check-continuity', {}, { disabled: state.ui.busy.continuity })}</div>
+      ${continuityTable(state)}
+      <details class="small"><summary>Storyboard states at each cut (text)</summary><div class="table-wrap"><table class="table"><thead><tr><th>Junction</th><th>Previous ending state</th><th>Next required start state</th><th></th></tr></thead><tbody>${junc || '<tr><td colspan="4" class="muted">Only one clip.</td></tr>'}</tbody></table></div></details></div></div>`;
+}
+
+function continuityTable(state) {
+  const report = state.continuity;
+  if (!report) return '<p class="small muted">Compares the last frame of each clip with the first frame of the next, from the actual videos.</p>';
+  const tone = { continuous: 'ok', noticeable_change: 'warn', hard_jump: 'bad' };
+  return `<ul class="plain">${report.junctions.map((j) => `<li><strong>${esc(j.label)}</strong>
+      ${j.status === 'checked' ? `${chip(j.verdict.replace(/_/g, ' '), tone[j.verdict] || 'muted')} <span class="small muted">similarity ${Math.round(j.similarity * 100)}%</span>` : chip(j.status, 'muted')}
+      <div class="small muted">${esc(j.message || '')}</div></li>`).join('') || '<li class="muted">Only one clip.</li>'}</ul>
+    <p class="hint">${esc(report.limits)}</p>`;
+}
+
+function audioCard(state, p) {
+  const a = p.compile.audio;
+  if (!a) return '';
+  const s = a.settings;
+  const asset = (role, label) => {
+    const item = a[role];
+    return `<div class="audio-slot"><strong>${esc(label)}</strong>
+      ${item ? `<p class="small">${esc(item.filename)} · ${item.duration_seconds.toFixed(1)}s ${btn('Remove', 'audio-remove', { role })}</p>` : '<p class="small muted">None</p>'}
+      <input type="file" accept="audio/*" data-change="audio-upload" data-role="${role}"></div>`;
+  };
+  const num = (name, label, step = 1) => field(label, `<input name="${name}" type="number" step="${step}" value="${esc(s[name])}">`);
+  const check = (name, label) => `<label class="check small"><input type="checkbox" name="${name}" ${s[name] ? 'checked' : ''}> ${esc(label)}</label>`;
+  return `<form class="card" data-form="audio"><h3>Sound</h3>
+    <div class="grid two">${asset('music', 'Background music')}${asset('voiceover', 'Voiceover')}</div>
+    <div class="grid two">${num('music_volume_db', 'Music level (dB)')}${num('voiceover_volume_db', 'Voiceover level (dB)')}
+      ${num('voiceover_offset_seconds', 'Voiceover starts at (s)', 0.1)}${num('fade_out_seconds', 'Music fade-out (s)', 0.1)}
+      ${num('clip_volume_db', 'Clip audio level (dB)')}</div>
+    <div class="row wrap">${check('keep_clip_audio', 'Keep the clips\' own audio')}${check('duck_music_under_voice', 'Lower music under the voiceover')}${check('normalize', 'Normalise loudness to −16 LUFS')}</div>
+    <div class="row">${btn('Save sound settings', 'audio-save')}</div>
+    <p class="hint">Music loops to the video length and fades out. Applied at compile time; the picture is never re-encoded. Compile again after changes.</p></form>`;
 }
 
 // ------------------------------------------------------------------- compile
@@ -529,6 +695,7 @@ function compileResult(project, comp) {
       <div><dt>Resolution</dt><dd>${m.width}×${m.height}</dd></div>
       <div><dt>Frame rate</dt><dd>${m.frame_rate.toFixed(3)} fps (${esc(m.frame_rate_text)})</dd></div>
       <div><dt>Audio</dt><dd>${m.audio_codec ? `${esc(m.audio_codec)} · ${m.audio_channels} ch · ${m.audio_sample_rate} Hz` : 'none'} <span class="muted small">${esc(r.timeline.audio)}</span></dd></div>
+      ${r.audio && r.audio.measured_lufs != null ? `<div><dt>Loudness</dt><dd>${r.audio.measured_lufs.toFixed(1)} LUFS</dd></div>` : ''}
       <div><dt>Transitions</dt><dd>${esc(r.timeline.transitions)}</dd></div>
       <div><dt>Status</dt><dd>${chip(comp.status, 'ok')}</dd></div>
       <div class="wide"><dt>Output location</dt><dd><code>${esc(`projects/${project.project_id}/${comp.output_path || ''}`)}</code> <span class="small muted">inside the studio home directory</span></dd></div></dl>
@@ -555,6 +722,7 @@ export function compileView(state) {
       ${btn(latest ? 'Compile again' : 'Compile final video', 'compile', {}, { kind: 'primary', disabled: !cs.allowed || state.ui.busy.compile, reason: cs.reason })}</div>
       ${!cs.allowed ? banner('warn', esc(cs.reason)) : ''}
       <ul class="plain">${list}</ul></div>
+    ${audioCard(state, p)}
     ${comps.length ? comps.map((c, i) => (i === 0 ? compileResult(p, c) : `<details class="card"><summary>Version ${c.number} — ${esc(c.status)}${c.stale ? ' (superseded)' : ''}</summary>${compileResult(p, c)}</details>`)).join('') : empty('Not compiled yet', 'Once every clip is approved, compile them into one video.')}
     <details class="card"><summary>Project history</summary><ol class="events">${p.history.slice().reverse().map((h) => `<li>${esc(h.event)} <span class="muted small">${esc(h.detail || '')} · ${esc(fmtDateTime(h.at))}</span></li>`).join('')}</ol></details></div>`;
 }

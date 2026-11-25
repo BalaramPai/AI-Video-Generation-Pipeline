@@ -507,3 +507,44 @@ def test_runway_rejects_non_https_output_url(tmp_path):
                 tmp_path / "video.mp4",
                 time.monotonic() + 5,
             )
+
+
+def _keyframe_call(tmp_path, model):
+    first = tmp_path / "first.png"
+    last = tmp_path / "last.png"
+    first.write_bytes(b"first frame")
+    last.write_bytes(b"last frame")
+    payload = {}
+
+    def handle_request(request):
+        if request.method == "POST":
+            payload.update(json.loads(request.content))
+            return httpx.Response(200, json={"id": "kf-task"})
+        if request.url.path == "/v1/tasks/kf-task":
+            return httpx.Response(200, json={
+                "id": "kf-task", "status": "SUCCEEDED",
+                "output": ["https://cdn.runwayml.com/kf.mp4"]})
+        return httpx.Response(200, content=b"video")
+
+    with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+        _provider(client, model=model).generate_video(
+            prompt="The water settles slowly.",
+            output_path=tmp_path / "kf.mp4",
+            duration_seconds=5,
+            first_frame=first,
+            last_frame=last,
+        )
+    return payload
+
+
+def test_keyframe_models_receive_first_and_last_frame(tmp_path):
+    payload = _keyframe_call(tmp_path, "kling3.0_standard")
+    images = payload["promptImage"]
+    assert [item["position"] for item in images] == ["first", "last"]
+    assert payload["audio"] is False  # schema default is true; silent is cheaper
+    assert base64.b64decode(images[1]["uri"].split(",", 1)[1]) == b"last frame"
+
+
+def test_models_without_keyframes_reject_last_frame_before_any_request(tmp_path):
+    with pytest.raises(ValueError, match="does not accept a last frame"):
+        _keyframe_call(tmp_path, "gen4.5")

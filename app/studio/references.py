@@ -38,6 +38,7 @@ from PIL import Image, UnidentifiedImageError
 
 import app.config as app_config
 from app.studio import breakdown as bd
+from app.studio.legacy import legacy_blender_enabled
 from app.studio.errors import Conflict, NotFound, StudioError
 from app.studio.lifecycle import clip_fingerprint
 from app.studio.models import (
@@ -106,7 +107,11 @@ def _sha256(data: bytes) -> str:
 
 
 def _structured(clip: Clip) -> bool:
-    return isinstance(clip.scene_planning.get("scene_specification"), dict)
+    # Only the legacy Blender route renders its own first frame; on the
+    # AI-native route every clip needs an approved first-frame reference.
+    return legacy_blender_enabled() and isinstance(
+        clip.scene_planning.get("scene_specification"), dict
+    )
 
 
 def _shell_items(project: Project, key: str) -> dict[str, dict[str, Any]]:
@@ -184,9 +189,10 @@ def planned_slots(project: Project) -> list[dict[str, Any]]:
                     "label": f"{clip.name} — end state",
                     "required": False,
                     "purpose": "The scene changes substantially between its "
-                    "start and end state; this key frame lets you review the "
-                    "intended end state. It is a review aid: the current video "
-                    "integrations accept only a first frame.",
+                    "start and end state. Once approved, this key frame is sent "
+                    "as the last frame to models that accept one (Kling, "
+                    "Seedance, WAN, MiniMax), so the clip is steered to land on "
+                    "it; for other models (Gen-4.5, Grok) it is a review aid.",
                 }
             )
     names = {
@@ -1007,6 +1013,28 @@ class ReferenceManager:
                         )
                     )
                 result["first_frame_for_clip"] = clip.clip_id
+            if slot.role == "end_state" and slot.clip_id:
+                clip = bd.find_clip(project, slot.clip_id)
+                if clip.status == ClipStatus.GENERATING:
+                    raise Conflict("clip_busy", "The clip is generating; try again later.")
+                before = clip_fingerprint(clip)
+                clip.end_frame_image = ReferenceImage(
+                    path=version.path,
+                    sha256=version.sha256 or "",
+                    filename=f"{slot.label} v{version.number}",
+                    width=version.width or 0,
+                    height=version.height or 0,
+                    uploaded_at=utc_now(),
+                )
+                if clip_fingerprint(clip) != before:
+                    result.update(
+                        bd.mark_clip_changed(
+                            project,
+                            clip,
+                            reason="The approved end-frame reference changed.",
+                        )
+                    )
+                result["end_frame_for_clip"] = clip.clip_id
             slot.approved_version_id = version_id
             slot.approved_at = utc_now()
             slot.skipped = False
@@ -1037,6 +1065,23 @@ class ReferenceManager:
                                 project,
                                 clip,
                                 reason="The first-frame reference approval was withdrawn.",
+                            )
+                        )
+            if slot.role == "end_state" and slot.clip_id:
+                clip = bd.find_clip_any(project, slot.clip_id)
+                if (
+                    clip.end_frame_image is not None
+                    and clip.end_frame_image.path == version.path
+                ):
+                    if clip.status == ClipStatus.GENERATING:
+                        raise Conflict("clip_busy", "The clip is generating; try again later.")
+                    clip.end_frame_image = None
+                    if clip in project.clips:
+                        result.update(
+                            bd.mark_clip_changed(
+                                project,
+                                clip,
+                                reason="The end-frame reference approval was withdrawn.",
                             )
                         )
             slot.approved_version_id = None
@@ -1214,8 +1259,8 @@ def references_view(
         "slots": slots,
         "notes": [
             "Approved first-frame references become the clip's first-frame "
-            "input for image-to-video backends (Runway Gen-4.5 / Grok Imagine "
-            "Video via Runway, Veo, FFmpeg fallback).",
+            "input for image-to-video models via Runway (any selected model) "
+            "and the FFmpeg still-image fallback.",
             "Blender does not turn a reference image into geometry; it renders "
             "from the structured scene specification.",
             "End-state and subject references are review and consistency aids. "

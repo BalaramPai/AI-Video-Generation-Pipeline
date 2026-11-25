@@ -31,7 +31,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--mock-providers",
         action="store_true",
         default=_env_flag("STUDIO_MOCK_PROVIDERS"),
-        help="Replace Runway/Veo and image providers with offline mock "
+        help="Replace Runway (all models) and image providers with offline mock "
         "stand-ins. Output is labelled MOCK; no provider is contacted.",
     )
     parser.add_argument(
@@ -69,7 +69,7 @@ def main(argv: Sequence[str] | None = None) -> None:
 
         install_mock_providers()
         print(
-            "MOCK PROVIDER MODE: Runway/Veo/image generation is simulated "
+            "MOCK PROVIDER MODE: Runway video and image generation is simulated "
             "offline. Nothing is sent to any provider and no charges apply."
         )
     server = build_server(service, args.host, args.port)

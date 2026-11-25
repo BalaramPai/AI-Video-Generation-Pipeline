@@ -301,3 +301,61 @@ test('production: generate is disabled when no backend can execute the clip', ()
   assert.match(buttonTag(html, 'generate'), /disabled/);
   assert.match(html, /not executable/);
 });
+
+test('six-stage navigation groups sub-pages and labels the AI-native mock mode honestly', () => {
+  const p = project([clip('1')], { mock_mode: true });
+  const html = appView(state(p, { stage: 'master' }));
+  for (const label of ['Projects', 'Storyboard', 'Visual development', 'Production', 'Review', 'Final video']) assert.ok(html.includes(label), label);
+  assert.match(html, /class="tab tab-step active"[^>]*>.*Review/);
+  assert.match(html, /Whole sequence/);
+  assert.doesNotMatch(html, /Blender/);
+});
+
+const plan = (over = {}) => ({
+  action_beats: ['The kettle <boils>'], start_state: 'cold', end_state: 'steaming',
+  camera: { sentence: 'The locked-off camera remains perfectly still', framing: 'Close', angle: '', lens: '' },
+  pacing: 'default', subjects: [{ name: 'Kettle', anchor: 'red enamel' }], kept_out_of_prompt: ['people'],
+  kept_out_reason: 'Exclusions are enforced by the image.', refinements: {}, warnings: [{ message: 'Action uses negative phrasing' }], ...over,
+});
+
+test('production shows the shot plan, direction controls, frames and a pre-flight checklist', () => {
+  const c = clip('1');
+  const st = state(project([c]), { stage: 'production', clipId: '1' });
+  st.options = { 1: { recommendation: { backend_id: 'runway', selection: 'runway', reason: 'Gen-4.5 is your default', can_execute: true },
+    selection: { mode: 'auto' }, options: [{ id: 'runway', label: 'Gen-4.5 (Runway, via Runway API)', detail: '', compatible: true, ready: true,
+      incompatible_reasons: [], blocking_issues: [], recommended: true, billable: true, credentials_configured: true, cost_estimate: { source: '60 credits' } }],
+    blender_guidance: null, layers: [], shot_plan: plan(), end_frame: { used: false, available: false, reason: 'No end-frame reference is approved.' },
+    compiled_prompt: { text: 'The locked-off camera remains perfectly still.', model_limit: 1000, note: '' },
+    first_frame: { source: 'reference_upload', description: 'approved' }, scene_ir: { entities: [], actions: [], layers: 0, execution_status: 'ready' } } };
+  const html = productionView(st);
+  assert.match(html, /Shot plan/);
+  assert.match(html, /The kettle &lt;boils&gt;/);
+  assert.match(html, /negative phrasing/);
+  assert.match(buttonTag(html, 'direct'), /data-text="slower"/);
+  assert.match(html, /Kept out of the video prompt/);
+  assert.match(html, /class="preflight"/);
+  assert.match(html, /Advanced/);
+  assert.doesNotMatch(html, /Blender/);
+});
+
+test('review shows frame-check findings with confidence and a one-click direction', () => {
+  const g = gen({ quality: { verdict: 'problems', summary: '1 problem', limits: 'Frame statistics only.', note: null, metrics: { first_frame_similarity: 0.4 },
+    findings: [{ code: 'possible_cut', severity: 'problem', confidence: 'medium', message: 'A cut at 2.0 s', suggestion: 'Ask for one shot', at_seconds: 2, refinement: 'one continuous shot, slower' }] } });
+  const c = clip('1', { status: 'generated', generations: [g] });
+  const html = reviewView(state(project([c]), { stage: 'review', clipId: '1' }));
+  assert.match(html, /problems found/);
+  assert.match(html, /medium confidence/);
+  assert.match(html, /matches the first frame 40%/);
+  assert.match(buttonTag(html, 'direct'), /data-text="one continuous shot, slower"/);
+});
+
+test('final video offers music and voiceover with mix settings', () => {
+  const p = project([clip('1')], { compile: { ready: false, blockers: [], compilations: [], latest: null,
+    audio: { music: { filename: 'song.mp3', duration_seconds: 30 }, voiceover: null, settings: { keep_clip_audio: true, clip_volume_db: 0, music_volume_db: -12,
+      voiceover_volume_db: 0, voiceover_offset_seconds: 0, duck_music_under_voice: true, fade_out_seconds: 1.5, normalize: true } } } });
+  const html = compileView(state(p, { stage: 'compile' }));
+  assert.match(html, /Background music/);
+  assert.match(html, /song\.mp3/);
+  assert.match(html, /data-role="voiceover"/);
+  assert.match(html, /Normalise loudness/);
+});

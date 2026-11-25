@@ -128,6 +128,23 @@ class MockVideoProvider(VideoGenerationProvider):
         self.name = f"mock-{name}"
         self._model = "mock"
         self.calls: list[dict[str, object]] = []
+        if name == "runway":
+            # Mirror the selected model's real contract (keyframes), so a
+            # mock run fails exactly where a real one would.
+            from dataclasses import replace
+
+            import app.config as config
+            from app.video.model_context import resolve_runway_model
+            from app.video.providers.runway_models import get_model
+
+            try:
+                spec = get_model(resolve_runway_model(config.RUNWAY_MODEL))
+            except ValueError:
+                spec = None
+            if spec is not None:
+                self.capabilities = replace(
+                    type(self).capabilities, last_frame=spec.accepts_last_frame
+                )
 
     def generate_video(
         self,

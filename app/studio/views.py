@@ -4,6 +4,8 @@ from __future__ import annotations
 import json
 from typing import Any
 
+from app.studio.audio import DEFAULTS as _AUDIO_DEFAULTS
+from app.studio.legacy import legacy_blender_enabled
 from app.studio.breakdown import timeline
 from app.studio.lifecycle import (
     active_generation,
@@ -108,6 +110,7 @@ def generation_view(
         "backend_mode": generation.backend_mode,
         "provider_label": generation.provider_label,
         "model": generation.model,
+        "prompt_override": generation.prompt_override,
         "mock": generation.mock,
         "status": generation.status.value,
         "prompt": generation.prompt,
@@ -123,8 +126,10 @@ def generation_view(
         "media": generation.media,
         "layers": generation.layers,
         "validation": generation.validation,
+        "quality": generation.quality,
         "cost": generation.cost,
         "first_frame_source": generation.first_frame_source,
+        "end_frame_used": generation.end_frame_used,
         "continuity_source_generation_id": (
             generation.continuity_source_generation_id
         ),
@@ -215,8 +220,11 @@ def clip_view(
             else None
         ),
         "modified": bool(modified),
-        "structured": "scene_specification" in clip.scene_planning
-        or bool(clip.scene_planning.get("layers")),
+        "structured": legacy_blender_enabled()
+        and (
+            "scene_specification" in clip.scene_planning
+            or bool(clip.scene_planning.get("layers"))
+        ),
         "settings": clip.settings,
         "status": clip.status.value,
         "status_reason": clip.status_reason,
@@ -232,6 +240,15 @@ def clip_view(
                 "url": _url(pid, "clips", clip.clip_id, "reference"),
             }
             if clip.reference_image
+            else None
+        ),
+        "end_frame_image": (
+            {
+                "filename": clip.end_frame_image.filename,
+                "width": clip.end_frame_image.width,
+                "height": clip.end_frame_image.height,
+            }
+            if clip.end_frame_image
             else None
         ),
         "generations": generations,
@@ -447,6 +464,13 @@ def project_view(
             "ready": not blockers and bool(project.clips),
             "blockers": blockers,
             "compilations": compilations,
+            "audio": {
+                "music": project.audio.music.model_dump(mode="json", exclude={"path"})
+                if project.audio.music else None,
+                "voiceover": project.audio.voiceover.model_dump(mode="json", exclude={"path"})
+                if project.audio.voiceover else None,
+                "settings": {**_AUDIO_DEFAULTS, **project.audio.settings},
+            },
             "latest": compilations[-1] if compilations else None,
         },
         "history": project.history[-60:],

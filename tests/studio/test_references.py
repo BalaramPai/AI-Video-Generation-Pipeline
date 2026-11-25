@@ -477,3 +477,50 @@ def test_folding_never_exceeds_the_provider_limit():
     native = {"id": "stable_diffusion", "negative_prompt": True}
     assert apply_negative_prompt(native, "p", "n") == ("p", "native")
     assert {p["id"]: p["negative_prompt"] for p in available_providers(False)}["grok"] is False
+
+
+
+def test_end_frame_is_sent_only_to_models_that_accept_it(service):
+    studio = new_studio(service, "bakery", durations=[4, 8])
+    service.references.prepare(studio.pid)
+    end = slot(studio, "end_state")
+    cid = end["clip_id"]
+    service.references.generate(studio.pid, [end["slot_id"]])
+    wait_idle(service, studio.pid)
+    version = slot(studio, "end_state")["versions"][0]
+    result = service.references.approve(studio.pid, end["slot_id"], version["version_id"])
+    assert result["result"]["end_frame_for_clip"] == cid
+    clip = next(c for c in service.get_project(studio.pid)["clips"] if c["clip_id"] == cid)
+    assert clip["end_frame_image"] is not None
+
+    service.set_backend(studio.pid, cid, "manual", "runway", model_id="gen4.5")
+    plan = service.clip_options(studio.pid, cid)["end_frame"]
+    assert plan["available"] and not plan["used"] and "does not accept" in plan["reason"]
+    service.set_backend(studio.pid, cid, "manual", "runway", model_id="kling3.0_standard")
+    plan = service.clip_options(studio.pid, cid)["end_frame"]
+    assert plan["used"] and "last frame" in plan["reason"]
+
+    from app.studio import mock_providers
+    seen = []
+    original = mock_providers.MockVideoProvider.generate_video
+
+    def spy(self, **kwargs):
+        seen.append(kwargs.get("last_frame"))
+        return original(self, **kwargs)
+
+    mock_providers.MockVideoProvider.generate_video = spy
+    try:
+        index = [c["clip_id"] for c in service.get_project(studio.pid)["clips"]].index(cid)
+        for earlier in range(index):  # clips are approved in order
+            studio.upload_reference(earlier)
+            studio.generate(earlier)
+            studio.approve_latest(earlier)
+        studio.upload_reference(index)
+        generated = studio.generate(index)
+    finally:
+        mock_providers.MockVideoProvider.generate_video = original
+    assert generated["generations"][-1]["end_frame_used"] is True
+    assert seen and seen[-1] is not None and seen[-1].is_file()
+
+    service.update_clip(studio.pid, cid, {"settings": {"use_end_frame": False}})
+    assert service.clip_options(studio.pid, cid)["end_frame"]["used"] is False

@@ -28,6 +28,7 @@ from app.assets.image_generator import (
     generate_scene_image,
     generate_scene_image_from_reference,
 )
+from app.video.model_context import resolve_runway_model
 from app.config import (
     CONTINUITY_IMAGE_MODE,
     IMAGE_PROVIDER,
@@ -111,7 +112,7 @@ class ContinuityReviewDeclined(RuntimeError):
 def _selected_video_model(provider_name: str | None = None) -> str:
     selected_provider = VIDEO_PROVIDER if provider_name is None else provider_name
     if selected_provider == "runway":
-        return RUNWAY_MODEL
+        return resolve_runway_model(RUNWAY_MODEL)
     if selected_provider == "veo":
         return VEO_MODEL
     return "local-ffmpeg"
@@ -1117,7 +1118,9 @@ def _build_genre_motion_prompt(
     registered_context: str = "",
 ) -> str:
     selected_provider = VIDEO_PROVIDER if provider_name is None else provider_name
-    selected_model = RUNWAY_MODEL if model_name is None else model_name
+    selected_model = (
+        resolve_runway_model(RUNWAY_MODEL) if model_name is None else model_name
+    )
     sections = strategy.build_motion_sections(storyboard, scene)
     optional_sections = (
         (*sections.optional, ("registered_object_context", registered_context))
@@ -1284,6 +1287,81 @@ def _build_genre_motion_prompt(
     return prompt
 
 
+def _planned_last_frame(storyboard: Storyboard, scene: Scene) -> str | None:
+    """An explicit end-frame image for keyframe-capable models, from
+    ``genre_config.scene_planning.<scene_id>.last_frame_image`` (a path)."""
+    planning = (storyboard.genre_config or {}).get("scene_planning") or {}
+    entry = planning.get(scene.id) if isinstance(planning, dict) else None
+    value = entry.get("last_frame_image") if isinstance(entry, dict) else None
+    if isinstance(value, str) and value.strip():
+        if not Path(value).is_file():
+            raise ValueError(f"{scene.id}: the end-frame image is missing: {value}")
+        return value
+    return None
+
+
+def _authored_video_prompt(storyboard: Storyboard, scene: Scene) -> str | None:
+    """A user-written video prompt from
+    ``genre_config.scene_planning.<scene_id>.video_prompt``, if any."""
+    planning = (storyboard.genre_config or {}).get("scene_planning") or {}
+    entry = planning.get(scene.id) if isinstance(planning, dict) else None
+    value = entry.get("video_prompt") if isinstance(entry, dict) else None
+    if isinstance(value, str) and value.strip():
+        return value
+    return None
+
+
+def _validated_authored_prompt(
+    prompt: str,
+    scene: Scene,
+    provider_name: str,
+    model_name: str,
+    compilation_diagnostics: dict | None,
+) -> str:
+    """Send an authored prompt exactly as written (whitespace normalised).
+
+    It is checked against the selected model's own limit and is never
+    shortened: an over-long prompt fails preflight before any paid request.
+    """
+    from app.video.providers.runway import (
+        RUNWAY_MODEL_PROMPT_MAX_CHARACTERS,
+        RUNWAY_PROMPT_MAX_CHARACTERS,
+        _utf16_length,
+    )
+
+    normalized = " ".join(prompt.split())
+    limit = (
+        RUNWAY_MODEL_PROMPT_MAX_CHARACTERS.get(model_name, RUNWAY_PROMPT_MAX_CHARACTERS)
+        if provider_name == "runway"
+        else RUNWAY_PROMPT_MAX_CHARACTERS
+    )
+    length = _utf16_length(normalized)
+    if compilation_diagnostics is not None:
+        compilation_diagnostics.update(
+            {
+                "scene_id": scene.id,
+                "video_prompt_source": "authored",
+                "video_prompt_character_count": length,
+                "video_prompt_character_limit": limit,
+                "video_prompt_character_count_unit": "UTF-16 code units",
+                "video_prompt_optimization_required": False,
+            }
+        )
+    if length > limit:
+        raise PromptLimitError(
+            f"{scene.id}: the authored video prompt is {length} UTF-16 "
+            f"characters; {model_name if provider_name == 'runway' else provider_name} "
+            f"accepts at most {limit}. Shorten it; it will not be truncated.",
+            scene_id=scene.id,
+            prompt_type="video",
+            actual_length=length,
+            limit=limit,
+            length_unit="UTF-16 code units",
+            required_fields=("video_prompt",),
+        )
+    return normalized
+
+
 def _build_motion_prompt(
     storyboard: Storyboard,
     scene: Scene,
@@ -1294,7 +1372,18 @@ def _build_motion_prompt(
     registered_context: str = "",
 ) -> str:
     selected_provider = VIDEO_PROVIDER if provider_name is None else provider_name
-    selected_model = RUNWAY_MODEL if model_name is None else model_name
+    selected_model = (
+        resolve_runway_model(RUNWAY_MODEL) if model_name is None else model_name
+    )
+    authored = _authored_video_prompt(storyboard, scene)
+    if authored is not None:
+        return _validated_authored_prompt(
+            authored,
+            scene,
+            selected_provider,
+            selected_model,
+            compilation_diagnostics,
+        )
     strategy = strategy_for_storyboard(storyboard)
     if strategy is not None:
         return _build_genre_motion_prompt(
@@ -2428,7 +2517,7 @@ def generate_video_from_storyboard(
         and strategy.video_type == "machine_animation"
     )
     backend_registry = create_backend_registry(
-        runway_model=RUNWAY_MODEL,
+        runway_model=resolve_runway_model(RUNWAY_MODEL),
     )
     from app.assets.pipeline_assets import (
         scene_object_visual_context,
@@ -4096,6 +4185,7 @@ def generate_video_from_storyboard(
                     duration_seconds=scene.duration_seconds,
                     aspect_ratio=storyboard.project.aspect_ratio,
                     reference_images=tuple(provider_reference_images),
+                    last_frame_path=_planned_last_frame(storyboard, scene),
                     target_frame_rate=output_frame_rate,
                     target_frame_count=(
                         scene_frame_counts[index]

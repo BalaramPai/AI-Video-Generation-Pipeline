@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from app.config import RUNWAY_MODEL
-from app.config import RUNWAY_MODEL
+from app.video.model_context import resolve_runway_model
 from app.video.backends.base import BackendCapabilities
 from app.video.backends.registry import BackendRegistry
 from app.video.blender import find_blender_executable
@@ -12,8 +12,9 @@ from app.video.providers.veo import VeoVideoGenerationProvider
 def create_backend_registry(
     *,
     include_blender: bool = True,
-    runway_model: str = RUNWAY_MODEL,
+    runway_model: str | None = None,
 ) -> BackendRegistry:
+    runway_model = runway_model or resolve_runway_model(RUNWAY_MODEL)
     runway = RunwayVideoGenerationProvider(
         api_secret="capability-discovery",
         model=runway_model,

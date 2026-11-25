@@ -11,7 +11,11 @@ from typing import Any
 import app.config as config
 from app.studio.breakdown import assemble_clip_storyboard, has_layers
 from app.studio.engine import WorkflowEngine
+from app.studio.errors import StudioError
+from app.studio.legacy import legacy_blender_enabled
 from app.studio.models import Clip, Project
+from app.video.model_context import use_runway_model
+from app.video.providers.runway_models import enabled_models, get_model
 from app.video.planning import (
     _structured_blender_requirements,
     plan_scene,
@@ -33,9 +37,22 @@ _INCOMPATIBLE_CODES = {
 
 _BILLABLE = {"runway", "veo"}
 HYBRID = "hybrid"
+# Backends the studio offers. The studio is AI-native: Runway is the single
+# gateway to hosted video models, FFmpeg an optional local still-image
+# preview. Blender is legacy (CLI, or STUDIO_LEGACY_BLENDER=1); Veo stays
+# available only to the legacy CLI path.
+STUDIO_BACKENDS = ("runway", "ffmpeg")
 
 
-def provider_label(backend_id: str, *, mock: bool = False) -> dict[str, str]:
+def studio_backends() -> tuple[str, ...]:
+    if legacy_blender_enabled():
+        return ("runway", "ffmpeg", "blender")
+    return STUDIO_BACKENDS
+
+
+def provider_label(
+    backend_id: str, *, mock: bool = False, model_id: str | None = None
+) -> dict[str, str]:
     """Human labels that name the provider that will really execute."""
     suffix = " — MOCK (no real provider is called)" if mock else ""
     if backend_id == "blender":
@@ -45,15 +62,16 @@ def provider_label(backend_id: str, *, mock: bool = False) -> dict[str, str]:
             "detail": "Local headless Blender; no provider credits.",
         }
     if backend_id == "runway":
-        model = config.RUNWAY_MODEL
-        if "grok" in model.lower():
-            label = "Grok Imagine Video (via Runway API)"
-        else:
+        model = model_id or config.RUNWAY_MODEL
+        try:
+            spec = get_model(model)
+            label = f"{spec.label} ({spec.lab}, via Runway API)"
+        except ValueError:
             label = f"Runway {model}"
         return {
             "label": label + suffix,
             "kind": "ai_video",
-            "detail": f"Runway API, model id {model!r} (RUNWAY_MODEL).",
+            "detail": f"Runway API, model id {model!r}.",
         }
     if backend_id == "veo":
         return {
@@ -130,6 +148,80 @@ def scene_ir_summary(project: Project, clip: Clip) -> dict[str, Any]:
     }
 
 
+def _model_fit(spec: Any, duration: int, aspect: str) -> list[str]:
+    """Reasons a Runway model cannot produce this clip (empty = it can)."""
+    reasons = []
+    try:
+        spec.generation_duration(duration)
+    except ValueError as exc:
+        reasons.append(str(exc))
+    if aspect not in spec.supported_aspect_ratios:
+        reasons.append(
+            f"{spec.label} does not offer the project's {aspect} aspect ratio."
+        )
+    return reasons
+
+
+def _clip_fit(project: Project, clip: Clip) -> tuple[int, str]:
+    aspect = project.storyboard_shell.get("project", {}).get("aspect_ratio", "16:9")
+    return int(clip.scene.get("duration_seconds", 0) or 0), aspect
+
+
+def recommend_model(project: Project, clip: Clip) -> dict[str, Any]:
+    """Pick a Runway model from facts, not taste: the configured default
+    (RUNWAY_MODEL) when it can produce the clip, otherwise the first enabled
+    model that can (proven models first). Explains the choice in words."""
+    duration, aspect = _clip_fit(project, clip)
+    models = enabled_models(config.RUNWAY_MODEL)
+    ordered = sorted(models, key=lambda m: (m.status != "proven",))
+    default = next((m for m in models if m.model_id == config.RUNWAY_MODEL), None)
+    if default is not None and not _model_fit(default, duration, aspect):
+        return {
+            "model_id": default.model_id,
+            "reason": f"{default.label} is your configured default model "
+            "(RUNWAY_MODEL) and supports this clip's duration and aspect ratio.",
+        }
+    for spec in ordered:
+        if not _model_fit(spec, duration, aspect):
+            why = (
+                "; ".join(_model_fit(default, duration, aspect))
+                if default is not None
+                else "the configured default is not enabled"
+            )
+            return {
+                "model_id": spec.model_id,
+                "reason": f"{spec.label} can produce this {duration} s clip; "
+                f"the default cannot ({why}).",
+            }
+    return {"model_id": None, "reason": "No enabled Runway model fits this clip."}
+
+
+def model_choices(project: Project, clip: Clip, selected: str | None) -> list[dict[str, Any]]:
+    duration, aspect = _clip_fit(project, clip)
+    recommended = recommend_model(project, clip)["model_id"]
+    choices = []
+    for spec in enabled_models(config.RUNWAY_MODEL):
+        reasons = _model_fit(spec, duration, aspect)
+        choices.append(
+            {
+                **spec.summary(),
+                "compatible": not reasons,
+                "incompatible_reasons": reasons,
+                "recommended": spec.model_id == recommended,
+                "selected": spec.model_id == selected,
+            }
+        )
+    return choices
+
+
+def effective_model(project: Project, clip: Clip) -> str | None:
+    """The Runway model a generation of this clip would use."""
+    selection = clip.backend_selection
+    if selection.model_id:
+        return selection.model_id
+    return recommend_model(project, clip)["model_id"]
+
+
 def _kind(backend_id: str | None, layered: bool) -> str:
     if layered:
         return "hybrid"
@@ -148,19 +240,40 @@ class ClipPlanner:
         backend_id: str | None,
         *,
         first_frame_supplied: bool,
+        model_id: str | None = None,
     ) -> dict[str, Any]:
         storyboard = assemble_clip_storyboard(project, clip)
+        model = model_id or effective_model(project, clip)
 
         def run(supplied: bool) -> dict[str, Any]:
-            return self.engine.preview_plan(
-                storyboard,
-                clip.scene_id,
-                backend_id=backend_id,
-                first_frame_is_supplied=supplied,
-            )
+            # The Runway descriptor (durations, aspect ratios) and the prompt
+            # limit depend on the model, so plan under that model.
+            with use_runway_model(model):
+                return self.engine.preview_plan(
+                    storyboard,
+                    clip.scene_id,
+                    backend_id=backend_id,
+                    first_frame_is_supplied=supplied,
+                )
 
-        # Blender renders its own first frame, so a clip it will execute never
-        # needs an image-generation prompt.
+        def run_ai() -> dict[str, Any]:
+            nonlocal backend_id
+            backend_id = "runway"
+            result = run(first_frame_supplied)
+            # The planner's own reason would describe the forced route as an
+            # "explicit override"; say what actually decides it instead.
+            result["backend_reason"] = (
+                "Generated by a hosted AI video model from the approved "
+                "first-frame reference. "
+                + recommend_model(project, clip)["reason"]
+            )
+            return result
+
+        if not legacy_blender_enabled():
+            # AI-native: automatic routing always means a hosted video model.
+            return run(first_frame_supplied) if backend_id else run_ai()
+        # Legacy: Blender renders its own first frame, so a clip it will
+        # execute never needs an image-generation prompt.
         result = run(first_frame_supplied or backend_id == "blender")
         if (
             not first_frame_supplied
@@ -180,6 +293,17 @@ class ClipPlanner:
         plan = self.plan(
             project, clip, None, first_frame_supplied=first_frame_supplied
         )
+        if plan.get("backend_id") == "veo":
+            # VIDEO_PROVIDER=veo makes the planner default to Veo; the studio
+            # uses Runway as its hosted-model gateway instead.
+            plan = self.plan(
+                project, clip, "runway", first_frame_supplied=first_frame_supplied
+            )
+            if plan.get("backend_id") == "runway":
+                plan["backend_reason"] = (
+                    "Runway is the studio's AI video gateway (Veo is not offered "
+                    "here). " + (plan.get("backend_reason") or "")
+                )
         layered = has_layers(clip)
         backend_id = plan.get("backend_id")
         return {
@@ -207,7 +331,7 @@ class ClipPlanner:
             project, clip, first_frame_supplied=first_frame_supplied
         )
         layered = has_layers(clip)
-        candidates = ["blender", "runway", "veo", "ffmpeg"]
+        candidates = list(studio_backends())
         entries: list[dict[str, Any]] = []
         for backend_id in candidates:
             plan = self.plan(
@@ -216,9 +340,20 @@ class ClipPlanner:
                 backend_id,
                 first_frame_supplied=first_frame_supplied,
             )
-            entries.append(
-                self._entry(backend_id, plan, recommendation, layered)
-            )
+            entry = self._entry(backend_id, plan, recommendation, layered)
+            if backend_id == "runway":
+                model = effective_model(project, clip)
+                label = provider_label("runway", mock=self.mock, model_id=model)
+                entry.update(
+                    label=label["label"],
+                    detail=label["detail"],
+                    model_id=model,
+                    model_recommendation=recommend_model(project, clip),
+                    models=model_choices(
+                        project, clip, clip.backend_selection.model_id
+                    ),
+                )
+            entries.append(entry)
         if layered:
             plan = recommendation["plan"]
             entries.insert(
@@ -236,7 +371,11 @@ class ClipPlanner:
             },
             "options": entries,
             "scene_ir": ir,
-            "blender_guidance": _blender_guidance(ir, blender_entry),
+            "blender_guidance": (
+                _blender_guidance(ir, blender_entry)
+                if legacy_blender_enabled()
+                else None
+            ),
             "layers": recommendation["plan"].get("layers", []),
         }
 
@@ -303,6 +442,20 @@ class ClipPlanner:
     ) -> dict[str, Any]:
         """The backend a generation will use, never substituting a manual pick."""
         selection = clip.backend_selection
+        if selection.mode == "manual" and (
+            selection.backend_id == "veo"
+            or (
+                selection.backend_id in {"blender", HYBRID}
+                and not legacy_blender_enabled()
+            )
+        ):
+            raise StudioError(
+                "backend_not_offered",
+                f"{selection.backend_id!r} is not offered in the AI studio. "
+                "Choose Automatic, an AI video model or the FFmpeg preview for "
+                "this clip (Blender is legacy: STUDIO_LEGACY_BLENDER=1).",
+                status=409,
+            )
         if selection.mode == "manual" and selection.backend_id:
             chosen = selection.backend_id
             engine_backend = None if chosen == HYBRID else chosen
@@ -316,6 +469,7 @@ class ClipPlanner:
                 "mode": "manual",
                 "selection": chosen,
                 "engine_backend": engine_backend,
+                "model_id": effective_model(project, clip),
                 "plan": plan,
             }
         recommendation = self.recommendation(
@@ -325,6 +479,7 @@ class ClipPlanner:
             "mode": "auto",
             "selection": recommendation["selection"],
             "engine_backend": recommendation["backend_id"],
+            "model_id": effective_model(project, clip),
             "plan": recommendation["plan"],
         }
 

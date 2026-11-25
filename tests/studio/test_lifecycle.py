@@ -88,7 +88,8 @@ def test_reject_does_not_advance_and_regeneration_keeps_versions(service):
     assert clip["status"] == "needs_changes" and "too dark" in clip["status_reason"]
     assert studio.clip(1)["can_generate"]["allowed"] is False  # rejected clip blocks the next
 
-    service.update_clip(studio.pid, clip["clip_id"], {"visual_description": "Brighter market"})
+    # The motion prompt follows the action (visuals come from the reference image).
+    service.update_clip(studio.pid, clip["clip_id"], {"action": "Merchants close their stalls"})
     studio.generate(0)
     clip = studio.clip(0)
     assert [g["number"] for g in clip["generations"]] == [1, 2]
@@ -146,7 +147,9 @@ def test_backend_change_after_approval_invalidates(service):
     studio.upload_reference(0)
     studio.generate(0)
     studio.approve_latest(0)
-    result = service.set_backend(studio.pid, studio.clip(0)["clip_id"], "manual", "veo")["result"]
+    result = service.set_backend(
+        studio.pid, studio.clip(0)["clip_id"], "manual", "runway", model_id="seedance2_fast"
+    )["result"]
     assert result["approval_invalidated"] is True and studio.clip(0)["status"] == "needs_changes"
 
 

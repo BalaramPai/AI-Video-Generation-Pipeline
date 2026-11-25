@@ -55,8 +55,9 @@ export const api = {
   updateClip: (pid, cid, patch) => request('PATCH', clip(pid, cid), { json: patch }),
   splitClip: (pid, cid, atSeconds) => request('POST', `${clip(pid, cid)}/split`, { json: { at_seconds: atSeconds } }),
   revertClip: (pid, cid) => request('POST', `${clip(pid, cid)}/revert`, { json: {} }),
-  setBackend: (pid, cid, mode, backendId) =>
-    request('POST', `${clip(pid, cid)}/backend`, { json: { mode, backend_id: backendId } }),
+  setVideoPrompt: (pid, cid, text) => request('PUT', `${clip(pid, cid)}/video-prompt`, { json: { text } }),
+  setBackend: (pid, cid, mode, backendId, modelId = null) =>
+    request('POST', `${clip(pid, cid)}/backend`, { json: { mode, backend_id: backendId, model_id: modelId } }),
   clipOptions: (pid, cid) => request('GET', `${clip(pid, cid)}/options`),
   uploadReference: (pid, cid, blob, filename) =>
     request('PUT', `${clip(pid, cid)}/reference?filename=${encodeURIComponent(filename)}`, { raw: blob, contentType: blob.type }),
@@ -80,6 +81,13 @@ export const api = {
   approveReference: (pid, sid, vid) => request('POST', `${base(pid)}/references/${sid}/versions/${vid}/approve`, { json: {} }),
   cancelReference: (pid, sid, vid) => request('POST', `${base(pid)}/references/${sid}/versions/${vid}/cancel`, { json: {} }),
   unapproveReference: (pid, sid) => request('POST', `${base(pid)}/references/${sid}/unapprove`, { json: {} }),
+  direct: (pid, cid, text, reset = false) => request('POST', `${clip(pid, cid)}/direction`, { json: { text, reset } }),
+  reanalyse: (pid, cid, gid) => request('POST', `${clip(pid, cid)}/generations/${gid}/quality`, { json: {} }),
+  continuity: (pid) => request('GET', `${base(pid)}/continuity`),
+  uploadAudio: (pid, role, blob, filename) =>
+    request('PUT', `${base(pid)}/audio/${role}?filename=${encodeURIComponent(filename)}`, { raw: blob, contentType: blob.type || 'application/octet-stream' }),
+  removeAudio: (pid, role) => request('DELETE', `${base(pid)}/audio/${role}`),
+  audioSettings: (pid, patch) => request('PATCH', `${base(pid)}/audio`, { json: patch }),
   compile: (pid, requestId) => request('POST', `${base(pid)}/compile`, { json: { request_id: requestId } }),
 };
 

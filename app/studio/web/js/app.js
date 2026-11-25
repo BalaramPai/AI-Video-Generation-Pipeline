@@ -17,7 +17,7 @@ const state = {
   ui: {
     busy: {}, editClipId: null, splitClipId: null, reviewVersionId: null, compareVersionId: null,
     confirmPaid: false, ackFirst: false, decisionNote: '', sequence: null, replacing: false, requestIds: {},
-    refSel: {}, refEdit: {}, refDraft: {}, refProvider: null, refConfirmPaid: false,
+    refSel: {}, refEdit: {}, refDraft: {}, refProvider: null, refConfirmPaid: false, promptDraft: {},
   },
   toast: null,
   connected: false,
@@ -128,6 +128,7 @@ function closeProject() {
   state.storyboardDetail = null;
   state.refs = null;
   state.refsRevision = null;
+  state.continuity = null;
   state.upload = { report: null, text: null, filename: null, busy: false, error: null };
 }
 
@@ -215,6 +216,12 @@ function applyProject(response) {
   if (response && response.project) state.project = response.project;
   state.storyboardDetail = null;
   ensureStageData();
+}
+
+// The clip the production view is showing (its fallback must match the view's).
+function shownClipId() {
+  const p = state.project;
+  return state.route.clipId || nextAction(p).clipId || p.clips[0].clip_id;
 }
 
 function applyRefs(response) {
@@ -318,10 +325,23 @@ const actions = {
   'dismiss-flags': (d) => busy('save', async () => { applyProject(await api.dismissFlags(state.project.project_id, d.clip)); }),
 
   'set-backend': (d) => busy('backend', async () => {
-    const clipId = state.route.clipId || state.project.clips[0].clip_id;
-    const response = await api.setBackend(state.project.project_id, clipId, d.mode, d.backend || null);
+    const clipId = shownClipId();
+    const response = await api.setBackend(state.project.project_id, clipId, d.mode, d.backend || null, d.model || null);
     applyProject(response);
     if (response.result.approval_invalidated) toast('Backend changed: the clip\'s approval was withdrawn.', 'warn');
+  }),
+  'save-video-prompt': (d) => busy('prompt', async () => {
+    const draft = state.ui.promptDraft[d.clip];
+    const el = document.querySelector(`textarea[data-prompt-clip="${d.clip}"]`);
+    const text = draft ?? (el ? el.value : '');
+    applyProject(await api.setVideoPrompt(state.project.project_id, d.clip, text));
+    delete state.ui.promptDraft[d.clip];
+    toast('Prompt saved. It will be sent exactly as written; earlier versions keep their own prompts.', 'ok');
+  }),
+  'restore-video-prompt': (d) => busy('prompt', async () => {
+    applyProject(await api.setVideoPrompt(state.project.project_id, d.clip, null));
+    delete state.ui.promptDraft[d.clip];
+    toast('Restored the prompt compiled from the storyboard.', 'ok');
   }),
   'clear-reference': (d) => busy('save', async () => { applyProject(await api.clearReference(state.project.project_id, d.clip)); }),
   'save-settings': (d) => busy('save', async () => {
@@ -334,6 +354,7 @@ const actions = {
       resolution: !Number.isNaN(w) && !Number.isNaN(h) ? [w, h] : null,
       frame_rate: Number.isNaN(fr) ? null : fr,
       visual_style: (data.get('visual_style') || '').trim() || null,
+      prompt_style: data.get('prompt_style') === 'detailed' ? 'detailed' : null,
     };
     applyProject(await api.updateClip(state.project.project_id, d.clip, { settings }));
     toast('Settings saved.', 'ok');
@@ -373,6 +394,42 @@ const actions = {
     toast('Resuming the generation.', 'ok');
   }),
 
+  direct: (d) => busy('direct', async () => {
+    const response = await api.direct(state.project.project_id, d.clip, d.text);
+    applyProject(response);
+    const r = response.result || {};
+    const how = r.interpreted && r.interpreted.understood ? 'Shot plan updated.' : 'Added as an action beat in the shot plan.';
+    toast(r.authored_prompt_kept ? `${how} Your hand-edited prompt is still used until you restore the composed one.` : how, r.authored_prompt_kept ? 'warn' : 'ok');
+  }),
+  'direct-reset': (d) => busy('direct', async () => {
+    applyProject(await api.direct(state.project.project_id, d.clip, null, true));
+    toast('Direction reset to the storyboard.', 'ok');
+  }),
+  reanalyse: (d) => busy('quality', async () => {
+    await api.reanalyse(state.project.project_id, d.clip, d.gen);
+    await refreshProject();
+    toast('Frames analysed.', 'ok');
+  }),
+  'check-continuity': () => busy('continuity', async () => {
+    state.continuity = await api.continuity(state.project.project_id);
+    render(true);
+  }),
+  'audio-remove': (d) => busy('audio', async () => {
+    applyProject(await api.removeAudio(state.project.project_id, d.role));
+    toast('Removed from the mix (the file is kept for earlier compilations).', 'ok');
+  }),
+  'audio-save': () => busy('audio', async () => {
+    const form = document.querySelector('form[data-form="audio"]');
+    const data = new FormData(form);
+    const patch = {};
+    for (const name of ['music_volume_db', 'voiceover_volume_db', 'voiceover_offset_seconds', 'fade_out_seconds', 'clip_volume_db']) {
+      const value = parseFloat(data.get(name));
+      if (!Number.isNaN(value)) patch[name] = value;
+    }
+    for (const name of ['keep_clip_audio', 'duck_music_under_voice', 'normalize']) patch[name] = data.get(name) === 'on';
+    applyProject(await api.audioSettings(state.project.project_id, patch));
+    toast('Sound settings saved. Compile again to apply them.', 'ok');
+  }),
   'select-version': (d) => { state.ui.reviewVersionId = d.gen; render(true); },
   approve: (d) => busy('decide', async () => {
     const note = document.getElementById('decision-note')?.value || '';
@@ -529,6 +586,11 @@ document.addEventListener('submit', (event) => {
     actions['ref-save-prompt']({ slot: form.dataset.slot });
   } else if (kind === 'clip-edit') {
     actions['save-clip']({ clip: form.dataset.clip });
+  } else if (kind === 'direct') {
+    const text = String(new FormData(form).get('text') || '').trim();
+    if (text) actions.direct({ clip: form.dataset.clip, text }).catch(fail);
+  } else if (kind === 'audio') {
+    actions['audio-save']().catch(fail);
   }
 });
 
@@ -558,6 +620,16 @@ document.addEventListener('change', (event) => {
       applyProject(await api.uploadReference(state.project.project_id, el.dataset.clip, file, file.name));
       toast('Reference image saved.', 'ok');
     });
+  } else if (kind === 'use-end-frame') {
+    busy('save', async () => {
+      applyProject(await api.updateClip(state.project.project_id, el.dataset.clip, { settings: { use_end_frame: el.checked ? null : false } }));
+    });
+  } else if (kind === 'audio-upload' && el.files && el.files[0]) {
+    const file = el.files[0];
+    busy('audio', async () => {
+      applyProject(await api.uploadAudio(state.project.project_id, el.dataset.role, file, file.name));
+      toast('Audio added. Compile to hear it in the final video.', 'ok');
+    });
   } else if (kind === 'compare-version') {
     state.ui.compareVersionId = el.value || null;
     render(true);
@@ -566,6 +638,7 @@ document.addEventListener('change', (event) => {
 
 document.addEventListener('input', (event) => {
   if (event.target.id === 'decision-note') state.ui.decisionNote = event.target.value;
+  if (event.target.dataset && event.target.dataset.promptClip) state.ui.promptDraft[event.target.dataset.promptClip] = event.target.value;
   const form = event.target.closest && event.target.closest('form[data-form="ref-prompt"]');
   if (form) {
     const sid = form.dataset.slot;

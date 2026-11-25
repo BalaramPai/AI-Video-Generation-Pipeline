@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Callable, Literal, Mapping, Sequence
 
 from app.assets.registry import AssetRegistry
+from app.video.model_context import resolve_runway_model
 from app.config import (
     CONTINUITY_IMAGE_MODE,
     GEMINI_API_KEY,
@@ -922,7 +923,7 @@ class WorkflowCoordinator:
             )
             backend_registry = self.backend_registry_factory(
                 include_blender=True,
-                runway_model=RUNWAY_MODEL,
+                runway_model=resolve_runway_model(RUNWAY_MODEL),
             )
             project_id = _existing_project_id(self.registry, storyboard)
             plans: list[SceneExecutionPlan | None] = []

@@ -25,18 +25,21 @@ from app.video.providers.base import (
 )
 
 
+from app.video.providers.runway_models import RUNWAY_VIDEO_MODELS, get_model
+
 logger = logging.getLogger(__name__)
 
 RUNWAY_API_BASE = "https://api.dev.runwayml.com"
 RUNWAY_API_VERSION = "2024-11-06"
 RUNWAY_PROMPT_MAX_CHARACTERS = 1000
+# Per-model contracts live in runway_models; these tables are derived from it
+# for existing callers.
 _RUNWAY_MODELS = {
-    "gen4.5": (2, 10),
-    "grok_imagine_1_5": (1, 15),
+    model_id: (spec.duration_min, spec.duration_max)
+    for model_id, spec in RUNWAY_VIDEO_MODELS.items()
 }
 RUNWAY_MODEL_PROMPT_MAX_CHARACTERS = {
-    "gen4.5": 1000,
-    "grok_imagine_1_5": 2500,
+    model_id: spec.prompt_max for model_id, spec in RUNWAY_VIDEO_MODELS.items()
 }
 _GEN45_RATIOS = {
     "16:9": "1280:720",
@@ -149,13 +152,9 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             image_to_video=True,
             reference_images=False,
             first_frame=True,
-            last_frame=False,
+            last_frame=get_model(model).accepts_last_frame,
             video_extension=False,
-            supported_aspect_ratios=(
-                tuple(_GEN45_RATIOS)
-                if model == "gen4.5"
-                else _GROK_RATIOS
-            ),
+            supported_aspect_ratios=get_model(model).supported_aspect_ratios,
             minimum_duration_seconds=1,
             maximum_duration_seconds=_RUNWAY_MODELS[model][1],
             supported_output_formats=(".mp4",),
@@ -179,9 +178,10 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             raise ValueError(
                 "Runway image-to-video generation requires a first frame."
             )
-        if last_frame is not None:
+        if last_frame is not None and not get_model(self._model).accepts_last_frame:
             raise ValueError(
-                "Runway image-to-video does not support an explicit last frame."
+                f"Runway model {self._model!r} does not accept a last frame; "
+                "choose a model that does or remove the end-frame image."
             )
         if reference_images:
             raise ValueError(
@@ -190,14 +190,15 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             )
 
         requested_duration = self._normalize_duration(duration_seconds)
-        minimum, maximum = _RUNWAY_MODELS[self._model]
+        spec = get_model(self._model)
+        minimum, maximum = spec.duration_min, spec.duration_max
         if requested_duration > maximum:
             raise ValueError(
                 f"RUNWAY_MODEL={self._model!r} supports scene durations from "
                 f"{minimum} to {maximum} seconds; received "
                 f"{requested_duration}. Split longer projects into scenes."
             )
-        generation_duration = max(requested_duration, minimum)
+        generation_duration = spec.generation_duration(requested_duration)
         if aspect_ratio not in self.capabilities.supported_aspect_ratios:
             raise ValueError(
                 f"RUNWAY_MODEL={self._model!r} does not support aspect ratio "
@@ -216,6 +217,7 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             prompt=prompt,
             duration_seconds=requested_duration,
             aspect_ratio=aspect_ratio,
+            last_frame=last_frame,
         )
         saved_task = self._load_saved_task(
             task_state_path,
@@ -245,16 +247,24 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             shutil.copyfile(saved_snapshot, first_frame)
             input_snapshot_path = saved_snapshot
 
-        payload: dict[str, str | int] = {
+        first_uri = _image_data_uri(Path(first_frame))
+        payload: dict[str, object] = {
             "model": self._model,
-            "promptImage": _image_data_uri(Path(first_frame)),
+            # Keyframes: the schema's array form with first/last positions.
+            "promptImage": (
+                [
+                    {"uri": first_uri, "position": "first"},
+                    {"uri": _image_data_uri(Path(last_frame)), "position": "last"},
+                ]
+                if last_frame is not None
+                else first_uri
+            ),
             "promptText": _fit_runway_prompt(prompt, self._model),
             "duration": generation_duration,
         }
-        if self._model == "gen4.5":
-            payload["ratio"] = _GEN45_RATIOS[aspect_ratio]
-        else:
-            payload["resolution"] = "720p"
+        payload.update(spec.frame_fields(aspect_ratio))
+        if spec.audio_switch:
+            payload["audio"] = False  # silent clip, no-audio price
 
         deadline = time.monotonic() + self._timeout_seconds
         headers = {
@@ -423,6 +433,15 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
             "size_bytes": len(image_bytes),
             "position": "first",
         }
+        prompt_image = payload.get("promptImage")
+        if isinstance(prompt_image, list) and len(prompt_image) > 1:
+            import base64
+
+            last_uri = str(prompt_image[1]["uri"])
+            last_bytes = base64.b64decode(last_uri.split(",", 1)[1])
+            parameters["promptImage"]["last_frame_sha256"] = hashlib.sha256(
+                last_bytes
+            ).hexdigest()
         return parameters
 
     def _request_fingerprint(
@@ -431,14 +450,21 @@ class RunwayVideoGenerationProvider(VideoGenerationProvider):
         prompt: str,
         duration_seconds: int,
         aspect_ratio: str,
+        last_frame: Path | None = None,
     ) -> str:
+        fields: dict[str, object] = {
+            "model": self._model,
+            "prompt": prompt,
+            "duration_seconds": duration_seconds,
+            "aspect_ratio": aspect_ratio,
+        }
+        if last_frame is not None:
+            # Only present when used, so existing task fingerprints still match.
+            fields["last_frame_sha256"] = hashlib.sha256(
+                Path(last_frame).read_bytes()
+            ).hexdigest()
         request = json.dumps(
-            {
-                "model": self._model,
-                "prompt": prompt,
-                "duration_seconds": duration_seconds,
-                "aspect_ratio": aspect_ratio,
-            },
+            fields,
             sort_keys=True,
             ensure_ascii=False,
         )

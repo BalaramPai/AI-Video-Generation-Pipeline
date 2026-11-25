@@ -44,6 +44,8 @@ class ApprovalStatus(str, Enum):
 class BackendSelection(StudioModel):
     mode: Literal["auto", "manual"] = "auto"
     backend_id: str | None = None
+    # Runway model for the "runway" backend; None = recommended model.
+    model_id: str | None = None
 
 
 class ReferenceImage(StudioModel):
@@ -92,8 +94,11 @@ class Generation(StudioModel):
     approval_note: str = ""
     layers: list[dict[str, Any]] = Field(default_factory=list)
     validation: dict[str, Any] | None = None
+    # Deterministic frame analysis of the produced clip (studio.quality).
+    quality: dict[str, Any] | None = None
     cost: dict[str, Any] | None = None
     first_frame_source: str | None = None
+    end_frame_used: bool = False
     continuity_source_generation_id: str | None = None
     paid_provider_confirmed: bool = False
     progress: dict[str, Any] = Field(default_factory=dict)
@@ -116,6 +121,10 @@ class Clip(StudioModel):
     )
     settings: dict[str, Any] = Field(default_factory=dict)
     reference_image: ReferenceImage | None = None
+    # The approved end-state key frame. Sent as the last frame only to models
+    # whose API accepts one (and only unless settings["use_end_frame"] is
+    # False); for other models it is a review aid.
+    end_frame_image: ReferenceImage | None = None
     flags: list[ClipFlag] = Field(default_factory=list)
     status: ClipStatus = ClipStatus.PENDING
     status_reason: str = ""
@@ -123,6 +132,21 @@ class Clip(StudioModel):
     approved_generation_id: str | None = None
     content_revision: int = 1
     updated_at: str = ""
+
+
+class AudioAsset(StudioModel):
+    path: str
+    filename: str
+    sha256: str
+    duration_seconds: float
+    codec: str | None = None
+    uploaded_at: str
+
+
+class ProjectAudio(StudioModel):
+    music: AudioAsset | None = None
+    voiceover: AudioAsset | None = None
+    settings: dict[str, Any] = Field(default_factory=dict)
 
 
 class CompilationRecord(StudioModel):
@@ -135,6 +159,7 @@ class CompilationRecord(StudioModel):
     started_at: str | None = None
     finished_at: str | None = None
     clip_inputs: list[dict[str, Any]] = Field(default_factory=list)
+    audio_inputs: dict[str, Any] = Field(default_factory=dict)
     directory: str | None = None
     output_path: str | None = None
     output_sha256: str | None = None
@@ -242,4 +267,5 @@ class Project(StudioModel):
     archived_clips: list[Clip] = Field(default_factory=list)
     compilations: list[CompilationRecord] = Field(default_factory=list)
     reference_slots: list[ReferenceSlot] = Field(default_factory=list)
+    audio: ProjectAudio = Field(default_factory=ProjectAudio)
     history: list[dict[str, Any]] = Field(default_factory=list)

@@ -490,6 +490,34 @@ def _routes(service: StudioService) -> list[tuple[str, re.Pattern[str], Handler]
                 req.group(2),
                 str(body.get("mode", "")),
                 backend_id if isinstance(backend_id, str) else None,
+                model_id=(
+                    body.get("model_id")
+                    if isinstance(body.get("model_id"), str)
+                    else None
+                ),
+            )
+        )
+
+    @route("PUT", rf"{C}/video-prompt")
+    def set_video_prompt(req: _Request) -> None:
+        body = req.json_body()
+        text = body.get("text")
+        req.send(
+            service.set_video_prompt(
+                req.group(1), req.group(2), text if isinstance(text, str) else None
+            )
+        )
+
+    @route("POST", rf"{C}/direction")
+    def refine_direction(req: _Request) -> None:
+        body = req.json_body()
+        text = body.get("text")
+        req.send(
+            service.refine_direction(
+                req.group(1),
+                req.group(2),
+                text if isinstance(text, str) else None,
+                reset=bool(body.get("reset")),
             )
         )
 
@@ -537,6 +565,32 @@ def _routes(service: StudioService) -> list[tuple[str, re.Pattern[str], Handler]
             ),
             202,
         )
+
+    @route("PUT", rf"{P}/audio/(music|voiceover)")
+    def put_audio(req: _Request) -> None:
+        content_type = (req.handler.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+        from app.studio.audio import MAX_AUDIO_BYTES
+
+        data = req.handler.read_body(MAX_AUDIO_BYTES + 1024)
+        req.send(service.upload_audio(
+            req.group(1), req.group(2), data, req.param("filename") or req.group(2), content_type
+        ))
+
+    @route("DELETE", rf"{P}/audio/(music|voiceover)")
+    def delete_audio(req: _Request) -> None:
+        req.send(service.remove_audio(req.group(1), req.group(2)))
+
+    @route("PATCH", rf"{P}/audio")
+    def patch_audio(req: _Request) -> None:
+        req.send(service.set_audio_settings(req.group(1), req.json_body()))
+
+    @route("POST", rf"{G}/quality")
+    def reanalyse(req: _Request) -> None:
+        req.send(service.reanalyse(req.group(1), req.group(2), req.group(3)))
+
+    @route("GET", rf"{P}/continuity")
+    def continuity(req: _Request) -> None:
+        req.send(service.continuity_report(req.group(1)))
 
     @route("POST", rf"{G}/approve")
     def approve(req: _Request) -> None:

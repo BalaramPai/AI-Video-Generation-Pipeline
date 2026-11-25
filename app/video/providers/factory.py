@@ -1,3 +1,4 @@
+from app.video.model_context import resolve_runway_model
 from app.config import (
     RUNWAY_API_SECRET,
     RUNWAY_MODEL,
@@ -23,7 +24,7 @@ def create_video_provider(
     if selected_provider == "runway":
         return RunwayVideoGenerationProvider(
             api_secret=RUNWAY_API_SECRET,
-            model=RUNWAY_MODEL,
+            model=resolve_runway_model(RUNWAY_MODEL),
             poll_interval_seconds=RUNWAY_POLL_INTERVAL_SECONDS,
             timeout_seconds=RUNWAY_TIMEOUT_SECONDS,
         )

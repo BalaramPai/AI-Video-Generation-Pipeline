@@ -2,16 +2,19 @@
 from __future__ import annotations
 
 import hashlib
+import subprocess
 from collections import Counter
 from dataclasses import dataclass
 from fractions import Fraction
 from pathlib import Path
 from typing import Any, Callable
 
+from app.studio import audio as audio_mod
 from app.studio.errors import StudioError
 from app.video.composer import (
     calculate_scene_frame_counts,
     concatenate_clips,
+    get_ffmpeg,
     normalize_video_clip,
     probe_video,
 )
@@ -75,6 +78,7 @@ def compile_clips(
     *,
     aspect_ratio: str,
     on_progress: Progress = lambda _stage, _data: None,
+    audio: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Normalize approved clips and join them with the existing composer."""
     if not inputs:
@@ -132,12 +136,40 @@ def compile_clips(
 
     on_progress("concatenating", {"clips": len(inputs)})
     final_path = directory / "final_video.mp4"
+    audio = audio or {}
+    settings = {**audio_mod.DEFAULTS, **(audio.get("settings") or {})}
+    music, voice = audio.get("music"), audio.get("voiceover")
+    needs_mix = bool(music or voice) or (
+        any_audio and (not settings["keep_clip_audio"] or settings["normalize"]
+                       or settings["clip_volume_db"] != 0)
+    )
+    joined = directory / "joined_picture.mp4" if needs_mix else final_path
     concatenate_clips(
         normalized,
-        str(final_path),
+        str(joined),
         scene_durations_seconds=durations,
         frame_rate=frame_rate,
     )
+    audio_report: dict[str, Any] = {"mixed": False}
+    expect_audio = any_audio
+    if needs_mix:
+        on_progress("mixing_audio", {})
+        total = float(sum(durations))
+        if music or voice or settings["keep_clip_audio"]:
+            audio_report = {"mixed": True, **audio_mod.mix(
+                joined, final_path, duration=total, video_has_audio=any_audio,
+                settings=settings, music=music, voiceover=voice,
+            )}
+            expect_audio = True
+        else:
+            # Clip audio turned off and nothing else to play: picture only.
+            subprocess.run(
+                [get_ffmpeg(), "-v", "error", "-y", "-i", str(joined), "-map", "0:v:0",
+                 "-c:v", "copy", "-an", str(final_path)],
+                check=True, capture_output=True, timeout=600,
+            )
+            audio_report = {"mixed": False, "sources": [], "removed_clip_audio": True}
+            expect_audio = False
 
     on_progress("validating", {})
     final_info = probe_video(final_path)
@@ -165,11 +197,19 @@ def compile_clips(
             f"(storyboard timeline {sum(durations)}s).",
         ),
         _check(
-            "audio_streams_uniform",
-            (final_info.audio_codec is not None) == any_audio,
+            "audio_track",
+            (final_info.audio_codec is not None) == expect_audio,
             "audio present" if final_info.audio_codec else "no audio track",
         ),
     ]
+    measured = audio_report.get("measured_lufs")
+    if audio_report.get("normalized") and audio_report.get("target_lufs") is not None:
+        checks.append(_check(
+            "loudness",
+            measured is not None and abs(measured - audio_report["target_lufs"]) <= 2.0,
+            f"{measured if measured is not None else 'unmeasured'} LUFS integrated "
+            f"(target {audio_report['target_lufs']}).",
+        ))
     failed = [c for c in checks if not c["passed"]]
     return {
         "output_path": str(final_path),
@@ -199,12 +239,17 @@ def compile_clips(
             "transitions": "hard cuts (the only transition the existing "
             "composer supports)",
             "audio": (
-                "clip audio preserved; silent tracks added where a clip has "
+                "mixed: " + ", ".join(audio_report.get("sources") or ["silence"])
+                if audio_report.get("mixed")
+                else "clip audio removed"
+                if audio_report.get("removed_clip_audio")
+                else "clip audio preserved; silent tracks added where a clip has "
                 "none"
                 if any_audio
                 else "no clip contains audio"
             ),
         },
+        "audio": audio_report,
     }
 
 

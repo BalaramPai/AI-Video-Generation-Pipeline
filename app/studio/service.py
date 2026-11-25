@@ -18,7 +18,9 @@ from PIL import Image, UnidentifiedImageError
 
 import app.config as app_config
 from app.studio import breakdown as bd
-from app.studio.clip_planning import HYBRID, ClipPlanner, provider_label
+from app.video.providers.runway_models import get_model
+from app.studio.legacy import legacy_blender_enabled
+from app.studio.clip_planning import HYBRID, ClipPlanner, effective_model, provider_label
 from app.studio.compilation import CompileInput, compile_clips, sha256_file
 from app.studio.engine import (
     EngineBlocked,
@@ -72,7 +74,8 @@ logger = logging.getLogger("app.studio")
 
 MAX_REFERENCE_BYTES = 15 * 1024 * 1024
 _IMAGE_FORMATS = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}
-_VALID_BACKENDS = {"blender", "runway", "veo", "ffmpeg", HYBRID}
+# Veo is not offered in the studio (legacy CLI only).
+_VALID_BACKENDS = {"blender", "runway", "ffmpeg", HYBRID}
 _PAID_BACKENDS = {"runway", "veo"}
 
 
@@ -456,16 +459,39 @@ class StudioService:
         clip_id: str,
         mode: str,
         backend_id: str | None,
+        model_id: str | None = None,
     ) -> dict[str, Any]:
+        if model_id is not None:
+            from app.video.providers.runway_models import enabled_models
+
+            allowed = {m.model_id for m in enabled_models(app_config.RUNWAY_MODEL)}
+            if model_id not in allowed:
+                raise StudioError(
+                    "invalid_model",
+                    f"Runway model {model_id!r} is not enabled. Choose one of: "
+                    + ", ".join(sorted(allowed)),
+                    status=422,
+                )
+            if mode != "manual" or backend_id != "runway":
+                raise StudioError(
+                    "invalid_model",
+                    "A model can only be chosen for the Runway backend.",
+                    status=422,
+                )
         if mode not in {"auto", "manual"}:
             raise StudioError(
                 "invalid_backend", "mode must be 'auto' or 'manual'.", status=422
             )
-        if mode == "manual" and backend_id not in _VALID_BACKENDS:
+        valid = (
+            _VALID_BACKENDS
+            if legacy_blender_enabled()
+            else _VALID_BACKENDS - {"blender", HYBRID}
+        )
+        if mode == "manual" and backend_id not in valid:
             raise StudioError(
                 "invalid_backend",
-                "Unknown backend. Choose one of: "
-                + ", ".join(sorted(_VALID_BACKENDS)),
+                "Unknown or unavailable backend. Choose one of: "
+                + ", ".join(sorted(valid)),
                 status=422,
             )
 
@@ -479,7 +505,9 @@ class StudioService:
                     status=422,
                 )
             selection = BackendSelection(
-                mode=mode, backend_id=backend_id if mode == "manual" else None
+                mode=mode,
+                backend_id=backend_id if mode == "manual" else None,
+                model_id=model_id,
             )
             return bd.set_backend_selection(project, clip, selection)
 
@@ -500,38 +528,277 @@ class StudioService:
         )
         result["effective_backend"] = effective
         result["first_frame"] = self._first_frame_plan(project, clip, effective)
+        model_id = effective_model(project, clip)
+        result["end_frame"] = self.end_frame_plan(clip, effective, model_id)
+        from app.studio.director import shot_plan
+
+        try:
+            spec = get_model(model_id) if model_id else None
+        except ValueError:
+            spec = None
+        result["shot_plan"] = shot_plan(project, clip, spec)
+        result["prompt_style"] = clip.settings.get("prompt_style", "director")
         result["mock_mode"] = self.config.mock_providers
         return result
 
+    @staticmethod
+    def end_frame_plan(clip: Clip, backend: str | None, model_id: str | None) -> dict[str, Any]:
+        """Whether the approved end-state key frame goes to the model."""
+        if clip.end_frame_image is None:
+            return {"used": False, "available": False,
+                    "reason": "No end-frame reference is approved for this clip."}
+        if clip.settings.get("use_end_frame") is False:
+            return {"used": False, "available": True,
+                    "reason": "Turned off for this clip."}
+        spec = None
+        if backend == "runway" and model_id:
+            try:
+                spec = get_model(model_id)
+            except ValueError:
+                spec = None
+        if spec is None or not spec.accepts_last_frame:
+            name = spec.label if spec else (model_id or backend or "this route")
+            return {"used": False, "available": True,
+                    "reason": f"{name} does not accept a last frame; the end "
+                    "frame is a review aid only."}
+        return {"used": True, "available": True,
+                "reason": f"Sent to {spec.label} as the last frame "
+                "(keyframe interpolation; spec-verified, not yet proven in "
+                "this project)."}
+
     def _clip_prompt(self, project: Project, clip: Clip) -> dict[str, Any]:
+        """The exact prompt a generation would send, plus the storyboard
+        default it can be restored to. Compiled for the clip's Runway model,
+        whose own limit applies; nothing is truncated."""
+        import copy
+
+        from app.studio.clip_planning import effective_model
+        from app.video.model_context import use_runway_model
         from app.video.pipeline import _build_motion_prompt
 
         try:
-            storyboard = bd.assemble_clip_storyboard(project, clip)
-            diagnostics: dict[str, Any] = {}
+            model = effective_model(project, clip)
             backend = (
                 clip.backend_selection.backend_id
                 if clip.backend_selection.mode == "manual"
                 and clip.backend_selection.backend_id in _PAID_BACKENDS
-                else None
+                else "runway"
             )
-            text = _build_motion_prompt(
-                storyboard,
-                storyboard.scenes[0],
-                diagnostics,
-                provider_name=backend,
+
+            def compile_for(target: Clip) -> tuple[str, dict[str, Any]]:
+                storyboard = bd.assemble_clip_storyboard(project, target)
+                diagnostics: dict[str, Any] = {}
+                with use_runway_model(model):
+                    text = _build_motion_prompt(
+                        storyboard,
+                        storyboard.scenes[0],
+                        diagnostics,
+                        provider_name=backend,
+                    )
+                return text, diagnostics
+
+            authored = clip.settings.get("video_prompt")
+            default_clip = copy.deepcopy(clip)
+            default_clip.settings.pop("video_prompt", None)
+            default_text, default_diag = compile_for(default_clip)
+            text, diagnostics = (
+                compile_for(clip) if authored else (default_text, default_diag)
             )
+            from app.video.providers.runway_models import get_model
+
+            limit = get_model(model).prompt_max if model else None
             return {
                 "text": text,
-                "provider_context": backend or "generic",
+                "default_text": default_text,
+                "authored": bool(authored),
+                "model_id": model,
+                "provider_context": backend,
                 "character_count": diagnostics.get("video_prompt_character_count"),
                 "character_limit": diagnostics.get("video_prompt_character_limit"),
-                "editable": False,
-                "note": "Compiled by the genre prompt strategy from the "
-                "scene fields; edit those fields to change it.",
+                "model_limit": limit,
+                "editable": True,
+                "composer": (
+                    "authored"
+                    if authored
+                    else clip.settings.get("prompt_style", "director")
+                ),
+                "note": (
+                    "Your edited prompt; it is sent exactly as written."
+                    if authored
+                    else "Composed by the scene director: motion and camera "
+                    "only, because the approved first frame already shows what "
+                    "the scene looks like. Edit it to send your own wording; you "
+                    "can restore this version at any time."
+                    if clip.settings.get("prompt_style", "director") == "director"
+                    else "Compiled from every scene field (detailed style). Edit "
+                    "it to send your own wording; you can restore this version "
+                    "at any time."
+                ),
             }
         except Exception as exc:  # noqa: BLE001 - surfaced to the user
             return {"text": None, "error": f"{type(exc).__name__}: {exc}"}
+
+    def refine_direction(
+        self, project_id: str, clip_id: str, text: str | None, *, reset: bool = False
+    ) -> dict[str, Any]:
+        """Apply a natural-language direction note to the clip's shot plan.
+
+        The note is translated deterministically into structured changes
+        (pacing, camera move, or an extra positive action beat); it is never
+        executed or spliced unchecked into a prompt. An authored prompt is
+        left untouched: the user's own wording always wins."""
+        from app.studio.director import apply_refinement, interpret_refinement
+
+        interpreted = None
+        if not reset:
+            try:
+                interpreted = interpret_refinement(text or "")
+            except ValueError as exc:
+                raise StudioError("invalid_direction", str(exc), status=422) from exc
+
+        def action(project: Project) -> dict[str, Any]:
+            clip = bd.find_clip(project, clip_id)
+            if clip.status == ClipStatus.GENERATING:
+                raise Conflict("clip_busy", "The clip is generating; try again later.")
+            before = clip_fingerprint(clip)
+            if reset:
+                clip.settings.pop("director", None)
+            else:
+                clip.settings["director"] = apply_refinement(
+                    clip.settings.get("director") or {}, interpreted["changes"]
+                )
+            result: dict[str, Any] = {
+                "clip_id": clip_id,
+                "interpreted": interpreted,
+                "authored_prompt_kept": bool(clip.settings.get("video_prompt")),
+            }
+            if clip_fingerprint(clip) != before:
+                result.update(
+                    bd.mark_clip_changed(
+                        project, clip, reason="The shot direction was refined."
+                    )
+                )
+            return result
+
+        return self._mutate(project_id, "direction_refined", action)
+
+    def set_video_prompt(
+        self, project_id: str, clip_id: str, text: str | None
+    ) -> dict[str, Any]:
+        """Save (or clear, with None/blank) the clip's authored video prompt.
+
+        Validated against the clip's model limit; never truncated. A change
+        makes earlier versions stale like any other clip edit."""
+        from app.studio.clip_planning import effective_model
+        from app.video.providers.runway_models import get_model
+
+        value = (text or "").strip() or None
+        if value is not None:
+            if len(value) > 30000:
+                raise StudioError("prompt_too_long", "The prompt is too long.", status=422)
+            project = self.store.load(project_id)
+            clip = bd.find_clip(project, clip_id)
+            model = effective_model(project, clip)
+            if model:
+                spec = get_model(model)
+                length = len(" ".join(value.split()).encode("utf-16-le")) // 2
+                if length > spec.prompt_max:
+                    raise StudioError(
+                        "prompt_too_long",
+                        f"The prompt is {length} characters; {spec.label} accepts "
+                        f"at most {spec.prompt_max}. Shorten it (nothing is cut "
+                        "automatically) or choose a model with a larger limit.",
+                        status=422,
+                        details={"length": length, "limit": spec.prompt_max},
+                    )
+
+        def action(project: Project) -> dict[str, Any]:
+            clip = bd.find_clip(project, clip_id)
+            if clip.status == ClipStatus.GENERATING:
+                raise Conflict("clip_busy", "The clip is generating; try again later.")
+            before = clip_fingerprint(clip)
+            if value is None:
+                clip.settings.pop("video_prompt", None)
+            else:
+                clip.settings["video_prompt"] = value
+            result: dict[str, Any] = {"clip_id": clip_id, "authored": value is not None}
+            if clip_fingerprint(clip) != before:
+                result.update(
+                    bd.mark_clip_changed(
+                        project, clip, reason="The video prompt was edited."
+                    )
+                )
+            return result
+
+        return self._mutate(project_id, "video_prompt_edited", action)
+
+    # ------------------------------------------------------------------
+    # final-video audio
+    # ------------------------------------------------------------------
+
+    def upload_audio(
+        self, project_id: str, role: str, data: bytes, filename: str, content_type: str
+    ) -> dict[str, Any]:
+        """Store a music or voiceover file. Each upload is a new file; earlier
+        uploads stay on disk (used by earlier compilations)."""
+        from app.studio import audio as audio_mod
+        from app.studio.models import AudioAsset
+
+        if role not in audio_mod.ROLES:
+            raise StudioError("invalid_role", "Audio role must be music or voiceover.", status=422)
+        suffix = audio_mod.AUDIO_TYPES.get(content_type)
+        if suffix is None:
+            raise StudioError("unsupported_media_type",
+                              "Upload MP3, WAV, AAC/M4A, OGG or FLAC audio.", status=415)
+        if not data or len(data) > audio_mod.MAX_AUDIO_BYTES:
+            raise StudioError("too_large", "Audio files must be under 200 MB.", status=413)
+        digest = _sha256_bytes(data)
+        directory = self.store.project_dir(project_id) / "audio"
+        directory.mkdir(parents=True, exist_ok=True)
+        target = directory / f"{role}_{digest[:12]}_{new_id('aud')}{suffix}"
+        atomic_write_bytes(target, data)
+        try:
+            info = audio_mod.probe_audio(target)
+        except StudioError:
+            target.unlink(missing_ok=True)  # our own just-written, rejected upload
+            raise
+        asset = AudioAsset(
+            path=self.store.relative(project_id, target),
+            filename=Path(filename or role).name[:200],
+            sha256=digest,
+            duration_seconds=info["duration_seconds"],
+            codec=info["codec"],
+            uploaded_at=utc_now(),
+        )
+
+        def action(project: Project) -> dict[str, Any]:
+            setattr(project.audio, role, asset)
+            return {"role": role, "asset": asset.model_dump(mode="json")}
+
+        return self._mutate(project_id, "audio_uploaded", action)
+
+    def remove_audio(self, project_id: str, role: str) -> dict[str, Any]:
+        from app.studio import audio as audio_mod
+
+        if role not in audio_mod.ROLES:
+            raise StudioError("invalid_role", "Audio role must be music or voiceover.", status=422)
+
+        def action(project: Project) -> dict[str, Any]:
+            setattr(project.audio, role, None)  # the file itself is kept
+            return {"role": role, "removed": True}
+
+        return self._mutate(project_id, "audio_removed", action)
+
+    def set_audio_settings(self, project_id: str, patch: dict[str, Any]) -> dict[str, Any]:
+        from app.studio import audio as audio_mod
+
+        clean = audio_mod.validate_settings(patch or {})
+
+        def action(project: Project) -> dict[str, Any]:
+            project.audio.settings = {**project.audio.settings, **clean}
+            return {"settings": {**audio_mod.DEFAULTS, **project.audio.settings}}
+
+        return self._mutate(project_id, "audio_settings_changed", action)
 
     # ------------------------------------------------------------------
     # reference images
@@ -670,7 +937,7 @@ class StudioService:
                 if clip.backend_selection.mode == "manual"
                 else None
             )
-        if effective == "blender":
+        if effective == "blender" and legacy_blender_enabled():
             return True
         return bool(
             clip.reference_image or self._previous_approved(project, clip)
@@ -685,7 +952,7 @@ class StudioService:
                 if clip.backend_selection.mode == "manual"
                 else None
             )
-        if effective == "blender":
+        if effective == "blender" and legacy_blender_enabled():
             return {
                 "source": "blender_render",
                 "description": "Blender renders its own reference frame from "
@@ -835,9 +1102,15 @@ class StudioService:
                 "resulting clip.",
                 status=409,
             )
+        runway_model = (
+            resolution.get("model_id")
+            if resolution.get("engine_backend") == "runway"
+            else None
+        )
         label = provider_label(
             selected if selected != HYBRID else HYBRID,
             mock=self.config.mock_providers,
+            model_id=runway_model,
         )
         mock = self.config.mock_providers and (
             bool(backends & _PAID_BACKENDS)
@@ -862,15 +1135,23 @@ class StudioService:
                 backend=selected,
                 backend_mode=resolution["mode"],
                 provider_label=label["label"],
-                model=_model_for(selected, plan, self.config.mock_providers),
+                model=(
+                    "mock"
+                    if self.config.mock_providers and selected in _PAID_BACKENDS
+                    else runway_model or _model_for(selected, plan, False)
+                ),
                 mock=mock,
                 status=GenerationStatus.QUEUED,
                 prompt=(self._clip_prompt(locked, clip) or {}).get("text"),
-                settings=dict(clip.settings),
+                prompt_override=clip.settings.get("video_prompt"),
+                settings={**clip.settings, "runway_model": runway_model},
                 clip_fingerprint=clip_fingerprint(clip),
                 created_at=utc_now(),
                 paid_provider_confirmed=bool(confirm_paid),
                 first_frame_source=first_frame["source"],
+                end_frame_used=self.end_frame_plan(
+                    clip, selected, runway_model
+                )["used"],
                 progress={"stage": "queued", "label": "Queued"},
             )
             if clip.status == ClipStatus.APPROVED:
@@ -1057,6 +1338,11 @@ class StudioService:
 
             directory = self._generation_dir(project_id, clip_id, generation_id)
             storyboard = bd.assemble_clip_storyboard(project, clip)
+            if generation.end_frame_used and clip.end_frame_image is not None:
+                planning = storyboard.genre_config.setdefault("scene_planning", {})
+                planning.setdefault(clip.scene_id, {})["last_frame_image"] = str(
+                    self.store.resolve(project_id, clip.end_frame_image.path)
+                )
             reference, continuity_id = self._prepare_first_frame(
                 project, clip, generation, directory
             )
@@ -1120,7 +1406,11 @@ class StudioService:
                     generation.workflow_id if params.resume else None
                 ),
             )
-            result = self.engine.run(request)
+            from app.video.model_context import use_runway_model
+
+            # The model is fixed per generation; concurrent jobs are isolated.
+            with use_runway_model(generation.settings.get("runway_model")):
+                result = self.engine.run(request)
             self._finish_success(
                 project_id, clip_id, generation_id, directory, result
             )
@@ -1209,8 +1499,10 @@ class StudioService:
             "size_bytes": video.stat().st_size,
         }
         digest = sha256_file(video)
+        quality = self._analyse(project_id, clip_id, generation_id, video)
 
         def mutate(_p, _c, g):
+            g.quality = quality
             g.status = GenerationStatus.COMPLETED
             g.finished_at = utc_now()
             g.workflow_id = result.workflow_id
@@ -1248,6 +1540,111 @@ class StudioService:
             clip_id=clip_id,
             generation_id=generation_id,
         )
+
+    def _analyse(
+        self, project_id: str, clip_id: str, generation_id: str, video: Path
+    ) -> dict[str, Any]:
+        """Frame checks for a finished clip; local and free, never fatal."""
+        from app.studio.director import shot_plan
+        from app.studio.quality import analyse_clip
+
+        try:
+            project = self.store.load(project_id)
+            clip = bd.find_clip_any(project, clip_id)
+            generation = find_generation(clip, generation_id)
+            first = (
+                self.store.resolve(project_id, clip.reference_image.path)
+                if clip.reference_image
+                and generation.first_frame_source == "reference_upload"
+                else None
+            )
+            end = (
+                self.store.resolve(project_id, clip.end_frame_image.path)
+                if clip.end_frame_image
+                else None
+            )
+            return analyse_clip(
+                Path(video),
+                first_frame=first,
+                end_frame=end,
+                expected_duration=float(clip.scene.get("duration_seconds") or 0) or None,
+                camera_still=shot_plan(project, clip)["camera"]["still"],
+                mock=generation.mock,
+            )
+        except Exception as exc:  # noqa: BLE001 - analysis must not fail a clip
+            logger.warning("Frame analysis failed", exc_info=True)
+            return {"kind": "deterministic_frame_checks", "error": str(exc),
+                    "findings": [], "verdict": "unavailable",
+                    "summary": "Frame analysis could not run on this clip."}
+
+    def reanalyse(self, project_id: str, clip_id: str, generation_id: str) -> dict[str, Any]:
+        project = self.store.load(project_id)
+        clip = bd.find_clip_any(project, clip_id)
+        generation = find_generation(clip, generation_id)
+        if generation.status != GenerationStatus.COMPLETED or not generation.output_path:
+            raise Conflict("not_completed", "Only a finished version can be analysed.")
+        video = self.store.resolve(project_id, generation.output_path)
+        quality = self._analyse(project_id, clip_id, generation_id, video)
+        self._update_generation(
+            project_id, clip_id, generation_id,
+            lambda _p, _c, g: setattr(g, "quality", quality),
+        )
+        return quality
+
+    def continuity_report(self, project_id: str) -> dict[str, Any]:
+        """Junction checks between consecutive clips' shown versions."""
+        from app.studio.quality import junction
+
+        project = self.store.load(project_id)
+        junctions = []
+        for previous, current in zip(project.clips, project.clips[1:]):
+            entry: dict[str, Any] = {
+                "from_clip_id": previous.clip_id,
+                "to_clip_id": current.clip_id,
+                "label": f"{previous.name} → {current.name}",
+            }
+            pv = self._shown_output(project_id, previous)
+            nv = self._shown_output(project_id, current)
+            if pv is None or nv is None:
+                entry.update(status="pending", message="Both clips need a finished version.")
+            else:
+                from app.studio.quality import _decode
+
+                try:
+                    result = junction(pv, _decode(["-i", str(nv)], frames=1)[0])
+                except Exception as exc:  # noqa: BLE001
+                    entry.update(status="unavailable", message=str(exc))
+                else:
+                    entry.update(status="checked", **result)
+                    entry["message"] = {
+                        "continuous": "The cut lines up visually.",
+                        "noticeable_change": "Visible change at the cut; fine for "
+                        "an intended cut, otherwise use the previous clip's last "
+                        "frame as this clip's first frame.",
+                        "hard_jump": "Strong jump at the cut. If the scenes should "
+                        "flow, approve a first frame for the next clip that matches "
+                        "where this one ends.",
+                    }[result["verdict"]]
+            junctions.append(entry)
+        return {"junctions": junctions,
+                "limits": "Compares pixels at each cut; an intentional scene "
+                "change will also show as a jump."}
+
+    def _shown_output(self, project_id: str, clip: Clip) -> Path | None:
+        chosen = None
+        for g in clip.generations:
+            if g.status == GenerationStatus.COMPLETED and g.output_path:
+                if g.generation_id == clip.approved_generation_id:
+                    chosen = g
+                    break
+                chosen = g
+        if chosen is None:
+            return None
+        try:
+            path = self.store.resolve(project_id, chosen.output_path)
+        except StudioError:
+            return None
+        return path if path.is_file() else None
 
     def _relative_or_none(self, project_id: str, value: Any) -> str | None:
         if not value:
@@ -1414,6 +1811,7 @@ class StudioService:
                 number=number,
                 created_at=utc_now(),
                 clip_inputs=inputs,
+                audio_inputs=project.audio.model_dump(mode="json"),
             )
             project.compilations.append(record)
             self._log_event(project, "compile_queued", f"v{number}")
@@ -1463,8 +1861,31 @@ class StudioService:
                     "compilation_progress", project_id, stage=stage, **data
                 )
 
+            audio_inputs = record.audio_inputs or {}
+
+            def asset(role: str) -> Path | None:
+                item = audio_inputs.get(role)
+                if not item:
+                    return None
+                path = self.store.resolve(project_id, item["path"])
+                if not path.is_file() or sha256_file(path) != item["sha256"]:
+                    raise StudioError(
+                        "audio_missing",
+                        f"The {role} file is missing or changed on disk; upload it again.",
+                        status=409,
+                    )
+                return path
+
             outcome = compile_clips(
-                inputs, directory, aspect_ratio=aspect, on_progress=progress
+                inputs,
+                directory,
+                aspect_ratio=aspect,
+                on_progress=progress,
+                audio={
+                    "music": asset("music"),
+                    "voiceover": asset("voiceover"),
+                    "settings": audio_inputs.get("settings") or {},
+                },
             )
             report = {
                 **outcome,
@@ -1490,7 +1911,7 @@ class StudioService:
                 r.report_path = self.store.relative(project_id, report_path)
                 r.report = {
                     k: report[k]
-                    for k in ("validation", "media", "timeline", "mock_inputs")
+                    for k in ("validation", "media", "timeline", "mock_inputs", "audio")
                 }
                 r.error = None
 

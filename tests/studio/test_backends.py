@@ -13,6 +13,11 @@ SOLAR = Path(__file__).resolve().parents[2] / "storyboards" / "generic_solar_sys
 
 
 @pytest.fixture
+def legacy(monkeypatch):
+    monkeypatch.setenv("STUDIO_LEGACY_BLENDER", "1")
+
+
+@pytest.fixture
 def fake_blender(tmp_path, monkeypatch):
     exe = tmp_path / "blender.exe"
     exe.write_bytes(b"not a real blender; planning only checks existence")
@@ -32,25 +37,45 @@ def test_auto_recommendation_for_unstructured_scene_is_explained(service):
     studio = new_studio(service, "bakery", backend=None)
     options = _options(service, studio)
     rec = options["recommendation"]
-    assert rec["backend_id"] in {"runway", "veo", "ffmpeg"}
-    assert rec["reason"] and "structured" in rec["reason"].lower() or "default" in rec["reason"].lower()
-    assert options["blender_guidance"]["structured"] is False
-    assert "not a physics engine" in options["blender_guidance"]["message"]
+    assert rec["backend_id"] in {"runway", "ffmpeg"}
+    assert "veo" not in _by_id(options)  # Veo is not offered in the studio
+    assert "AI video model" in rec["reason"] and "default" in rec["reason"].lower()
+    assert options["blender_guidance"] is None  # Blender is not part of the studio
+    assert set(_by_id(options)) == {"runway", "ffmpeg"}
     assert _by_id(options)[rec["backend_id"]]["recommended"] is True
+
+
+def test_studio_is_ai_native_without_blender(service):
+    """A structured (Blender-ready) storyboard still routes to an AI model,
+    needs an approved first frame, and Blender cannot be selected."""
+    pid = service.create_project("solar")["project_id"]
+    service.upload_storyboard(pid, SOLAR.read_bytes(), "solar.json")
+    clip_id = service.get_project(pid)["clips"][0]["clip_id"]
+    options = service.clip_options(pid, clip_id)
+    assert options["recommendation"]["backend_id"] == "runway"
+    assert "blender" not in _by_id(options)
+    for backend in ("blender", "hybrid"):
+        with pytest.raises(StudioError) as caught:
+            service.set_backend(pid, clip_id, "manual", backend)
+        assert caught.value.code == "invalid_backend"
+    service.references.prepare(pid)
+    refs = service.references.view(pid)
+    first = [s for s in refs["slots"] if s["role"] == "first_frame"]
+    assert first and all(s["required"] for s in first)
 
 
 def test_provider_labels_name_the_real_provider(service, monkeypatch):
     studio = new_studio(service, "bakery", backend=None)
     monkeypatch.setattr(app_config, "RUNWAY_MODEL", "grok_imagine_1_5")
     entry = _by_id(_options(service, studio))["runway"]
-    assert entry["label"].startswith("Grok Imagine Video (via Runway API)")
+    assert entry["label"].startswith("Grok Imagine Video 1.5 (xAI, via Runway API)")
     monkeypatch.setattr(app_config, "RUNWAY_MODEL", "gen4.5")
     entry = _by_id(_options(service, studio))["runway"]
-    assert "Grok" not in entry["label"] and "gen4.5" in entry["label"]
+    assert "Grok" not in entry["label"] and entry["label"].startswith("Gen-4.5 (Runway")
     assert entry["mock"] is True and "MOCK" in entry["label"]
 
 
-def test_blender_unavailable_or_unstructured_cannot_be_used(service):
+def test_legacy_blender_unavailable_or_unstructured_cannot_be_used(service, legacy):
     studio = new_studio(service, "bakery", backend=None)
     blender = _by_id(_options(service, studio))["blender"]
     assert blender["compatible"] is False and blender["incompatible_reasons"]
@@ -61,8 +86,8 @@ def test_blender_unavailable_or_unstructured_cannot_be_used(service):
     assert studio.clip(0)["generations"] == []  # nothing queued
 
 
-def test_structured_scene_recommends_blender_and_explains_incompatibility(
-    service, fake_blender
+def test_legacy_structured_scene_recommends_blender_and_explains_incompatibility(
+    service, fake_blender, legacy
 ):
     pid = service.create_project("solar")["project_id"]
     service.upload_storyboard(pid, SOLAR.read_bytes(), "solar.json")
@@ -74,7 +99,7 @@ def test_structured_scene_recommends_blender_and_explains_incompatibility(
     entries = _by_id(options)
     assert entries["blender"]["compatible"] and entries["blender"]["ready"]
     assert entries["blender"]["billable"] is False
-    for other in ("runway", "veo", "ffmpeg"):
+    for other in ("runway", "ffmpeg"):
         assert entries[other]["compatible"] is False
         assert any("geometry" in r for r in entries[other]["incompatible_reasons"])
     # manual override to an incompatible backend is explained, never substituted
@@ -89,19 +114,22 @@ def test_structured_scene_recommends_blender_and_explains_incompatibility(
 def test_manual_selection_is_never_silently_changed(service):
     studio = new_studio(service, "bakery", backend=None)
     cid = studio.clip(0)["clip_id"]
-    service.set_backend(studio.pid, cid, "manual", "veo")
-    assert service.planner.resolve(
+    service.set_backend(studio.pid, cid, "manual", "runway", model_id="kling3.0_standard")
+    resolved = service.planner.resolve(
         service.store.load(studio.pid),
         service.store.load(studio.pid).clips[0],
         first_frame_supplied=True,
-    )["engine_backend"] == "veo"
+    )
+    assert (resolved["engine_backend"], resolved["model_id"]) == ("runway", "kling3.0_standard")
     studio.upload_reference(0)
     clip = studio.generate(0)
     gen = clip["generations"][-1]
-    assert (gen["backend"], gen["backend_mode"], gen["status"]) == ("veo", "manual", "completed")
-    assert "Veo" in gen["provider_label"] and gen["mock"] is True
+    assert (gen["backend"], gen["backend_mode"], gen["status"]) == ("runway", "manual", "completed")
+    assert "Kling 3.0 Standard" in gen["provider_label"] and gen["mock"] is True
     with pytest.raises(StudioError):
-        service.set_backend(studio.pid, cid, "manual", "grok")  # not a real backend
+        service.set_backend(studio.pid, cid, "manual", "grok")  # not a backend id
+    with pytest.raises(StudioError):
+        service.set_backend(studio.pid, cid, "manual", "veo")  # not offered in the studio
 
 
 def test_auto_mode_follows_recommendation(service):
@@ -132,7 +160,7 @@ def _make_layered(service, studio, tmp_path):
     return studio.clip(0)["clip_id"]
 
 
-def test_valid_hybrid_plan_is_exposed_only_when_layers_exist(service, tmp_path):
+def test_legacy_hybrid_plan_is_exposed_only_when_layers_exist(service, tmp_path, legacy):
     studio = new_studio(service, "bakery", backend=None)
     plain_id = studio.clip(1)["clip_id"]
     with pytest.raises(StudioError) as caught:

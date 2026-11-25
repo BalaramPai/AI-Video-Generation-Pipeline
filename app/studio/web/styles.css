@@ -174,3 +174,34 @@ details > summary { cursor: pointer; color: var(--muted); margin: 6px 0; }
 .btn-small { padding: 3px 9px; font-size: 12px; }
 .file-btn { position: relative; }
 .ref-editor { border-top: 1px solid var(--border); padding-top: 10px; }
+
+/* --- six-stage navigation ------------------------------------------------ */
+.tab-step { display: inline-flex; align-items: center; gap: 8px; }
+.tab-step .step { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--panel-2); border: 1px solid var(--border); font-size: 11px; color: var(--muted); }
+.tab-step.active .step { background: linear-gradient(135deg, var(--blue), var(--purple)); color: #fff; border-color: transparent; }
+.subtabs { display: flex; gap: 6px; margin: -8px 0 16px; }
+.subtab { padding: 4px 12px; border-radius: 999px; font-size: 12px; color: var(--muted); border: 1px solid var(--border); }
+.subtab.active { color: var(--text); background: var(--panel-2); border-color: var(--purple); }
+.subtab:hover { text-decoration: none; color: var(--text); }
+
+/* --- production: shot plan, pre-flight ----------------------------------- */
+.director h4 { margin-top: 10px; }
+.beats { margin: 0 0 8px 18px; padding: 0; }
+.beats li { margin-bottom: 3px; }
+.director form.row input { flex: 1; }
+.prompt-preview { background: #0a0c16; border: 1px solid var(--border); border-radius: 8px; padding: 10px; white-space: pre-wrap; }
+.preflight { list-style: none; padding: 0; margin: 0 0 10px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 6px 14px; }
+.preflight li { font-size: 13px; display: flex; gap: 8px; align-items: baseline; }
+.preflight li span { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; font-size: 11px; font-weight: 700; }
+.preflight li.ok span { background: rgba(63, 207, 142, .18); color: var(--ok); }
+.preflight li.warn span { background: rgba(245, 185, 66, .18); color: var(--warn); }
+.advanced > summary { cursor: pointer; }
+.advanced[open] > summary { margin-bottom: 8px; }
+
+/* --- review: automatic checks -------------------------------------------- */
+.quality { border-top: 1px solid var(--border); margin-top: 14px; padding-top: 10px; }
+.findings li { padding: 6px 0; border-bottom: 1px dashed var(--border); }
+.findings li .btn { margin-top: 4px; }
+
+/* --- final video: sound -------------------------------------------------- */
+.audio-slot { background: var(--panel-2); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }

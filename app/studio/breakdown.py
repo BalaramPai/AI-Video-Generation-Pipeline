@@ -13,6 +13,7 @@ from pydantic import ValidationError
 
 from app.storyboard.generator import validate_storyboard_continuity
 from app.storyboard.models import Scene, Storyboard
+from app.studio.legacy import ai_native_planning, legacy_blender_enabled
 from app.studio.errors import Conflict, NotFound, StudioError
 from app.studio.lifecycle import (
     add_flag,
@@ -57,7 +58,10 @@ _CONTINUITY_AFFECTING = {
     "prop_ids",
     "location_id",
 }
-_SETTING_KEYS = {"resolution", "frame_rate", "visual_style"}
+_BOOL_SETTING_KEYS = {"use_end_frame"}
+_SETTING_KEYS = {
+    "resolution", "frame_rate", "visual_style", "prompt_style"
+} | _BOOL_SETTING_KEYS
 
 
 def title_for_scene(scene: Scene | dict[str, Any], index: int) -> str:
@@ -100,11 +104,36 @@ def split_storyboard(storyboard: Storyboard) -> tuple[dict[str, Any], list[Clip]
     return document, clips
 
 
-def _settings_planning(clip: Clip) -> dict[str, Any]:
-    planning = copy.deepcopy(clip.scene_planning)
+# Every hosted model accepts at least this many prompt characters, so a
+# director prompt within it is valid whichever model the clip ends up using.
+DIRECTOR_PROMPT_BUDGET = 1000
+
+
+def director_prompt(project: Project, clip: Clip) -> dict[str, Any]:
+    from app.studio.director import compose_prompt, shot_plan
+
+    plan = shot_plan(project, clip)
+    return {"plan": plan, **compose_prompt(plan, DIRECTOR_PROMPT_BUDGET)}
+
+
+def _settings_planning(clip: Clip, project: Project | None = None) -> dict[str, Any]:
+    planning = ai_native_planning(copy.deepcopy(clip.scene_planning))
+    settings = clip.settings or {}
+    # An authored video prompt applies to any route (pipeline field
+    # genre_config.scene_planning.<scene>.video_prompt).
+    if settings.get("video_prompt"):
+        planning["video_prompt"] = str(settings["video_prompt"])
+    elif (
+        project is not None
+        and settings.get("prompt_style", "director") == "director"
+        and not legacy_blender_enabled()
+    ):
+        # The default AI prompt: motion-first, from the scene director.
+        composed = director_prompt(project, clip)["text"]
+        if composed:
+            planning["video_prompt"] = composed
     if "scene_specification" in planning:
         return planning
-    settings = clip.settings or {}
     if settings.get("resolution"):
         planning["resolution"] = list(settings["resolution"])
     if settings.get("frame_rate"):
@@ -148,7 +177,7 @@ def assemble_storyboard(
     )
     genre_config = dict(shell.get("genre_config") or {})
     genre_config["scene_planning"] = {
-        clip.scene_id: _settings_planning(clip) for clip in clips
+        clip.scene_id: _settings_planning(clip, project) for clip in clips
     }
     if project_id is not None:
         genre_config["project_id"] = project_id
@@ -310,6 +339,8 @@ def _explicit_spec(clip: Clip) -> dict[str, Any] | None:
 
 
 def has_layers(clip: Clip) -> bool:
+    if not legacy_blender_enabled():
+        return False
     spec = _explicit_spec(clip)
     return bool(clip.scene_planning.get("layers")) or bool(
         spec and spec.get("layers")
@@ -473,6 +504,19 @@ def apply_clip_patch(
                         "invalid_setting",
                         "frame_rate must be a whole number from 1 to 120.",
                         status=422,
+                    )
+            elif key == "prompt_style":
+                if value not in {"director", "detailed"}:
+                    raise StudioError(
+                        "invalid_setting",
+                        "prompt_style must be 'director' (motion-first) or "
+                        "'detailed' (full scene description).",
+                        status=422,
+                    )
+            elif key in _BOOL_SETTING_KEYS:
+                if not isinstance(value, bool):
+                    raise StudioError(
+                        "invalid_setting", f"{key} must be true or false.", status=422
                     )
             elif not isinstance(value, str) or len(value) > 500:
                 raise StudioError(

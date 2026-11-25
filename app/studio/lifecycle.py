@@ -33,6 +33,9 @@ def clip_fingerprint(clip: Clip) -> str:
             clip.reference_image.sha256 if clip.reference_image else None
         ),
     }
+    if clip.end_frame_image is not None:
+        # Only when present, so fingerprints of existing clips are unchanged.
+        payload["end_frame"] = clip.end_frame_image.sha256
     canonical = json.dumps(payload, sort_keys=True, ensure_ascii=False)
     return hashlib.sha256(canonical.encode("utf-8")).hexdigest()[:16]
 
