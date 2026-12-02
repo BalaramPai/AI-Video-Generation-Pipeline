@@ -13,6 +13,9 @@ image-to-video guide, which other models hosted on Runway follow closely):
 * Negative phrasing is not supported and can produce the opposite result
   ("no mud from the pipe" can *add* mud). Exclusions belong in the
   reference image, not in the video prompt.
+* Appearance is not re-described: subject descriptions often encode one
+  state of a changing scene and pull every clip toward it (observed: an oil
+  layer appearing while a tank was still filling).
 * Video models favour motion and cuts: say "Continuous, seamless shot", and
   for a still camera say "The locked-off camera remains perfectly still".
 
@@ -249,9 +252,10 @@ def compose_prompt(plan: dict[str, Any], prompt_max: int | None = None) -> dict[
     if pacing:
         parts.append(("pacing", pacing))
     parts.append(("continuous", "Continuous, seamless shot."))
-    anchors = [s["anchor"] for s in plan["subjects"] if s.get("anchor")]
-    if anchors:
-        parts.append(("subject_anchors", _sentence("Keep consistent: " + "; ".join(anchors))))
+    # Subject descriptions stay in the shot plan for review but are NOT put in
+    # the prompt: the keyframe images carry appearance, and a storyboard
+    # description usually describes one *state* ("yellow layer over blue
+    # water"), which contradicts clips where that state has not happened yet.
     if plan["style"]:
         style = plan["style"].split(";")[0]
         parts.append(("style", _sentence(f"Visual style throughout: {_lower_first(style)}")))

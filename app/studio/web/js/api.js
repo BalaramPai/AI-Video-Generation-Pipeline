@@ -80,6 +80,7 @@ export const api = {
     request('PUT', `${base(pid)}/references/${sid}/upload?filename=${encodeURIComponent(filename)}`, { raw: blob, contentType: blob.type }),
   approveReference: (pid, sid, vid) => request('POST', `${base(pid)}/references/${sid}/versions/${vid}/approve`, { json: {} }),
   cancelReference: (pid, sid, vid) => request('POST', `${base(pid)}/references/${sid}/versions/${vid}/cancel`, { json: {} }),
+  chainReference: (pid, sid) => request('POST', `${base(pid)}/references/${sid}/use-previous-end-frame`, { json: {} }),
   unapproveReference: (pid, sid) => request('POST', `${base(pid)}/references/${sid}/unapprove`, { json: {} }),
   direct: (pid, cid, text, reset = false) => request('POST', `${clip(pid, cid)}/direction`, { json: { text, reset } }),
   reanalyse: (pid, cid, gid) => request('POST', `${clip(pid, cid)}/generations/${gid}/quality`, { json: {} }),

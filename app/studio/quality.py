@@ -110,6 +110,21 @@ def analyse_clip(
         else np.zeros(0)
     )
     luma = frames.mean(axis=(1, 2, 3))
+    # Motion per region (6x8 grid): a still diagram where one tank fills has a
+    # tiny whole-frame average but a busy region; judge stillness by that.
+    region = 0.0
+    if diffs.size:
+        d = np.abs(np.diff(frames, axis=0)).mean(axis=3)
+        h, w = d.shape[1] // 6, d.shape[2] // 8
+        blocks = d[:, : h * 6, : w * 8].reshape(len(d), 6, h, 8, w).mean(axis=(2, 4))
+        region = float(blocks.mean(axis=0).max())
+    # Net change start -> end per region: a slow change (a layer forming over
+    # 6 s) has little frame-to-frame motion but a clear overall change.
+    net = 0.0
+    if len(frames) > 1:
+        dn = np.abs(frames[-1] - frames[0]).mean(axis=2)
+        h, w = dn.shape[0] // 6, dn.shape[1] // 8
+        net = float(dn[: h * 6, : w * 8].reshape(6, h, 8, w).mean(axis=(1, 3)).max())
     metrics: dict[str, Any] = {
         "duration_seconds": round(float(info.duration_seconds), 3),
         "resolution": [info.width, info.height],
@@ -117,6 +132,8 @@ def analyse_clip(
         "samples": int(len(frames)),
         "mean_motion": round(float(diffs.mean()), 2) if diffs.size else 0.0,
         "max_motion": round(float(diffs.max()), 2) if diffs.size else 0.0,
+        "busiest_region_motion": round(region, 2),
+        "net_region_change": round(net, 1),
         "mean_brightness": round(float(luma.mean()), 1),
     }
 
@@ -129,7 +146,7 @@ def analyse_clip(
 
     if diffs.size:
         median = float(np.median(diffs))
-        if diffs.mean() < 0.6:
+        if diffs.mean() < 0.6 and region < 1.5 and net < 6.0:
             findings.append(_finding(
                 "nearly_static", "warning", "high",
                 "Almost nothing moves in this clip.",

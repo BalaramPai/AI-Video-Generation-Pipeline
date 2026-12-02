@@ -190,6 +190,14 @@ test('production view shows a loading state and a disabled Generate for a gated 
   assert.match(html, /Approve Clip 1 before generating/);
 });
 
+test('a clip with its own first frame is not gated by earlier clips', () => {
+  const own = clip('2'); own.reference_image = { filename: 'k2.png', width: 1280, height: 720, sha256: 'x' };
+  const p = project([clip('1'), own]);
+  assert.deepEqual(generateState(p, own), { allowed: true, reason: '' });
+  const gated = project([clip('1'), clip('2')]);
+  assert.equal(generateState(gated, gated.clips[1]).allowed, false);
+});
+
 test('dashboard has an empty state and resume buttons', () => {
   assert.match(dashboardView({ projects: [], ui: { busy: {} } }), /No projects yet/);
   const html = dashboardView({ projects: [{ project_id: 'proj_1', name: 'A', status: 'in_progress', clip_count: 4, approved_count: 1, total_seconds: 16, updated_at: '' }], ui: { busy: {} } });
@@ -358,4 +366,15 @@ test('final video offers music and voiceover with mix settings', () => {
   assert.match(html, /song\.mp3/);
   assert.match(html, /data-role="voiceover"/);
   assert.match(html, /Normalise loudness/);
+});
+
+test('keyframe workflow: end keyframes edit the first frame and the next clip can chain', () => {
+  const end = refSlot({ slot_id: 'e1', role: 'end_state', label: 'Clip 1 — end state', required: false, edits_first_frame: true, versions: [] });
+  const waiting = refSlot({ slot_id: 'e2', role: 'end_state', label: 'Clip 2 — end state', required: false, edits_first_frame: false, versions: [] });
+  const chain = refSlot({ slot_id: 'f2', role: 'first_frame', label: 'Clip 2 — first frame', can_chain: true, versions: [] });
+  const html = referencesView(refState(refsData([end, waiting, chain])));
+  assert.match(html, /Generate from first frame/);
+  assert.match(html, /same layout, labels and style/);
+  assert.match(html, /Approve this clip’s first frame first/);
+  assert.match(buttonTag(html, 'ref-chain'), /data-slot="f2"/);
 });

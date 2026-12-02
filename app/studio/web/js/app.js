@@ -502,6 +502,10 @@ const actions = {
     toast(r.result.first_frame_for_clip ? 'Approved — now the clip\'s first frame.' : 'Reference approved.', 'ok');
     if (r.result.approval_invalidated) toast('The clip\'s video approval was withdrawn because its first frame changed.', 'warn');
   }),
+  'ref-chain': (d) => busy(`ref-${d.slot}`, async () => {
+    applyRefs(await api.chainReference(state.project.project_id, d.slot));
+    toast('Added the previous clip’s end keyframe as a new version. Approve it to make the clips join exactly.', 'ok');
+  }),
   'ref-unapprove': (d) => busy(`ref-${d.slot}`, async () => {
     applyRefs(await api.unapproveReference(state.project.project_id, d.slot));
     toast('Approval withdrawn.', 'warn');

@@ -194,7 +194,7 @@ class ReferenceVersion(StudioModel):
     version_id: str
     number: int
     request_id: str | None = None
-    source: Literal["generated", "uploaded"] = "generated"
+    source: Literal["generated", "uploaded", "chained"] = "generated"
     provider: str
     provider_label: str = ""
     mock: bool = False

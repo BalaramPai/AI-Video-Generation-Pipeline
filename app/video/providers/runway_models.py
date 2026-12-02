@@ -13,11 +13,14 @@ Runway's published OpenAPI schema for ``POST /v1/image_to_video``.
 
 Runway exposes no endpoint that lists the models an account may use, so the
 available set is this registry, optionally narrowed with
-``RUNWAY_ENABLED_MODELS`` (comma-separated ids). Veo is deliberately absent:
-it is not part of the studio's provider path (legacy CLI Veo is separate).
+``RUNWAY_ENABLED_MODELS`` (comma-separated ids). Models marked ``opt_in``
+(Google Veo 3.1 via Runway) are offered only when listed there explicitly:
+Veo is not part of the default studio workflow. The legacy CLI's direct
+Google Veo provider is separate and unchanged.
 
 Source: https://docs.dev.runwayml.com/openapi.json and
-https://docs.dev.runwayml.com/guides/models/ (checked 2026-11-23).
+https://docs.dev.runwayml.com/guides/models/ (checked 2026-11-23; Veo 3.1 and the Kling/Seedance audio switch
+re-checked 2026-11-26).
 """
 from __future__ import annotations
 
@@ -63,6 +66,8 @@ class RunwayVideoModel:
     audio_switch: bool = False
     cost_credits_per_second: float | None = None
     cost_note: str = "No published per-second price is recorded here."
+    # Offered only when named in RUNWAY_ENABLED_MODELS.
+    opt_in: bool = False
 
     @property
     def supported_aspect_ratios(self) -> tuple[str, ...]:
@@ -119,6 +124,7 @@ class RunwayVideoModel:
             "native_audio": self.native_audio,
             "cost_credits_per_second": self.cost_credits_per_second,
             "cost_note": self.cost_note,
+            "opt_in": self.opt_in,
         }
 
 
@@ -164,12 +170,33 @@ _MODELS: tuple[RunwayVideoModel, ...] = (
         cost_note="Lower-cost Grok tier; no per-second price recorded here.",
     ),
     RunwayVideoModel(
-        "kling3.0_standard", "Kling 3.0 Standard (720p)", "Kling", "spec_verified",
+        "kling3.0_standard", "Kling 3.0 Standard (720p)", "Kling", "proven",
         prompt_max=2500, prompt_min=2, duration_min=3, duration_max=15,
         ratios={"16:9": "1280:720", "9:16": "720:1280", "1:1": "960:960"},
         accepts_last_frame=True, native_audio=True, audio_switch=True,
         cost_credits_per_second=9,
-        cost_note="Runway API pricing: 9 credits/s without audio (13 with audio).",
+        cost_note="Runway API pricing: 9 credits/s without audio (13 with audio). "
+        "Proven here 2026-11-25: 6 s first+last keyframe clip, 54 credits.",
+    ),
+    RunwayVideoModel(
+        "veo3.1_fast", "Veo 3.1 Fast", "Google", "spec_verified",
+        prompt_max=1000, duration_min=4, duration_max=8, duration_values=(4, 6, 8),
+        ratios={"16:9": "1280:720", "9:16": "720:1280"},
+        accepts_last_frame=True, native_audio=True, audio_switch=True,
+        cost_credits_per_second=10,
+        cost_note="Runway lists Veo 3.1 Fast from $0.10/s (about 10 credits/s); "
+        "audio affects the price.",
+        opt_in=True,
+    ),
+    RunwayVideoModel(
+        "veo3.1", "Veo 3.1", "Google", "spec_verified",
+        prompt_max=1000, duration_min=4, duration_max=8, duration_values=(4, 6, 8),
+        ratios={"16:9": "1920:1080", "9:16": "1080:1920"},
+        accepts_last_frame=True, native_audio=True, audio_switch=True,
+        cost_credits_per_second=20,
+        cost_note="Runway lists Veo 3.1 from $0.20/s (about 20 credits/s); "
+        "audio affects the price.",
+        opt_in=True,
     ),
     RunwayVideoModel(
         "kling3.0_pro", "Kling 3.0 Pro (1080p)", "Kling", "spec_verified",
@@ -244,7 +271,7 @@ def enabled_models(default_model: str | None = None) -> list[RunwayVideoModel]:
     in RUNWAY_ENABLED_MODELS. The configured default is always included."""
     raw = os.getenv("RUNWAY_ENABLED_MODELS", "").strip()
     if not raw:
-        return list(_MODELS)
+        return [m for m in _MODELS if not m.opt_in or m.model_id == default_model]
     wanted = {item.strip() for item in raw.split(",") if item.strip()}
     if default_model:
         wanted.add(default_model)

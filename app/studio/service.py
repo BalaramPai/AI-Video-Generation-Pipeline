@@ -23,7 +23,6 @@ from app.studio.legacy import legacy_blender_enabled
 from app.studio.clip_planning import HYBRID, ClipPlanner, effective_model, provider_label
 from app.studio.compilation import CompileInput, compile_clips, sha256_file
 from app.studio.engine import (
-    EngineBlocked,
     EngineRequest,
     WorkflowEngine,
 )
@@ -346,6 +345,84 @@ class StudioService:
             self._persist_working_copy(project)
         self._publish("project_updated", project_id)
         return {"report": report, "project": self.get_project(project_id)}
+
+    def append_scenes(
+        self,
+        project_id: str,
+        data: bytes,
+        filename: str,
+    ) -> dict[str, Any]:
+        """Add the scenes of an extended storyboard that the project lacks.
+
+        For a project whose clips are already generated (where a new upload is
+        refused): the extended storyboard must repeat the project's scenes and
+        add new ones; only the scenes whose ids the project does not have yet
+        are appended as new clips at the end. Existing clips, their
+        generations and approvals are untouched. Characters, locations and
+        props the new scenes introduce are added; existing ones are kept as
+        they are. The previous original storyboard is kept beside the new one.
+        """
+        if len(data) > MAX_STORYBOARD_BYTES:
+            raise StudioError(
+                "too_large", "The storyboard exceeds the upload limit.",
+                status=413,
+            )
+        storyboard, report = require_valid(data)
+        filename = Path(filename or "storyboard.json").name[:200]
+        shell, clips = bd.split_storyboard(storyboard)
+        with self.store.locked(project_id) as project:
+            if project.storyboard is None:
+                raise StudioError(
+                    "no_storyboard", "Upload a storyboard first.", status=409
+                )
+            known = {
+                scene_id
+                for clip in project.clips + project.archived_clips
+                for scene_id in [clip.scene_id, *clip.source_scene_ids]
+            }
+            new = [clip for clip in clips if clip.scene_id not in known]
+            if not new:
+                raise StudioError(
+                    "nothing_to_append",
+                    "Every scene in this storyboard is already in the project.",
+                    status=422,
+                )
+            for key in ("characters", "locations", "props"):
+                have = {
+                    item.get("id") for item in project.storyboard_shell.get(key) or []
+                }
+                for item in shell.get(key) or []:
+                    if item.get("id") not in have:
+                        project.storyboard_shell.setdefault(key, []).append(item)
+            project.clips.extend(new)
+            bd.assemble_storyboard(project)  # raises (nothing saved) if inconsistent
+            directory = self.store.project_dir(project_id) / "storyboard"
+            original = directory / "original.json"
+            if original.exists():
+                original.replace(
+                    directory
+                    / f"original.superseded-{utc_now().replace(':', '')}.json"
+                )
+            atomic_write_bytes(original, data)
+            info = project.storyboard
+            info.source_filename = filename
+            info.sha256 = _sha256_bytes(data)
+            info.size_bytes = len(data)
+            info.uploaded_at = utc_now()
+            info.scene_count = len(storyboard.scenes)
+            info.declared_duration_seconds = storyboard.project.duration_seconds
+            info.warnings = report["warnings"]
+            self._log_event(
+                project,
+                "scenes_appended",
+                f"{filename}: {', '.join(c.scene_id for c in new)}",
+            )
+            self._persist_working_copy(project)
+        self._publish("project_updated", project_id)
+        return {
+            "appended": [clip.clip_id for clip in new],
+            "project": self.get_project(project_id),
+        }
 
     def storyboard_detail(self, project_id: str) -> dict[str, Any]:
         project = self.store.load(project_id)

@@ -13,11 +13,26 @@ from app.video.providers.runway import RunwayVideoGenerationProvider
 from app.video.providers.runway_models import RUNWAY_VIDEO_MODELS, enabled_models, get_model
 
 
-def test_catalog_excludes_veo_and_marks_verification():
-    assert not any(m.startswith("veo") for m in RUNWAY_VIDEO_MODELS)
+def test_veo_is_opt_in_and_marks_verification(monkeypatch):
+    monkeypatch.delenv("RUNWAY_ENABLED_MODELS", raising=False)
+    # Veo 3.1 is registered (verified contract) but never offered by default.
+    assert {"veo3.1", "veo3.1_fast"} <= set(RUNWAY_VIDEO_MODELS)
+    assert all(get_model(m).opt_in for m in ("veo3.1", "veo3.1_fast"))
+    assert not any(m.model_id.startswith("veo") for m in enabled_models("gen4.5"))
+    monkeypatch.setenv("RUNWAY_ENABLED_MODELS", "veo3.1_fast")
+    assert [m.model_id for m in enabled_models("gen4.5")] == ["gen4.5", "veo3.1_fast"]
     assert {m.model_id for m in RUNWAY_VIDEO_MODELS.values() if m.status == "proven"} == {
-        "gen4.5", "grok_imagine_1_5"
+        "gen4.5", "grok_imagine_1_5", "kling3.0_standard"
     }
+
+
+def test_veo_contract_uses_discrete_durations_and_keyframes():
+    veo = get_model("veo3.1_fast")
+    assert veo.generation_duration(5) == 6 and veo.generation_duration(8) == 8
+    with pytest.raises(ValueError):
+        veo.generation_duration(9)
+    assert veo.accepts_last_frame and veo.audio_switch
+    assert veo.frame_fields("16:9") == {"ratio": "1280:720"}
 
 
 @pytest.mark.parametrize(
@@ -107,5 +122,5 @@ def test_model_override_is_isolated_per_thread():
 
 def test_unknown_model_is_rejected_before_work():
     with pytest.raises(ValueError):
-        with use_runway_model("veo3.1"):
+        with use_runway_model("not_a_runway_model"):
             pass

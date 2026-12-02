@@ -23,7 +23,13 @@ from app.studio.store import ProjectStore
 
 
 def generation_gate(project: Project, clip: Clip) -> tuple[bool, str]:
-    """Sequential approval flow: earlier clips must be approved first."""
+    """Sequential approval flow: earlier clips must be approved first.
+
+    A clip with its own approved first-frame image does not use any earlier
+    clip's output (its first frame would otherwise be the previous approved
+    clip's last frame), so it may be generated in any order. Compiling still
+    needs every clip approved.
+    """
     if project.storyboard is None:
         return False, "Upload a storyboard first."
     if active_generation(clip) is not None:
@@ -31,6 +37,8 @@ def generation_gate(project: Project, clip: Clip) -> tuple[bool, str]:
     for other in project.clips:
         if other is not clip and active_generation(other) is not None:
             return False, f"{other.name} is currently generating."
+    if clip.reference_image is not None:
+        return True, ""
     for earlier in project.clips:
         if earlier is clip:
             break

@@ -57,6 +57,9 @@ export function generateState(project, clip) {
   if (activeGeneration(clip)) return { allowed: false, reason: 'This clip is already generating.' };
   const busy = project.clips.find((c) => c.clip_id !== clip.clip_id && activeGeneration(c));
   if (busy) return { allowed: false, reason: `${busy.name} is currently generating.` };
+  // A clip with its own approved first frame does not use an earlier clip's
+  // output, so it can be generated in any order.
+  if (clip.reference_image) return { allowed: true, reason: '' };
   for (const earlier of project.clips) {
     if (earlier.clip_id === clip.clip_id) break;
     if (earlier.status !== 'approved') {

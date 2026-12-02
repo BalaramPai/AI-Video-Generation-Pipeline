@@ -267,3 +267,17 @@ def test_restart_marks_running_jobs_interrupted_and_keeps_state(tmp_path, mocked
     assert crashed["status"] == "interrupted" and "stopped" in crashed["error"]
     assert view["clips"][1]["status"] == "failed" and view["active_job"] is None
     revived.shutdown(wait=True)
+
+
+def test_clip_with_its_own_first_frame_can_generate_before_earlier_clips(service):
+    """A keyframe-anchored clip does not use an earlier clip's output."""
+    studio = new_studio(service, "ancient_rome")
+    assert studio.clip(1)["can_generate"]["allowed"] is False
+    studio.upload_reference(1)
+    assert studio.clip(1)["can_generate"] == {"allowed": True, "reason": ""}
+    result = studio.generate(1)
+    generation = result["generations"][-1]
+    assert generation["status"] == "completed"
+    assert generation["first_frame_source"] == "reference_upload"
+    assert studio.clip(0)["status"] != "approved"
+    assert studio.view["compile"]["ready"] is False  # compiling still needs every clip

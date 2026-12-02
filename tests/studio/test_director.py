@@ -26,6 +26,8 @@ def test_prompt_is_motion_first_and_ordered():
     assert "Then steam curls upward. Finally, she smiles." in text
     assert "By the end of the shot, the cup is raised to her lips." in text
     assert "Continuous, seamless shot." in text
+    # appearance (a state) is never re-described in the prompt
+    assert "white ceramic cup" not in text and "Keep consistent" not in text
 
 
 def test_low_priority_parts_are_omitted_whole_never_cut():

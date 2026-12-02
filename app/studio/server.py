@@ -750,6 +750,10 @@ def _routes(service: StudioService) -> list[tuple[str, re.Pattern[str], Handler]
     def cancel_reference(req: _Request) -> None:
         req.send(service.references.cancel(req.group(1), req.group(2), req.group(3)))
 
+    @route("POST", rf"{S}/use-previous-end-frame")
+    def chain_reference(req: _Request) -> None:
+        req.send(service.references.use_previous_end_frame(req.group(1), req.group(2)))
+
     @route("POST", rf"{S}/unapprove")
     def unapprove_reference(req: _Request) -> None:
         req.send(service.references.unapprove(req.group(1), req.group(2)))

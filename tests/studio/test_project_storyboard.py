@@ -125,3 +125,35 @@ def test_studio_package_has_no_subject_specific_code():
         if path.suffix in {".py", ".js", ".html", ".css"} and "tests" not in path.parts:
             text = path.read_text(encoding="utf-8").lower()
             assert not [word for word in banned if word in text], path
+
+
+def test_append_scenes_keeps_generated_clips_and_adds_new_ones(service):
+    studio = new_studio(service, "ancient_rome")
+    first = studio.generate(0)
+    studio.approve_latest(0)
+    before = studio.view["clips"]
+    document = make_storyboard("ancient_rome")
+    extra = dict(document["scenes"][-1], id="s3", previous_scene_id="s2",
+                 action="A third step")
+    document["scenes"].append(extra)
+    document["project"]["duration_seconds"] += extra["duration_seconds"]
+    raw = to_bytes(document)
+
+    with pytest.raises(StudioError) as caught:  # a full re-upload stays refused
+        service.upload_storyboard(studio.pid, raw, "more.json")
+    assert caught.value.code == "storyboard_locked"
+
+    result = service.append_scenes(studio.pid, raw, "more.json")
+    clips = result["project"]["clips"]
+    assert len(clips) == len(before) + 1
+    assert [c["clip_id"] for c in clips[:-1]] == [c["clip_id"] for c in before]
+    assert result["appended"] == [clips[-1]["clip_id"]]
+    assert clips[-1]["scene"]["action"] == "A third step"
+    kept = clips[0]
+    assert kept["status"] == before[0]["status"] == "approved"
+    assert kept["generations"][-1]["generation_id"] == first["generations"][-1]["generation_id"]
+    assert result["project"]["storyboard"]["scene_count"] == 3
+
+    with pytest.raises(StudioError) as caught:
+        service.append_scenes(studio.pid, raw, "more.json")
+    assert caught.value.code == "nothing_to_append"

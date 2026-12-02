@@ -45,7 +45,6 @@ from app.storyboard.models import Scene, Storyboard
 from app.video.composer import (
     calculate_scene_frame_counts,
     concatenate_clips,
-    extract_first_frame,
     normalize_video_clip,
     probe_video,
 )

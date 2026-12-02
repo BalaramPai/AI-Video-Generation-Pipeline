@@ -77,7 +77,15 @@ def runway_image_request_parameters(
     prompt: str,
     aspect_ratio: str,
     quality: str = GROK_IMAGE_QUALITY,
-) -> dict[str, str | int]:
+    edit_from: str | Path | None = None,
+) -> dict[str, Any]:
+    """Request body for Grok Imagine Image 2.
+
+    With ``edit_from`` the image is sent as a reference and ``edit`` is set,
+    so the model changes that image as the prompt asks instead of drawing a
+    new one (schema: referenceImages up to 3 items with ``uri``; ``edit``
+    boolean). This is how consistent keyframes are made: same layout, same
+    labels, same style, different state."""
     if not prompt.strip():
         raise ValueError("Image prompt must not be empty.")
     prompt_length = _utf16_length(prompt)
@@ -91,13 +99,19 @@ def runway_image_request_parameters(
         raise ValueError(
             "Grok Imagine Image 2 quality must be 'low' or 'medium'."
         )
-    return {
+    payload: dict[str, Any] = {
         "model": GROK_IMAGE_MODEL,
         "promptText": prompt,
         "ratio": runway_image_ratio(aspect_ratio),
         "quality": quality,
         "outputCount": 1,
     }
+    if edit_from is not None:
+        from app.video.providers.runway import _image_data_uri
+
+        payload["referenceImages"] = [{"uri": _image_data_uri(Path(edit_from))}]
+        payload["edit"] = True
+    return payload
 
 
 class RunwayImageGenerationProvider:
@@ -151,6 +165,7 @@ class RunwayImageGenerationProvider:
         output_path: str | Path,
         aspect_ratio: str,
         metadata_path: str | Path | None = None,
+        edit_from: str | Path | None = None,
     ) -> dict[str, object]:
         output = Path(output_path)
         if output.exists():
@@ -162,8 +177,19 @@ class RunwayImageGenerationProvider:
             prompt,
             aspect_ratio,
             self._quality,
+            edit_from=edit_from,
         )
         request_parameters = dict(payload)
+        if edit_from is not None:
+            # Record which image was edited, not the multi-megabyte data URI.
+            import hashlib
+
+            request_parameters["referenceImages"] = [
+                {
+                    "path": str(edit_from),
+                    "sha256": hashlib.sha256(Path(edit_from).read_bytes()).hexdigest(),
+                }
+            ]
         metadata: dict[str, object] = {
             "provider": self.name,
             "model": self._model,

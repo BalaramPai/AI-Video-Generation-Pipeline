@@ -56,3 +56,31 @@ def test_generations_carry_quality_and_continuity_report(service):
     assert "first_frame_similarity" in gen["quality"]["metrics"]
     report = service.continuity_report(studio.pid)
     assert report["junctions"][0]["status"] == "pending"
+
+
+def test_motion_in_one_region_of_a_still_frame_is_not_called_static(tmp_path):
+    # A locked-off diagram where only one small area changes (a tank filling).
+    video = tmp_path / "local.mp4"
+    subprocess.run([get_ffmpeg(), "-v", "error", "-y",
+                    "-f", "lavfi", "-i", "color=c=gray:s=320x180:d=3:r=24",
+                    "-f", "lavfi", "-i", "color=c=brown:s=60x150:d=3:r=24",
+                    "-filter_complex", "[0][1]overlay=x=40:y='180-t*45':shortest=1",
+                    "-pix_fmt", "yuv420p", str(video)], check=True)
+    report = analyse_clip(video)
+    assert "nearly_static" not in {f["code"] for f in report["findings"]}
+    assert report["metrics"]["busiest_region_motion"] >= 1.5
+
+
+def test_slow_change_is_not_called_static(tmp_path):
+    # A layer fading in over the whole clip: tiny frame-to-frame motion,
+    # clear change from start to end.
+    video = tmp_path / "slow.mp4"
+    subprocess.run([get_ffmpeg(), "-v", "error", "-y",
+                    "-f", "lavfi", "-i", "color=c=gray:s=320x180:d=6:r=24",
+                    "-f", "lavfi", "-i", "color=c=yellow:s=200x40:d=6:r=24",
+                    "-filter_complex",
+                    "[1]format=rgba,fade=t=in:st=0:d=6:alpha=1[l];[0][l]overlay=x=60:y=20:shortest=1",
+                    "-pix_fmt", "yuv420p", str(video)], check=True)
+    report = analyse_clip(video)
+    assert report["metrics"]["net_region_change"] >= 6
+    assert "nearly_static" not in {f["code"] for f in report["findings"]}

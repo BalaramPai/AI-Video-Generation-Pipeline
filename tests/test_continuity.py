@@ -6,14 +6,12 @@ from pathlib import Path
 from app.video.continuity import build_continuity_reference
 
 
-def test_build_continuity_reference():
-
-    frames = sorted(
-        str(path)
-        for path in Path(
-            "outputs/scene_001_end_frames"
-        ).glob("frame_*.png")
-    )
+def test_build_continuity_reference(tmp_path):
+    frames = []
+    for index in range(5):
+        frame = tmp_path / f"frame_{index:03d}.png"
+        Image.new("RGB", (64, 36), (index * 20, 60, 120)).save(frame)
+        frames.append(str(frame))
 
     reference_frames = build_continuity_reference(frames)
 

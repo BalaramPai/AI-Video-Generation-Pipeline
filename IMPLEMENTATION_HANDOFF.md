@@ -177,8 +177,9 @@ refactor to thread the model through `create_backend_registry` /
     next-action clip (stuck "Analysing…").
   - Samples: scene start states rewritten per scene; AI-video variant uses
     the clip texts proven in the run and a photorealistic style.
-  - Helper scripts used during the run: scripts/fix_clip2_settling.ps1,
-    scripts/fix_clip3_aeration.ps1 (project-specific; safe to delete).
+  - Helper scripts used during the run (fix_clip2_settling.ps1,
+    fix_clip3_aeration.ps1) were removed in session 5; they are in git
+    history (commit ee30fbf).
   Still open: editable video prompt in UI; per-clip Runway model; optional
   crossfades; per-clip first-frame mode (reference vs previous clip).
 * Session 2 — reference prompt quality:
@@ -374,3 +375,243 @@ python -m app.main studio            # real providers; paid calls ask first
 * Mock E2E: every clip received both of its keyframes, the chain is
   continuous, and the compile passes. Real Kling keyframe generation is
   still unproven.
+
+
+## 9. Session 5 (2026-11-26): cleanup, research, keyframe product
+
+### Commit
+`ee30fbf Usage_1_check` on `feature/genre-aware-prompt-engine` (not pushed):
+the state before this session's cleanup. Committed from the Linux bridge
+with `core.autocrlf=input`, because the repo stores LF and the Windows
+working copy has CRLF. Everything below is uncommitted.
+
+### Cleanup (nothing in use removed)
+* Repo: builder_search.txt, builder_structure.txt, solar_plan_output.txt,
+  solar_storyboard.txt (debug dumps); three storyboards/*.preflight-backup*;
+  scripts/fix_clip2_settling.ps1, fix_clip3_aeration.ps1,
+  generate_initial_image.py (hard-coded lunar demo, duplicated by
+  `--generate-initial-image-only`); the superseded grease single-image
+  sample; empty app/audio/ package; __pycache__, .pytest_cache;
+  _backup_session4/ and Claude outputs/ (scratch).
+* outputs/ (with the user's approval, "debug leftovers only"): Blender
+  smoke and probe folders, 11 old CLI run_* folders, scene_* working files,
+  test videos, transfers, mock studios, screenshots. **Kept**: outputs/studio
+  (projects), 17 final_video_*.mp4, wastewater_approved_refs,
+  asset_registry.json (live), workflows/ and first_production/ (CLI records).
+* Four tests that read old files from outputs/ (test_continuity,
+  test_final_video, test_scene2_video, test_video_pipeline) now build their
+  own inputs in tmp_path and pass anywhere.
+
+### Read-through (static analysis of all 45k lines plus targeted reading)
+* No syntax errors or undefined names. Five unused imports were removed.
+  Sixteen B023 loop-closure warnings are false positives (the closures run
+  synchronously in the same iteration). The F821 `StudioHandler` is a string
+  annotation for a class defined inside the server function.
+* No orphan modules except the empty app/audio (removed).
+  blender_scene_builder.py runs inside Blender. blender_smoke.py is a
+  documented, tested legacy tool, so it was kept.
+* Known subject-specific code, left as is: `image_generator.py`
+  special-cases storyboards whose props are named Sun, Moon and Earth (tests
+  rely on it), and `app/video/demos/wastewater_separator.py` is the legacy
+  Blender demo.
+
+### Research → design
+* Modern video models are latent diffusion transformers: video is
+  compressed to a latent, cut into spacetime patches and denoised with text,
+  image and keyframe conditioning; Veo 3 also denoises audio jointly.
+* The polished "Instagram" AI videos use a two-step workflow:
+  1. An image editor (Nano Banana and similar) makes consistent start and
+     end keyframes.
+  2. A start-and-end-frame video model (Kling and similar) animates
+     between them.
+* Runway now hosts 74 models, including Veo 3.1 and 3.1 Fast (first and last
+  keyframes, 4/6/8 s, audio on by default) and many image editors. Grok
+  Imagine Image 2 has `edit: true` plus `referenceImages` (up to 3), ratio
+  1280:720.
+
+### Built (all generic, mock-tested)
+* **Edit-based end keyframes**:
+  * `runway_image_provider.generate_image(edit_from=)` sends the base image
+    as `referenceImages` with `edit: true`. Metadata records the path and
+    sha256, never the data.
+  * `image_generator.generate_scene_image(edit_from=)` uses Grok edit mode,
+    or Stable Diffusion img2img.
+  * `references.py`:
+    * `edit_base()` and `edit_instruction()`: an end_state slot whose clip
+      has an approved first frame is generated as a positive edit of it,
+      with no "Avoid" list.
+    * The version records `settings.edit_from`, and the run checks that the
+      base sha256 hasn't changed.
+    * The mock writes a tinted copy (`write_mock_edit`).
+* **End keyframe for every clip whose state changes**: `_needs_end_state`
+  no longer requires 6 s or more.
+* **Chaining**: `ReferenceManager.use_previous_end_frame()` and
+  `POST …/references/{slot}/use-previous-end-frame` copy the previous
+  clip's approved end keyframe as a new first-frame version (source
+  "chained"), which the user then approves. The view exposes `can_chain` and
+  `edits_first_frame`.
+* **Automatic model choice with keyframes**: `recommend_model()` picks a
+  model that accepts a last frame when both keyframes are approved. It uses
+  the default if that model can; otherwise proven models first, then the
+  cheapest known price. The reason is given in words. It never changes a
+  manual selection.
+* **Veo 3.1 / 3.1 Fast** are in the registry as `opt_in` (shown only when
+  named in RUNWAY_ENABLED_MODELS), with `audio_switch` set (sent silent).
+* **UI**:
+  * Visual development: "Generate from first frame", "Use previous clip's
+    end keyframe", the "Edited from" fact, and a "feeds last frame" chip.
+  * Notes explain the keyframe workflow.
+* **README**: opens with the studio quick start and workflow; the CLI
+  pipeline follows as "advanced". `.env.example` documents the studio
+  settings.
+
+### Tests
+* Full suite before the features (after cleanup): 540 passed, 2 failed.
+  Both failures are container-only: a WinGet path test that fakes Windows,
+  and a tokenizer-stub count of 76 vs 75.
+* New tests:
+  * test_references: edit keyframe, chain, keyframe recommendation.
+  * test_runway_models: Veo opt-in and contract.
+  * test_runway_image_provider: edit payload.
+  * One new Node UI test (29 in total).
+
+### Not done / next
+1. Real runs, which need approval for credits:
+   * a Grok edit keyframe (about $0.04);
+   * a Kling first-to-last clip (about 54 credits for 6 s).
+2. More image editors (Nano Banana 2, Seedream) as selectable keyframe
+   providers. Their schemas are verified above (referenceImages up to 14 or
+   10), but they're not wired yet.
+3. Grok Imagine Video 1.5 reference images and Kling 4.0 multi-shot prompts
+   aren't used yet.
+
+### Resume
+```powershell
+cd D:\IOOLabs\Ai_dev\ai-video-pipeline
+.\.venv\Scripts\Activate.ps1
+pytest -q
+node --test app\studio\web\tests\ui.test.mjs
+python -m app.main studio --mock-providers --home outputs\studio_dev
+```
+
+## 10. Session 5b (2026-11-26): real grease-interceptor run, fixes, ending clips
+
+### Real run ("Grease interceptor v2", proj_fcddbb2372, Kling 3.0 Standard)
+* Clips 1–6 were generated for real and approved: clip 1 v1, clip 2 v4,
+  clip 3 v3, clip 4 v2, clip 5 v1 and clip 6 v1. Kling first+last-keyframe
+  generation is now marked "proven" in `runway_models.py` (54 credits for a
+  silent 6 s clip).
+* Clip 3 v2 failed with an uncertain submission
+  (`…/gen_3345f60967/…/scene_001.runway-task.json`). Check the Runway task
+  history around 22:22 IST on 2026-11-25 for a charge.
+
+### What the runs taught (applied)
+* Change one thing per clip. A large change between keyframes made Kling
+  drain and refill the tank.
+* Speckled textures read as sand, and "droplets" turned into pebbles: say
+  "oil film". The model amplifies diagram artifacts such as blue lines and
+  yellow residue, so remove them from the keyframes.
+* Name exactly where a flow starts, and show it in the first frame. A
+  stream that has just started (`--first-frame 2=…clip2_first_transfer_starts.png`)
+  fixed the "wrong tee" problem.
+* Subject continuity anchors are no longer added to video prompts: they
+  re-described the end state and made oil appear early (`director.py`).
+* `quality.py` gained `busiest_region_motion` (6×8 grid) and
+  `net_region_change`. "Nearly static" now needs all three metrics below
+  threshold, so a local change in a still diagram is no longer flagged.
+
+### Final check of the 6 approved clips
+Only the intended regions change (other tanks 1.1–1.4; structure and labels
+0.5–1.0). Start and end frames are within 1.9–2.6 of the keyframes, and the
+junctions within 1.0–1.4. Two steps of the brief were not shown: the skimmer
+moving oil into the oil box, and water leaving the outlet. Those two get
+their own clips (below).
+
+### Ending clips 7 and 8 (built, not generated)
+* `storyboards/samples/grease_interceptor_keyframes.json` has scene_007
+  (skimmer → oil collection box) and scene_008 (clean water out of the outlet
+  tee). Scenes 1–6 are unchanged.
+* New keyframes are `grease_keyframes/k7_oil_skimmed.png` (thinner FOG layer,
+  oil in the box) and `k8_clean_water_outflow.png` (k7 plus an outflow
+  stream; the drawn outflow arrow is removed). Each differs from the
+  previous keyframe only in that region.
+* `StudioService.append_scenes()` adds the storyboard's scenes that a
+  project lacks as new clips at the end. Existing clips, generations and
+  approvals are untouched, the previous original storyboard is kept as
+  `original.superseded-*.json`, and nothing is saved if the result is
+  inconsistent.
+* `scripts/update_keyframe_project.py --append [--model ID]` uses it. It
+  skips the optional subject slots of the new clips. Tested end to end on a
+  copy, and with `test_append_scenes_keeps_generated_clips_and_adds_new_ones`.
+* Known pre-existing failure, also at commit ee30fbf:
+  `tests/test_genre_strategies.py::test_interaction_context_resolves_handover_and_stationary_participant`
+  (SD prompt is 76 tokens against a limit of 75 with the container's
+  tokenizer stub).
+
+## 11. Session 5c (2026-12-02): grease interceptor v3 story
+
+### Review of the 8-clip final video (comp_1ca9b96621)
+* Tank 1 stayed full the whole time. The brief wants it to drain into
+  tank 2.
+* The FOG layer ended at the second transfer tee, leaving a gap between the
+  pipe and the wall.
+* The skimmer belt and the screw pump never moved, and the FOG layer never
+  left. Kling deprioritises small secondary mechanisms.
+* Tank 3 filled with clean water while tank 2 was still oily, and the fill
+  started from the curved arrow drawn near the outlet, not from the tee.
+* The "Clean Water" label appeared on an empty tank. Labels drawn on
+  liquids get animated, so they are removed from the keyframes.
+
+### v3 plan (same project; clip 1 is unchanged and stays approved)
+1. The inlet fills tank 1 (existing approved clip).
+2. Tank 1 drains through the first transfer tee into tank 2. The first frame
+   shows the stream starting (`grease_keyframes_extra/clip2_first_transfer_starts.png`).
+3. Sludge sinks into the V-bottom and hopper while oil rises into a FOG
+   layer across the full width.
+4. The screw pump turns and draws the sludge out. The hopper empties, sludge
+   is visible in the screw, and the water turns greenish brown.
+5. The skimmer belt carries the oil, as a yellow coating, into the oil box.
+   The FOG layer disappears and the water turns blue-green.
+6. Clean water fills tank 3 from the second transfer tee. The first frame
+   shows the stream starting (`grease_keyframes_extra/clip6_first_transfer_starts.png`).
+7. Clean water flows out of the outlet tee.
+8. Tank 1 refills from the inlet while the outflow continues, so all three
+   tanks end full.
+
+* Files:
+  * `storyboards/samples/grease_interceptor_v3.json`: scene_001 is
+    identical to the earlier storyboard. Actions avoid ";" because the
+    director turns it into "Then …", which would sequence events that
+    should happen together.
+  * `storyboards/samples/grease_keyframes_v3/` holds k0–k8. k0 and k1 are
+    byte copies of the approved ones.
+* Model choice: Kling 3.0 Standard for the fluid clips (proven, faithful to
+  keyframes). Veo 3.1 Fast for clips 4 and 5, where the mechanism itself
+  is the subject; reviews report stronger prompt adherence on complex
+  scenes. It is opt-in through `RUNWAY_ENABLED_MODELS` in `.env` and not
+  yet proven here, so if it fails, retry those two clips on Kling.
+* `scripts/update_keyframe_project.py` gained `--clip-model N=MODEL`.
+* Generation gate (`views.generation_gate`, `rules.js generateState`): a clip
+  with its own approved first-frame image can now be generated before the
+  earlier clips are approved, because it does not use their output. Clips
+  without one still wait for the previous clip, whose last frame they use.
+  Compiling still needs every clip approved. Tests:
+  `test_clip_with_its_own_first_frame_can_generate_before_earlier_clips`,
+  plus a UI test.
+* Veo 3.1 Fast, first run here (2026-12-02, clips 4 and 5, 60 credits each):
+  both clips start and end on the keyframes (0.998), but in between Veo
+  invented objects in the technical diagram. In clip 4 it drew a second pump
+  with a motor and a large screw inside tanks 2 and 3. In clip 5 it added
+  black arrows and text on the belt, and the oil sank through the water.
+  Both were rejected. For locked technical cutaways, Kling 3.0 is the right
+  model: it stays faithful to the keyframes, and the keyframes now carry
+  the mechanical evidence (sludge in the screw, oil on the belt).
+* Review of v3 (all on Kling, 2026-12-02):
+  * Clips 1, 3, 4, 5, 7 and 8 follow the script: in clip 4 the sludge drains
+    into the hopper and on into the screw; in clip 5 the oil climbs the belt,
+    fills the box and the layer thins away. Junction jumps are 1.1–1.7.
+  * Clip 2 drained tank 1 (0–2.5 s) before tank 2 filled (3–6 s).
+  * In clip 6 the transfer stream stopped at 4.5 s while tank 3 was still
+    filling.
+  * Both actions were rewritten as single sentences, because the director
+    turns a second sentence into "Then …".

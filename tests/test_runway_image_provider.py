@@ -407,3 +407,35 @@ def test_generate_scene_image_keeps_stable_diffusion_fallback(
         aspect_ratio="16:9",
     )
     assert output_path.is_file()
+
+
+def test_grok_edit_sends_the_base_image_and_edit_flag(tmp_path):
+    base = tmp_path / "first.png"
+    base.write_bytes(_png_bytes())
+    sent = {}
+
+    def handle(request):
+        if request.method == "POST":
+            sent.update(json.loads(request.content))
+            return httpx.Response(200, json={"id": "edit-task", "estimatedCost": {"credits": 4}})
+        if request.url.path == "/v1/tasks/edit-task":
+            return httpx.Response(200, json={
+                "id": "edit-task", "status": "SUCCEEDED", "cost": {"credits": 4},
+                "output": ["https://cdn.runwayml.com/edit.png"]})
+        return httpx.Response(200, content=_png_bytes())
+
+    metadata = tmp_path / "meta.json"
+    with httpx.Client(transport=httpx.MockTransport(handle)) as client:
+        _provider(client).generate_image(
+            prompt="Edit this exact image so that it shows: the tank is empty.",
+            output_path=tmp_path / "end.png",
+            aspect_ratio="16:9",
+            metadata_path=metadata,
+            edit_from=base,
+        )
+    assert sent["edit"] is True
+    assert sent["referenceImages"][0]["uri"].startswith("data:image/png;base64,")
+    assert sent["ratio"] == "1280:720"
+    recorded = json.loads(metadata.read_text())["request_parameters"]
+    assert "data:" not in json.dumps(recorded)  # no image bytes in metadata
+    assert recorded["referenceImages"][0]["sha256"]

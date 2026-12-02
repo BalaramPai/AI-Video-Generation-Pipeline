@@ -59,7 +59,9 @@ def test_prepare_plans_slots_without_generating(service):
     view = result["references"]
     roles = [s["role"] for s in view["slots"]]
     assert roles.count("first_frame") == 3
-    assert roles.count("end_state") == 1  # only the 7 s clip with a state change
+    # every clip whose ending state differs from its start gets an end keyframe
+    assert roles.count("end_state") == 3
+    assert all(not s["required"] for s in view["slots"] if s["role"] == "end_state")
     subjects = {s["subject_type"]: s for s in view["slots"] if s["role"] == "subject"}
     assert set(subjects) == {"location", "prop"}  # both used by all three clips
     assert all(len(s["related_clip_ids"]) == 3 for s in subjects.values())
@@ -524,3 +526,93 @@ def test_end_frame_is_sent_only_to_models_that_accept_it(service):
 
     service.update_clip(studio.pid, cid, {"settings": {"use_end_frame": False}})
     assert service.clip_options(studio.pid, cid)["end_frame"]["used"] is False
+
+
+
+def _approve_latest(service, studio, role, clip_index=0):
+    view = service.references.view(studio.pid)
+    cid = service.get_project(studio.pid)["clips"][clip_index]["clip_id"]
+    target = next(s for s in view["slots"] if s["role"] == role and s["clip_id"] == cid)
+    version = [v for v in target["versions"] if v["status"] == "completed"][-1]
+    service.references.approve(studio.pid, target["slot_id"], version["version_id"])
+    return target
+
+
+def test_end_keyframe_is_an_edit_of_the_approved_first_frame(service):
+    studio = new_studio(service, "bakery")
+    service.references.prepare(studio.pid)
+    end = slot(studio, "end_state")
+    assert end["edits_first_frame"] is False  # nothing to edit yet
+    first = slot(studio, "first_frame")
+    service.references.generate(studio.pid, [first["slot_id"]])
+    wait_idle(service, studio.pid)
+    _approve_latest(service, studio, "first_frame")
+
+    end = slot(studio, "end_state")
+    assert end["edits_first_frame"] is True
+    assert end["compiled_prompt"]["text"].startswith("Edit this exact image so that it shows:")
+    assert "Avoid" not in end["compiled_prompt"]["text"]
+    service.references.generate(studio.pid, [end["slot_id"]])
+    wait_idle(service, studio.pid)
+    version = slot(studio, "end_state")["versions"][-1]
+    assert version["status"] == "completed"
+    assert version["settings"]["edit_from"]["sha256"]
+    # the mock edit keeps the base layout: same size as the first frame
+    project = service.store.load(studio.pid)
+    from PIL import Image
+    first_img = project.clips[0].reference_image
+    end_path = service.store.resolve(studio.pid, next(
+        v.path for s in project.reference_slots for v in s.versions
+        if v.version_id == version["version_id"]))
+    with Image.open(end_path) as image:
+        assert image.size == (first_img.width, first_img.height)
+
+
+def test_next_clip_can_start_from_the_previous_end_keyframe(service):
+    studio = new_studio(service, "bakery")
+    service.references.prepare(studio.pid)
+    first = slot(studio, "first_frame")
+    service.references.generate(studio.pid, [first["slot_id"]])
+    wait_idle(service, studio.pid)
+    _approve_latest(service, studio, "first_frame")
+    end = slot(studio, "end_state")
+    service.references.generate(studio.pid, [end["slot_id"]])
+    wait_idle(service, studio.pid)
+    _approve_latest(service, studio, "end_state")
+
+    clips = service.get_project(studio.pid)["clips"]
+    view = service.references.view(studio.pid)
+    second_first = next(
+        s for s in view["slots"]
+        if s["role"] == "first_frame" and s["clip_id"] == clips[1]["clip_id"]
+    )
+    assert second_first["can_chain"] is True
+    service.references.use_previous_end_frame(studio.pid, second_first["slot_id"])
+    chained = next(s for s in service.references.view(studio.pid)["slots"]
+                   if s["slot_id"] == second_first["slot_id"])["versions"][-1]
+    assert chained["source"] == "chained" and chained["status"] == "completed"
+    project = service.store.load(studio.pid)
+    assert chained["sha256"] == project.clips[0].end_frame_image.sha256
+    with pytest.raises(StudioError):  # the first clip has nothing before it
+        service.references.use_previous_end_frame(studio.pid, first["slot_id"])
+
+
+def test_automatic_picks_a_keyframe_model_once_both_keyframes_are_approved(service):
+    studio = new_studio(service, "bakery")
+    cid = service.get_project(studio.pid)["clips"][0]["clip_id"]
+    before = service.clip_options(studio.pid, cid)["recommendation"]
+    service.references.prepare(studio.pid)
+    for role in ("first_frame", "end_state"):
+        target = slot(studio, role)
+        service.references.generate(studio.pid, [target["slot_id"]])
+        wait_idle(service, studio.pid)
+        _approve_latest(service, studio, role)
+    options = service.clip_options(studio.pid, cid)
+    rec = options["options"][0] if False else options["recommendation"]
+    runway = next(o for o in options["options"] if o["id"] == "runway")
+    chosen = runway["model_recommendation"]
+    from app.video.providers.runway_models import get_model
+    assert get_model(chosen["model_id"]).accepts_last_frame
+    assert "keyframes" in chosen["reason"]
+    assert options["end_frame"]["used"] is True
+    assert before is not None

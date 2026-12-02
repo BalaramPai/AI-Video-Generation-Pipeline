@@ -18,9 +18,7 @@ from app.video.model_context import use_runway_model
 from app.video.providers.runway_models import enabled_models, get_model
 from app.video.planning import (
     _structured_blender_requirements,
-    plan_scene,
 )
-from app.video.backends import create_backend_registry
 from app.video.scene_spec import compile_scene
 
 
@@ -175,6 +173,43 @@ def recommend_model(project: Project, clip: Clip) -> dict[str, Any]:
     models = enabled_models(config.RUNWAY_MODEL)
     ordered = sorted(models, key=lambda m: (m.status != "proven",))
     default = next((m for m in models if m.model_id == config.RUNWAY_MODEL), None)
+    if clip.end_frame_image is not None and clip.settings.get("use_end_frame") is not False:
+        # Both keyframes are approved: only a model that takes a last frame
+        # can land on the end keyframe. Prefer the default if it can, then
+        # the cheapest known price, proven before spec-verified.
+        keyframe = [
+            m for m in models
+            if m.accepts_last_frame and not _model_fit(m, duration, aspect)
+        ]
+        if keyframe:
+            if default is not None and default in keyframe:
+                pick = default
+            else:
+                pick = sorted(
+                    keyframe,
+                    key=lambda m: (
+                        m.status != "proven",
+                        m.cost_credits_per_second is None,
+                        m.cost_credits_per_second or 0,
+                    ),
+                )[0]
+            price = (
+                f" (about {pick.cost_credits_per_second:g} credits/s)"
+                if pick.cost_credits_per_second
+                else ""
+            )
+            return {
+                "model_id": pick.model_id,
+                "reason": f"This clip has approved start and end keyframes, so it "
+                f"needs a model that animates between two frames. {pick.label}"
+                f"{price} does; "
+                + (
+                    f"{default.label} (your default) cannot use an end frame."
+                    if default is not None and not default.accepts_last_frame
+                    else "it is the best-value keyframe model enabled."
+                ),
+                "keyframes": True,
+            }
     if default is not None and not _model_fit(default, duration, aspect):
         return {
             "model_id": default.model_id,

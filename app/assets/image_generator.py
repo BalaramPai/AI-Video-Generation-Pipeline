@@ -967,7 +967,11 @@ def generate_scene_image(
     aspect_ratio: str = "16:9",
     metadata_path: str | Path | None = None,
     provider_name: str | None = None,
+    edit_from: str | Path | None = None,
 ) -> str:
+    """Generate one image. With ``edit_from`` the provider edits that image
+    (Grok: reference + edit mode; Stable Diffusion: img2img) instead of
+    drawing a new one, which keeps keyframes consistent."""
 
     output = Path(output_path)
     selected_provider = (
@@ -996,11 +1000,20 @@ def generate_scene_image(
             output_path=output,
             aspect_ratio=aspect_ratio,
             metadata_path=metadata_path,
+            edit_from=edit_from,
         )
         return str(output)
     if selected_provider != "stable_diffusion":
         raise ValueError(
             f"Unsupported scene image provider {selected_provider!r}."
+        )
+    if edit_from is not None:
+        return generate_scene_image_from_reference(
+            prompt,
+            str(edit_from),
+            str(output),
+            aspect_ratio=aspect_ratio,
+            negative_prompt=negative_prompt,
         )
 
     effective_negative_prompt = negative_prompt or IMAGE_NEGATIVE_PROMPT

@@ -63,6 +63,20 @@ def write_mock_image(
     return path
 
 
+def write_mock_edit(base: Path, path: Path, label: str) -> Path:
+    """Mock of an image edit: the base image, tinted and labelled, so a mock
+    keyframe chain keeps the same layout like a real edit would."""
+    with Image.open(base) as source:
+        image = source.convert("RGB")
+    overlay = Image.new("RGB", image.size, _color_for(label))
+    image = Image.blend(image, overlay, 0.25)
+    draw = ImageDraw.Draw(image)
+    draw.text((12, 12), f"MOCK EDIT — {label}", fill="white")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    image.save(path)
+    return path
+
+
 def _wrap(text: str, width: int) -> list[str]:
     words, lines, current = text.split(), [], ""
     for word in words:
