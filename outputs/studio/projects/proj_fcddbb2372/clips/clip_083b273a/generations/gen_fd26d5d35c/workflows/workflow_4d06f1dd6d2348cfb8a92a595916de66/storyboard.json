@@ -1,0 +1,92 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "brushed steel",
+      "murky brown wastewater",
+      "yellow FOG layer",
+      "dark-brown sludge",
+      "cleaner blue-green water",
+      "bright clear light-blue clean water",
+      "blue arrows"
+    ],
+    "scene_planning": {
+      "scene_004": {
+        "video_prompt": "The locked-off camera remains perfectly still as the sludge drain screw pump under the hopper starts: its spiral screw turns steadily inside the open casing and pulls the dark brown sludge down out of the second compartment's sloped bottom and out of the hopper, carrying it along the turning screw toward the blue motor, until the hopper is empty, while the water in the second compartment becomes a little less murky, from brown to greenish brown, and the yellow layer on top stays. By the end of the shot, the hopper and the second compartment's bottom are free of sludge, sludge fills the turning screw, the second compartment's water is greenish brown under the yellow layer. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "last_frame_image": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\references\\ref_24616266\\rv_7db78db379\\upload.png"
+      }
+    },
+    "project_id": "proj_fcddbb2372"
+  },
+  "project": {
+    "title": "How a Grease Interceptor Works (step by step)",
+    "description": "Six clips that fill the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean.",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "INTERCEPTOR",
+      "name": "Grease interceptor cutaway",
+      "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+      "lighting": "Even, soft studio lighting on a white background",
+      "visual_style": "Photorealistic 3D technical cutaway illustration",
+      "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+    }
+  ],
+  "props": [
+    {
+      "id": "COMP2",
+      "name": "Second compartment",
+      "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+      "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_004",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP2"
+      ],
+      "action": "The sludge drain screw pump under the hopper starts: its spiral screw turns steadily inside the open casing and pulls the dark brown sludge down out of the second compartment's sloped bottom and out of the hopper, carrying it along the turning screw toward the blue motor, until the hopper is empty, while the water in the second compartment becomes a little less murky, from brown to greenish brown, and the yellow layer on top stays",
+      "dialogue": null,
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: The screw pump removes the sludge.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The second compartment has a yellow FOG layer on top, lighter brown water and dark brown sludge in its sloped bottom and in the hopper; the screw pump is idle.",
+        "ending_state": "The hopper and the second compartment's bottom are free of sludge, sludge fills the turning screw, the second compartment's water is greenish brown under the yellow layer. The first and third compartments are still empty.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the screw pump removing the settled sludge.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

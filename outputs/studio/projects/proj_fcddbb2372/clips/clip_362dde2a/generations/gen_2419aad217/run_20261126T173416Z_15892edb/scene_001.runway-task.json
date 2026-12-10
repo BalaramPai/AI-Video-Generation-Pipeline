@@ -1,0 +1,8 @@
+{
+  "status": "submitted",
+  "task_id": "d022cb24-f993-43a0-89ed-b3b0697588d7",
+  "model": "kling3.0_standard",
+  "request_fingerprint": "e4e965bf11da9630105297465c00089ea77158e267a561f2e64e41ebff34959e",
+  "input_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001.runway-input.png",
+  "estimated_cost_credits": 54
+}

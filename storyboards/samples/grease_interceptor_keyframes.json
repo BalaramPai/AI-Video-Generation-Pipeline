@@ -1,0 +1,332 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "brushed steel",
+      "murky brown wastewater",
+      "yellow FOG layer",
+      "dark-brown sludge",
+      "cleaner blue-green water",
+      "bright clear light-blue clean water",
+      "blue arrows"
+    ]
+  },
+  "project": {
+    "title": "How a Grease Interceptor Works (step by step)",
+    "description": "Eight clips that run the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean, oil skimmed into the oil collection box, clean water discharged through the outlet.",
+    "duration_seconds": 48,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "INTERCEPTOR",
+      "name": "Grease interceptor cutaway",
+      "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+      "lighting": "Even, soft studio lighting on a white background",
+      "visual_style": "Photorealistic 3D technical cutaway illustration",
+      "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+    }
+  ],
+  "props": [
+    {
+      "id": "INLET_TEE",
+      "name": "Inlet tee",
+      "description": "Steel tee pipe entering the left compartment",
+      "continuity_anchor": "Steel tee on the left wall with a blue inflow arrow"
+    },
+    {
+      "id": "COMP1",
+      "name": "First compartment",
+      "description": "Left compartment holding murky brown wastewater",
+      "continuity_anchor": "The left compartment, between the inlet tee and the first partition wall"
+    },
+    {
+      "id": "TRANSFER_TEE_1",
+      "name": "First transfer tee",
+      "description": "Steel tee in the first partition wall, opening into the middle compartment",
+      "continuity_anchor": "Left steel tee with up and right arrows"
+    },
+    {
+      "id": "COMP2",
+      "name": "Second compartment",
+      "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+      "continuity_anchor": "The middle compartment, between the two partition walls, under the skimmer belt"
+    },
+    {
+      "id": "SKIMMER",
+      "name": "Skimmer belt",
+      "description": "Inclined conveyor belt above the middle compartment leading to the oil collection box",
+      "continuity_anchor": "Grey inclined belt above the FOG layer"
+    },
+    {
+      "id": "OIL_BOX",
+      "name": "Oil collection",
+      "description": "Box at the top right of the middle compartment receiving skimmed oil and grease",
+      "continuity_anchor": "Box at the upper end of the skimmer belt"
+    },
+    {
+      "id": "TRANSFER_TEE_2",
+      "name": "Second transfer tee",
+      "description": "Steel tee in the second partition wall, opening into the right compartment",
+      "continuity_anchor": "Right steel tee with up and right arrows"
+    },
+    {
+      "id": "COMP3",
+      "name": "Third compartment",
+      "description": "Right compartment holding clear light-blue clean water",
+      "continuity_anchor": "The right compartment, between the second partition wall and the outlet tee"
+    },
+    {
+      "id": "OUTLET_TEE",
+      "name": "Outlet tee",
+      "description": "Steel tee leaving the right compartment through the wall",
+      "continuity_anchor": "Steel tee on the right wall with a blue outflow arrow"
+    },
+    {
+      "id": "SLUDGE_PUMP",
+      "name": "Sludge hopper and screw pump",
+      "description": "Hopper under the middle compartment draining to a blue screw pump",
+      "continuity_anchor": "Brown hopper with a blue screw pump below the tank"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "INLET_TEE",
+        "COMP1"
+      ],
+      "action": "Liquid murky brown wastewater pours only from the inlet tee on the left, following its blue arrow, and the empty first compartment fills steadily from the bottom up with rippling liquid until it reaches the top, while the first transfer tee on the right of the compartment stays dry and still",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 1: Dirty water comes in.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "All three compartments are empty; wastewater is about to enter through the inlet tee.",
+        "ending_state": "The first compartment is full of murky brown wastewater; the second and third compartments are still empty. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the dirty water entering and filling the first compartment.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_002",
+      "previous_scene_id": "scene_001",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP1",
+        "TRANSFER_TEE_1",
+        "COMP2"
+      ],
+      "action": "The thin stream of murky brown water already falling from the side outlet of the first transfer tee, at the left wall of the second compartment, grows into a steady flow, and the second compartment fills from the bottom up with the same rippling brown liquid while the first compartment stays full",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 2: Tank 2 fills with dirty water.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The first compartment is full of murky brown wastewater and a thin stream has just started falling from the first transfer tee's side outlet into the empty second compartment; the third compartment is empty.",
+        "ending_state": "The first and second compartments are full of murky brown wastewater; the third compartment is still empty. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the dirty water transferring into the second compartment.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_003",
+      "previous_scene_id": "scene_002",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP2",
+        "SLUDGE_PUMP"
+      ],
+      "action": "In the second compartment, brown solid particles sink slowly through the still, murky brown liquid and settle on the sloped floor, building up a dark-brown sludge layer that drains into the hopper below, while the surface of the liquid stays plain brown and the edge between liquid and sludge stays dark brown",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 3: Sedimentation.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The second compartment is full of murky brown wastewater with no sludge layer yet.",
+        "ending_state": "A thick dark-brown sludge layer fills the bottom of the second compartment and the hopper below holds brown sludge. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show heavier solids settling to the bottom.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_004",
+      "previous_scene_id": "scene_003",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP2"
+      ],
+      "action": "A glossy yellow film of oil and grease spreads slowly across the surface of the second compartment and thickens downward into a smooth yellow FOG layer, while the water level stays at the top and the murky brown liquid below stays still",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: Oil and grease rise.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The second compartment has murky water above a brown sludge layer, with no oil layer yet.",
+        "ending_state": "A thick, smooth yellow FOG layer floats at the top of the second compartment, above the same murky brown liquid and the brown sludge layer. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the lighter oil and grease rising to the surface.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_005",
+      "previous_scene_id": "scene_004",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP2",
+        "SKIMMER",
+        "OIL_BOX"
+      ],
+      "action": "The skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky liquid in the middle of the compartment gradually clears to a cleaner blue-green",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: Tank 2 water clears.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The second compartment has a yellow FOG layer over murky brown liquid and the sludge layer.",
+        "ending_state": "The second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the separated water becoming clearer.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_006",
+      "previous_scene_id": "scene_005",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "TRANSFER_TEE_2",
+        "COMP3",
+        "OUTLET_TEE"
+      ],
+      "action": "The cleared liquid rises inside the second transfer tee and pours out of its side opening into the empty third compartment, which fills from the bottom up with clean bright light-blue water that then flows out through the outlet tee on the right",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 6: Clean water fills tank 3 and flows out.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The third compartment is empty.",
+        "ending_state": "The third compartment is full of clean bright light-blue water flowing out through the outlet tee. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the clarified water filling the last compartment and being discharged.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_007",
+      "previous_scene_id": "scene_006",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP2",
+        "SKIMMER",
+        "OIL_BOX"
+      ],
+      "action": "The skimmer belt above the second compartment runs steadily, lifting yellow oil and grease off the surface of the FOG layer up its incline and dropping it into the oil collection box at the belt's upper end, which fills with yellow oil, while the yellow FOG layer becomes thinner and the water below it and the other compartments stay still",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 7: The skimmer removes the oil.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "All three compartments are full; the second compartment has a thick yellow FOG layer on top and the oil collection box is empty.",
+        "ending_state": "The FOG layer in the second compartment is thinner and the oil collection box at the top of the skimmer belt holds yellow oil. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the skimmer removing the separated oil and grease into the oil collection box.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    },
+    {
+      "id": "scene_008",
+      "previous_scene_id": "scene_007",
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP3",
+        "OUTLET_TEE"
+      ],
+      "action": "Clean light-blue water starts flowing out of the open end of the outlet tee on the right wall and grows into a smooth, steady curved stream that leaves the frame on the right, while the full third compartment stays calm and every other part of the cutaway stays still",
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 8: Clean water leaves through the outlet.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The third compartment is full of clean light-blue water and nothing is coming out of the outlet tee yet.",
+        "ending_state": "A steady stream of clean light-blue water flows out of the outlet tee on the right. The other compartments stay exactly as they are."
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the treated clean water being discharged through the outlet tee.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text"
+    }
+  ]
+}

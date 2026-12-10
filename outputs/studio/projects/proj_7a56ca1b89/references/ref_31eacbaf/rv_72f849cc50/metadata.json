@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Character reference of Mohan, one person, full figure from head to shoes, front view, standing and facing the camera, plain light grey studio background. Indian man about 40 years old, broad and solidly built, medium height, medium-brown skin. the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes. short neat black hair greying at the temples, mostly covered by the helmet. yellow helmet, orange hi-vis vest over a navy shirt. glasses, moustache, yellow helmet, orange vest. eyes dark brown. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:31:14.787871+00:00",
+  "status": "completed",
+  "task_id": "f2307f87-c58e-46a3-b589-5cb6fd1f0bbc",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_72f849cc50\\image.png",
+  "completed_at_utc": "2026-12-03T06:31:46.454733+00:00"
+}

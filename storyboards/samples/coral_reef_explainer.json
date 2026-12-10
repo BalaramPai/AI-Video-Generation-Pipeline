@@ -1,0 +1,95 @@
+{
+  "video_type": "nature_documentary",
+  "project": {
+    "title": "How a coral reef wakes up",
+    "description": "A short nature explainer following a diver through a reef at dawn.",
+    "duration_seconds": 15,
+    "aspect_ratio": "16:9",
+    "visual_style": "Natural underwater documentary cinematography, soft caustic light"
+  },
+  "characters": [
+    {
+      "id": "diver",
+      "name": "Ana",
+      "role": "marine biologist",
+      "appearance": {
+        "age": 34,
+        "hair": "dark hair tied back under a hood",
+        "clothing": "black wetsuit with a teal stripe",
+        "facial_features": "calm expression behind a clear dive mask",
+        "physical_description": "athletic woman with a compact scuba rig",
+        "wardrobe_anchor": "teal stripe on the left arm"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "reef",
+      "name": "Shallow fringing reef",
+      "description": "Branching and brain corals on white sand, eight metres deep",
+      "lighting": "Low blue dawn light with shimmering caustics",
+      "visual_style": "Clear turquoise water",
+      "continuity_anchor": "large brain coral at frame centre-left"
+    }
+  ],
+  "props": [
+    {
+      "id": "slate",
+      "name": "Dive slate",
+      "description": "A white underwater writing slate with a pencil on a cord"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "reef_01",
+      "previous_scene_id": null,
+      "duration_seconds": 4,
+      "location_id": "reef",
+      "character_ids": [],
+      "prop_ids": [],
+      "action": "Light slowly brightens over the still reef",
+      "visual_description": "Wide view of the reef in blue dawn light, corals closed.",
+      "camera": {"shot_type": "Wide", "angle": "Slightly above the reef", "movement": "Slow push in"},
+      "continuity": {
+        "character_state": "No characters visible.",
+        "environment_state": "Reef in dawn light.",
+        "required_start_state": "Dim blue reef, corals closed.",
+        "ending_state": "Brighter reef, first fish appear."
+      }
+    },
+    {
+      "id": "reef_02",
+      "previous_scene_id": "reef_01",
+      "duration_seconds": 7,
+      "location_id": "reef",
+      "character_ids": ["diver"],
+      "prop_ids": ["slate"],
+      "action": "Ana glides in and records a fish count on her slate as coral polyps open",
+      "visual_description": "Ana hovers beside the brain coral writing on a slate while polyps extend.",
+      "camera": {"shot_type": "Medium", "angle": "Eye level with the diver", "movement": "Gentle tracking"},
+      "continuity": {
+        "character_state": "Ana in her wetsuit, holding the slate.",
+        "environment_state": "Reef brightening.",
+        "required_start_state": "Brighter reef, first fish appear.",
+        "ending_state": "Polyps fully open and a school of fish surrounds Ana."
+      }
+    },
+    {
+      "id": "reef_03",
+      "previous_scene_id": "reef_02",
+      "duration_seconds": 4,
+      "location_id": "reef",
+      "character_ids": ["diver"],
+      "prop_ids": ["slate"],
+      "action": "Ana turns the slate toward the camera, showing her count",
+      "visual_description": "Close shot of Ana holding up the slate, fish swirling behind her.",
+      "camera": {"shot_type": "Close-up", "angle": "Eye level", "movement": "Static"},
+      "continuity": {
+        "character_state": "Ana facing camera with the slate raised.",
+        "environment_state": "Fully awake reef.",
+        "required_start_state": "Polyps fully open and a school of fish surrounds Ana.",
+        "ending_state": "Ana holds the slate still, reef busy behind her."
+      }
+    }
+  ]
+}

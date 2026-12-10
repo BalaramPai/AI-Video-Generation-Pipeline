@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Character sheet of Security guard: one person shown once, full figure head to shoes, front view, plain light grey background. Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin. lean face with a square jaw, neat grey moustache, smile lines, kind expression. navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder. short grey hair under the cap. neat grey moustache, peaked cap, uniform with epaulettes. eyes dark brown. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:38:27.268761+00:00",
+  "status": "completed",
+  "task_id": "6a3fa3aa-8b5b-4ae2-8403-cb553c97e66a",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_65fb0059\\rv_4d7aaf82b4\\image.png",
+  "completed_at_utc": "2026-12-03T06:38:53.006515+00:00"
+}

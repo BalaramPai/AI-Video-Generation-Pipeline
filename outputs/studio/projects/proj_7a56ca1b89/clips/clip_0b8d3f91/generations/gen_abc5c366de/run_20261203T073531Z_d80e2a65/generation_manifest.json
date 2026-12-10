@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261203T073531Z_d80e2a65",
+  "created_at": "2026-12-03T07:35:35.245312+00:00",
+  "provider": "runway",
+  "model": "kling3.0_pro",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\storyboard.json",
+  "storyboard_sha256": "bf0d546075381e73ba64168936cb003518fb082f34d95c949caf054f4bacdcfb",
+  "scene_execution_plans": [
+    {
+      "scene_id": "a4_s1",
+      "genre": "multi_character_interaction",
+      "objective": "Rahul and Mohan walk along the walkway; Rahul notices a small pool of water on the floor ahead, stops and points at it while speaking, and Mohan stops beside him and nods",
+      "visual_content": "Animated scenario 4, shot 1: Rahul spots a spill on the pedestrian walkway and reports it.",
+      "object_relationships": [
+        "Liquid spill: Shiny puddle on the grey floor inside the yellow walkway lines"
+      ],
+      "object_ids": [
+        "MOHAN_SITE",
+        "RAHUL_SITE",
+        "SPILL"
+      ],
+      "character_requirements": [
+        "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "Mohan: Indian man about 40 years old, fit and of average build, medium height, medium-brown skin"
+      ],
+      "camera_requirements": {
+        "shot_type": "Medium-wide, both full figure, the puddle in the foreground",
+        "angle": "Eye level, slightly low",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands"
+      ],
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Rahul and Mohan walk along the walkway towards a small shiny puddle on the floor in the foreground.",
+        "ending_state": "Both have stopped a few steps before the puddle; Rahul points at it, Mohan nods."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); WALKWAY is Plant interior walkway (Yellow-marked pedestrian walkway down the middle, racks on both sides); SPILL is Liquid spill (Shiny puddle on the grey floor inside the yellow walkway lines)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "a4_s1",
+        "duration_seconds": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Animated scenario 4, shot 1: Rahul spots a spill on the pedestrian walkway and reports it.",
+        "narrative_action": "Rahul and Mohan walk along the walkway; Rahul notices a small pool of water on the floor ahead, stops and points at it while speaking, and Mohan stops beside him and nods",
+        "visual_constraints": [
+          "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands"
+        ],
+        "shot_intent": "Show the visitor noticing and reporting an unsafe condition.",
+        "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+        "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands",
+        "genre": "multi_character_interaction",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "environment": {
+          "entity_id": "WALKWAY",
+          "name": "Plant interior walkway",
+          "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights",
+          "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+          "lighting": "Bright even industrial LED lighting"
+        },
+        "camera": {
+          "shot_type": "Medium-wide, both full figure, the puddle in the foreground",
+          "angle": "Eye level, slightly low",
+          "movement": "Locked-off camera",
+          "lens": "35 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Bright even industrial LED lighting"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Rahul and Mohan walk along the walkway towards a small shiny puddle on the floor in the foreground.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "Both have stopped a few steps before the puddle; Rahul points at it, Mohan nods.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "WALKWAY",
+            "name": "Plant interior walkway",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights",
+              "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+              "continuity_anchor": "Yellow-marked pedestrian walkway down the middle, racks on both sides"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "RAHUL_SITE",
+            "name": "Rahul",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Visitor inside the premises",
+              "appearance": {
+                "age": 35,
+                "hair": "short black hair with soft waves, mostly covered by the helmet",
+                "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+                "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+                "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+                "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "MOHAN_SITE",
+            "name": "Mohan",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Host inside the premises",
+              "appearance": {
+                "age": 40,
+                "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+                "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+                "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+                "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+                "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SPILL",
+            "name": "Liquid spill",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "A small clear pool of water on the walkway floor",
+              "continuity_anchor": "Shiny puddle on the grey floor inside the yellow walkway lines"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "action_id": null,
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\reference\\run_20261203T073531Z_5befd0b7",
+  "asset_registry_project_id": "proj_7a56ca1b89",
+  "registered_scene_contexts": {
+    "a4_s1": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); WALKWAY is Plant interior walkway (Yellow-marked pedestrian walkway down the middle, racks on both sides); SPILL is Liquid spill (Shiny puddle on the grey floor inside the yellow walkway lines)"
+  },
+  "scenes": {
+    "a4_s1": {
+      "scene_id": "a4_s1",
+      "status": "completed",
+      "provider": "runway",
+      "model": "kling3.0_pro",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as Rahul and Mohan walk along the walkway. Then Rahul notices a small pool of water on the floor ahead, stops and points at it while speaking, and Mohan stops beside him and nods. By the end of the shot, both have stopped a few steps before the puddle; Rahul points at it, Mohan nods. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "eb0653e9fa9874abdd839e32b63e60a822e9336ec26312f5340bda5c829c21f8",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001.mp4",
+          "sha256": "aceb709d496212b100900f47e96728a069c5871f4dd4b25a1a9aad17d38bea04",
+          "provider": "runway",
+          "provider_task_id": "fc0f747a-79ad-4e28-a59b-14f48055c419",
+          "created_at_utc": "2026-12-03T07:39:43.935032+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001.mp4",
+      "active_video_sha256": "aceb709d496212b100900f47e96728a069c5871f4dd4b25a1a9aad17d38bea04",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "kling3.0_pro",
+        "promptText": "The locked-off camera remains perfectly still as Rahul and Mohan walk along the walkway. Then Rahul notices a small pool of water on the floor ahead, stops and points at it while speaking, and Mohan stops beside him and nods. By the end of the shot, both have stopped a few steps before the puddle; Rahul points at it, Mohan nods. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+        "duration": 5,
+        "ratio": "1920:1080",
+        "audio": false,
+        "promptImage": {
+          "sha256": "eb0653e9fa9874abdd839e32b63e60a822e9336ec26312f5340bda5c829c21f8",
+          "mime_type": "image/png",
+          "size_bytes": 1791730,
+          "position": "first",
+          "last_frame_sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "fc0f747a-79ad-4e28-a59b-14f48055c419",
+      "video_estimated_cost_credits": 60,
+      "video_final_cost_credits": 60,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\reference\\run_20261203T073531Z_5befd0b7",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\reference\\run_20261203T073531Z_5befd0b7\\scene_001_reference.png",
+        "sha256": "eb0653e9fa9874abdd839e32b63e60a822e9336ec26312f5340bda5c829c21f8",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1920,
+        1088
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "aceb709d496212b100900f47e96728a069c5871f4dd4b25a1a9aad17d38bea04",
+      "asset_ids": {
+        "first_frame": "asset_1009cc02a36741f683ab0db3b961c536",
+        "video": "asset_9fd59cee147b4fdd81f17dc34bbfa9b6"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\final_video.mp4",
+    "sha256": "e9571be96400db5be7ee79507e108febc2fe22d06e72a5f434f753500fd8a3a1",
+    "size_bytes": 3324146
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_ef49622065a4445eba5db5a6d3129d7b",
+        "run_id": "run_20261203T073531Z_d80e2a65",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-12-03T07:39:44.946297+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "a4_s1": {
+            "scene_id": "a4_s1",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-12-03T07:39:45.648095+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_ef49622065a4445eba5db5a6d3129d7b",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_d80e2a65e1a84a009cd49e1818ca1c0c",
+    "run_id": "run_20261203T073531Z_d80e2a65",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_0b8d3f91\\generations\\gen_abc5c366de\\run_20261203T073531Z_d80e2a65",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-12-03T07:35:31.875353Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-12-03T07:35:31.875380Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-12-03T07:35:31.875386Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-12-03T07:35:31.893140Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-03T07:35:31.899246Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-12-03T07:39:44.921800Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-12-03T07:39:45.665693Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-03T07:39:47.147340Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "a4_s1": "COMPLETED"
+    },
+    "scene_history": {
+      "a4_s1": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-12-03T07:35:35.256896Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-03T07:39:44.888636Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-12-03T07:35:31.893124Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

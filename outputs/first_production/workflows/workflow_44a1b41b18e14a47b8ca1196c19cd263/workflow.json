@@ -1,0 +1,2876 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_44a1b41b18e14a47b8ca1196c19cd263",
+  "run_id": "run_20261117T050028Z_44a1b41b",
+  "status": "FAILED",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\workflows\\workflow_44a1b41b18e14a47b8ca1196c19cd263\\storyboard.json",
+  "storyboard_sha256": "d66a2441bb539afe935c60254ad94ef2d4dd468a00a35f2af5871f46b8efe0e7",
+  "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production",
+  "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b",
+  "state_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\workflows\\workflow_44a1b41b18e14a47b8ca1196c19cd263\\workflow.json",
+  "plan": {
+    "created_at": "2026-11-17T05:00:30.286347Z",
+    "storyboard_sha256": "d66a2441bb539afe935c60254ad94ef2d4dd468a00a35f2af5871f46b8efe0e7",
+    "storyboard_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\storyboards\\wastewater_treatment_machine_animation_final.json",
+    "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b",
+    "video_provider": "runway",
+    "image_provider": "stable_diffusion",
+    "backend_catalog": [
+      {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "features": [
+          "animation.keyframes",
+          "geometry.3d",
+          "geometry.deterministic",
+          "geometry.precise",
+          "render.alpha_video",
+          "render.animation",
+          "render.still",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4",
+          ".mkv",
+          ".mov"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "ffmpeg",
+        "backend_type": "video",
+        "features": [
+          "media.local_input",
+          "reference.first_frame",
+          "video.alpha_composite",
+          "video.image_to_video",
+          "video.local_fallback",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:blender",
+        "backend_type": "image",
+        "features": [
+          "geometry.3d",
+          "geometry.deterministic",
+          "image.render",
+          "render.still"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png",
+          ".jpg",
+          ".jpeg"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:grok",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:stable_diffusion",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.reference_conditioning",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "features": [
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 15,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "veo",
+        "backend_type": "video",
+        "features": [
+          "reference.first_frame",
+          "reference.last_frame",
+          "reference.multiple_images",
+          "video.extension",
+          "video.image_to_video",
+          "video.render",
+          "video.text_to_video"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 148,
+        "maximum_reference_images": 3,
+        "maximum_resolution": null
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene_001",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": null,
+            "input": null,
+            "image_mode": null
+          },
+          "asset_dependencies": [
+            "separator_tank",
+            "sludge_drain_screw_pump"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank",
+          "sludge_drain_screw_pump"
+        ],
+        "dependencies": [],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval",
+          "Initial-frame human approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_001",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet.",
+          "narrative_action": "Establish the empty three-chamber separator.",
+          "visual_constraints": [
+            "Keep all chambers and floors dry; all equipment fixed.",
+            "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry.",
+            "No water, wastewater, oil, FOG, grease, sludge, sediment, suspended solids, grit, foam, wetness, splashes or liquid residue."
+          ],
+          "shot_intent": "Establish exact machine geometry and skimmer location.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [],
+          "entry_state": {
+            "summary": "All chambers empty and dry; separator stopped; outlet dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "All chambers stay empty and dry; outlet dry; separator stopped.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "separator_tank",
+              "name": "Separator tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+                "continuity_anchor": "Geometry remains fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "sludge_drain_screw_pump",
+              "name": "Sludge drain assembly",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Lower sludge hopper and screw pump below the tank.",
+                "continuity_anchor": "Fixed and inactive throughout."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_not_recognized",
+              "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+              "action_id": null,
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "scene_id": "scene_001",
+            "action_id": null,
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_002",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 3,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_001",
+            "input": "scene_001",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "inlet_tee"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "inlet_tee"
+        ],
+        "dependencies": [
+          "scene_001"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_002.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_002_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 3.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Murky olive-brown wastewater with grit enters chamber one.",
+          "narrative_action": "Dirty wastewater begins entering downward through the left inlet into chamber one.",
+          "visual_constraints": [
+            "Dirty water enters only through the left inlet into chamber one.",
+            "No clean blue influent; chambers two and three remain empty; outlet remains dry."
+          ],
+          "shot_intent": "Make the incoming wastewater unmistakably contaminated.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No clean blue influent; chambers two and three remain empty; outlet remains dry.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_001"
+          ],
+          "entry_state": {
+            "summary": "All chambers stay empty and dry; outlet dry; separator stopped.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Dirty influent enters chamber one; chambers two and three stay empty and dry; outlet dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "inlet_tee",
+              "name": "Inlet tee",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Fixed left inlet with downward discharge into chamber one.",
+                "continuity_anchor": "Fixed at left."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_not_recognized",
+              "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+              "action_id": null,
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "scene_id": "scene_002",
+            "action_id": null,
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_003",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_002",
+            "input": "scene_002",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "separator_tank"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_002"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_003.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_003_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_003",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Murky wastewater rises in chamber one toward tee one.",
+          "narrative_action": "Chamber one fills toward tee one.",
+          "visual_constraints": [
+            "Only chamber one fills to tee one; chambers two, three and outlet stay dry.",
+            "No liquid in chambers two or three, belt, skimmer, receiver, upper channels or outlet; no flow through tee two; no FOG separation or sludge settling; no text, labels, arrows, captions or annotations."
+          ],
+          "shot_intent": "Show staged filling of the first chamber before any transfer.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No liquid in chambers two or three, belt, skimmer, receiver, upper channels or outlet; no flow through tee two; no FOG separation or sludge settling; no text, labels, arrows, captions or annotations.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_002"
+          ],
+          "entry_state": {
+            "summary": "Dirty influent enters chamber one; chambers two and three stay empty and dry; outlet dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Chamber one reaches tee one; chambers two and three stay dry; outlet dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "separator_tank",
+              "name": "Separator tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+                "continuity_anchor": "Geometry remains fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_003.action-1",
+              "operation": "fill",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+              "action_id": "scene_003.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_003.action-1",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+            "scene_id": "scene_003",
+            "action_id": "scene_003.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_003",
+            "action_id": "scene_003.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_004",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_003",
+            "input": "scene_003",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "first_transfer_tee"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "first_transfer_tee"
+        ],
+        "dependencies": [
+          "scene_003"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_004.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_004_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_004",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Murky wastewater passes only through submerged tee one into chamber two; chamber three and outlet remain dry.",
+          "narrative_action": "Dirty wastewater transfers through submerged tee one into chamber two.",
+          "visual_constraints": [
+            "Flow only through tee one, not the wall; keep tee two, chamber three and outlet dry.",
+            "No reverse flow or wall penetration; no flow through tee two or outlet; chamber three stays dry."
+          ],
+          "shot_intent": "Make the first transfer path unmistakable.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No reverse flow or wall penetration; no flow through tee two or outlet; chamber three stays dry.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_003"
+          ],
+          "entry_state": {
+            "summary": "Chamber one reaches tee one; chambers two and three stay dry; outlet dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Dirty wastewater enters chamber two through tee one; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "first_transfer_tee",
+              "name": "First transfer tee",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Submerged tee through partition one, chamber one to two.",
+                "continuity_anchor": "Fixed at first partition."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_004.action-1",
+              "operation": "transfer",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'transfer'; confirm it before deterministic execution.",
+              "action_id": "scene_004.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_source_ambiguous",
+              "message": "Could not reliably identify the source entity for operation 'transfer'.",
+              "action_id": "scene_004.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_destination_ambiguous",
+              "message": "Could not reliably identify the destination entity for operation 'transfer'.",
+              "action_id": "scene_004.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_004.action-1",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'transfer'; confirm it before deterministic execution.",
+            "scene_id": "scene_004",
+            "action_id": "scene_004.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_source_ambiguous",
+            "message": "Could not reliably identify the source entity for operation 'transfer'.",
+            "scene_id": "scene_004",
+            "action_id": "scene_004.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_destination_ambiguous",
+            "message": "Could not reliably identify the destination entity for operation 'transfer'.",
+            "scene_id": "scene_004",
+            "action_id": "scene_004.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_004",
+            "action_id": "scene_004.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_005",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_004",
+            "input": "scene_004",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "separator_tank"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_004"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_005.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_005_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_005",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Murky wastewater with suspended grit and dispersed oil droplets rises in chamber two; chamber three and outlet stay dry.",
+          "narrative_action": "Chamber two fills progressively while chamber three remains dry.",
+          "visual_constraints": [
+            "Only chamber two fills; do not send water through tee two or into the outlet.",
+            "No liquid in chamber three or outlet; no flow through tee two; no separation yet."
+          ],
+          "shot_intent": "Establish the contaminated mixture in the separation chamber.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No liquid in chamber three or outlet; no flow through tee two; no separation yet.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_004"
+          ],
+          "entry_state": {
+            "summary": "Dirty wastewater enters chamber two through tee one; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Chamber two contains mixed dirty wastewater; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "separator_tank",
+              "name": "Separator tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+                "continuity_anchor": "Geometry remains fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_005.action-1",
+              "operation": "fill",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+              "action_id": "scene_005.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_005.action-1",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+            "scene_id": "scene_005",
+            "action_id": "scene_005.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_005",
+            "action_id": "scene_005.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_006",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 5,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_005",
+            "input": "scene_005",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "separator_tank"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_005"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_006.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_006_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_006",
+          "duration_seconds": 5.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Dark particles sink into bottom sludge; amber FOG droplets rise above middle water.",
+          "narrative_action": "Gravity separates chamber two: heavy solids settle as lighter FOG rises.",
+          "visual_constraints": [
+            "Show solids sinking and oil rising; leave chamber three and outlet dry.",
+            "No floating solids, sinking oil, disappearing material, sudden sludge or material in chamber three or outlet."
+          ],
+          "shot_intent": "Show gradual gravity separation into surface FOG, middle water and bottom sludge.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No floating solids, sinking oil, disappearing material, sudden sludge or material in chamber three or outlet.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_005"
+          ],
+          "entry_state": {
+            "summary": "Chamber two contains mixed dirty wastewater; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Surface FOG is above middle water and settled sludge in chamber two; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "separator_tank",
+              "name": "Separator tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+                "continuity_anchor": "Geometry remains fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_006.action-1",
+              "operation": "settle",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_006.action-2",
+              "operation": "rise",
+              "sequence_order": 1,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'settle'; confirm it before deterministic execution.",
+              "action_id": "scene_006.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_006.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'rise'; confirm it before deterministic execution.",
+              "action_id": "scene_006.action-2",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_006.action-2",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'settle'; confirm it before deterministic execution.",
+            "scene_id": "scene_006",
+            "action_id": "scene_006.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_006",
+            "action_id": "scene_006.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'rise'; confirm it before deterministic execution.",
+            "scene_id": "scene_006",
+            "action_id": "scene_006.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_006",
+            "action_id": "scene_006.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_007",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_006",
+            "input": "scene_006",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "oil_collection_section",
+            "skimmer_belt"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "oil_collection_section",
+          "skimmer_belt"
+        ],
+        "dependencies": [
+          "scene_006"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_007.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_007_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_007",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Belt contacts amber FOG; water and sludge stay in chamber two.",
+          "narrative_action": "Belt lifts surface FOG around fixed rollers into the receiver.",
+          "visual_constraints": [
+            "Only belt/FOG move; preserve layers and receiver; chamber three/outlet stay dry.",
+            "No water or sludge on belt; receiver, rollers and tank stay fixed; no liquid in chamber three or outlet."
+          ],
+          "shot_intent": "Make belt-to-FOG contact and collection in the fixed receiver unmistakable.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No water or sludge on belt; receiver, rollers and tank stay fixed; no liquid in chamber three or outlet.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_006"
+          ],
+          "entry_state": {
+            "summary": "Surface FOG is above middle water and settled sludge in chamber two; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "FOG is in the fixed receiver; middle water and sludge remain in chamber two; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "skimmer_belt",
+              "name": "Mechanical belt skimmer",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Continuous belt loop over two rollers at chamber two surface.",
+                "continuity_anchor": "Rollers fixed; belt alone moves."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "oil_collection_section",
+              "name": "Oil collection section",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Fixed receiver beside the chamber two belt.",
+                "continuity_anchor": "Fixed receiver collects FOG."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_not_recognized",
+              "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+              "action_id": null,
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "scene_id": "scene_007",
+            "action_id": null,
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_008",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 4,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_007",
+            "input": "scene_007",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "second_transfer_tee",
+            "separator_tank"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "second_transfer_tee",
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_007"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_008.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_008_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_008",
+          "duration_seconds": 4.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Only middle water crosses tee two; FOG stays collected and sludge stays below.",
+          "narrative_action": "Separated middle water flows through tee two and fills chamber three to outlet level.",
+          "visual_constraints": [
+            "Through tee two only; fill chamber three; keep outlet dry.",
+            "No FOG or sludge through tee two; no early outlet flow."
+          ],
+          "shot_intent": "Show the second transfer only after separation and prepare the final outlet flow.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "No FOG or sludge through tee two; no early outlet flow.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_007"
+          ],
+          "entry_state": {
+            "summary": "FOG is in the fixed receiver; middle water and sludge remain in chamber two; chamber three and outlet remain dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Clarified non-potable water fills chamber three to outlet level; FOG is collected, sludge remains in chamber two, and the outlet is dry.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "second_transfer_tee",
+              "name": "Second transfer tee",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Submerged tee transfers middle water from chamber two to three.",
+                "continuity_anchor": "Fixed at partition two; transfers middle water only."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "separator_tank",
+              "name": "Separator tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+                "continuity_anchor": "Geometry remains fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_008.action-1",
+              "operation": "flow",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_008.action-2",
+              "operation": "fill",
+              "sequence_order": 1,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'flow'; confirm it before deterministic execution.",
+              "action_id": "scene_008.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'flow' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_008.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+              "action_id": "scene_008.action-2",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_008.action-2",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'flow'; confirm it before deterministic execution.",
+            "scene_id": "scene_008",
+            "action_id": "scene_008.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'flow' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_008",
+            "action_id": "scene_008.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+            "scene_id": "scene_008",
+            "action_id": "scene_008.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_008",
+            "action_id": "scene_008.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_009",
+        "backend_id": "blender",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "runway",
+          "veo",
+          "ffmpeg"
+        ],
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "provider_credits_not_applicable",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "No hosted provider request is planned for this backend."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "blender_rendered_frame",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "blender",
+            "duration_seconds": 3,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "blender"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": "scene_008",
+            "input": "scene_008",
+            "image_mode": "previous_frame"
+          },
+          "asset_dependencies": [
+            "outlet_tee"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "provider_credits_not_applicable",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "No hosted provider request is planned for this backend."
+          }
+        },
+        "reference_assets": [],
+        "object_ids": [
+          "outlet_tee"
+        ],
+        "dependencies": [
+          "scene_008"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_009.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_009_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute blender backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        },
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_009",
+          "duration_seconds": 3.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "A light-blue stream exits right; keep chamber-two FOG and sludge visible.",
+          "narrative_action": "Clarified, non-potable water exits through the fixed right outlet.",
+          "visual_constraints": [
+            "Show only right-outlet flow; keep chamber-two sludge visible.",
+            "Not potable; no FOG or sludge at the outlet, and no camera or sludge movement."
+          ],
+          "shot_intent": "Finish with a clear contrast between dirty influent and clarified non-potable effluent.",
+          "visual_continuity": "Same tank geometry and fixed camera.",
+          "negative_prompt": "Not potable; no FOG or sludge at the outlet, and no camera or sludge movement.",
+          "genre": "machine_animation",
+          "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+          "environment": {
+            "entity_id": "separator_facility",
+            "name": "Three-compartment separator",
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "lighting": "Even industrial lighting; clear interior visibility."
+          },
+          "camera": {
+            "shot_type": "Wide cutaway",
+            "angle": "Fixed front",
+            "movement": "Locked",
+            "lens": null,
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even industrial lighting; clear interior visibility."
+          },
+          "dependencies": [
+            "scene_008"
+          ],
+          "entry_state": {
+            "summary": "Clarified non-potable water fills chamber three to outlet level; FOG is collected, sludge remains in chamber two, and the outlet is dry.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Non-potable water exits right; FOG is collected and sludge remains in chamber two.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "separator_facility",
+              "name": "Three-compartment separator",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Three-chamber tank cutaway.",
+                "visual_style": "Physically plausible engineering 3D.",
+                "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "outlet_tee",
+              "name": "Outlet tee",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Fixed outlet tee at far right of chamber three.",
+                "continuity_anchor": "Fixed at right."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_009.action-1",
+              "operation": "exit",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_target_ambiguous",
+              "message": "Could not reliably identify the target entity for operation 'exit'; confirm it before deterministic execution.",
+              "action_id": "scene_009.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'exit' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_009.action-1",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'exit'; confirm it before deterministic execution.",
+            "scene_id": "scene_009",
+            "action_id": "scene_009.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'exit' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_009",
+            "action_id": "scene_009.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      }
+    ],
+    "preflight_issues": [
+      {
+        "severity": "warning",
+        "code": "action_not_recognized",
+        "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+        "scene_id": "scene_001",
+        "action_id": null,
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_not_recognized",
+        "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+        "scene_id": "scene_002",
+        "action_id": null,
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+        "scene_id": "scene_003",
+        "action_id": "scene_003.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_003",
+        "action_id": "scene_003.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'transfer'; confirm it before deterministic execution.",
+        "scene_id": "scene_004",
+        "action_id": "scene_004.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_source_ambiguous",
+        "message": "Could not reliably identify the source entity for operation 'transfer'.",
+        "scene_id": "scene_004",
+        "action_id": "scene_004.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_destination_ambiguous",
+        "message": "Could not reliably identify the destination entity for operation 'transfer'.",
+        "scene_id": "scene_004",
+        "action_id": "scene_004.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_004",
+        "action_id": "scene_004.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+        "scene_id": "scene_005",
+        "action_id": "scene_005.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_005",
+        "action_id": "scene_005.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'settle'; confirm it before deterministic execution.",
+        "scene_id": "scene_006",
+        "action_id": "scene_006.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_006",
+        "action_id": "scene_006.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'rise'; confirm it before deterministic execution.",
+        "scene_id": "scene_006",
+        "action_id": "scene_006.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_006",
+        "action_id": "scene_006.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_not_recognized",
+        "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+        "scene_id": "scene_007",
+        "action_id": null,
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'flow'; confirm it before deterministic execution.",
+        "scene_id": "scene_008",
+        "action_id": "scene_008.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'flow' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_008",
+        "action_id": "scene_008.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'fill'; confirm it before deterministic execution.",
+        "scene_id": "scene_008",
+        "action_id": "scene_008.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_008",
+        "action_id": "scene_008.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_target_ambiguous",
+        "message": "Could not reliably identify the target entity for operation 'exit'; confirm it before deterministic execution.",
+        "scene_id": "scene_009",
+        "action_id": "scene_009.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'exit' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_009",
+        "action_id": "scene_009.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      }
+    ],
+    "approval_requirements": [
+      "Execution plan approval",
+      "Initial-frame human approval"
+    ],
+    "connectivity_checks": {
+      "provider_connectivity": "not_performed",
+      "paid_provider_requests": "not_performed",
+      "reason": "Ordinary workflow planning is offline and checks configuration only."
+    },
+    "can_execute": true
+  },
+  "plan_approval": {
+    "status": "approved",
+    "reviewer": "User",
+    "reason": "Approved for local Blender production with manual image and continuity review.",
+    "decided_at": "2026-11-17T05:08:08.451418Z"
+  },
+  "final_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "scene_states": {
+    "scene_001": "FAILED",
+    "scene_002": "PENDING",
+    "scene_003": "PENDING",
+    "scene_004": "PENDING",
+    "scene_005": "PENDING",
+    "scene_006": "PENDING",
+    "scene_007": "PENDING",
+    "scene_008": "PENDING",
+    "scene_009": "PENDING"
+  },
+  "scene_history": {
+    "scene_001": [
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-17T05:08:45.165509Z",
+        "reason": "Existing pipeline started this scene.",
+        "attempt": 1
+      },
+      {
+        "status": "FAILED",
+        "timestamp": "2026-11-17T05:11:28.968723Z",
+        "reason": "ImageReviewDeclined: Image review declined for scene_001; no video request was made.",
+        "attempt": 1
+      }
+    ],
+    "scene_002": [],
+    "scene_003": [],
+    "scene_004": [],
+    "scene_005": [],
+    "scene_006": [],
+    "scene_007": [],
+    "scene_008": [],
+    "scene_009": []
+  },
+  "history": [
+    {
+      "status": "CREATED",
+      "timestamp": "2026-11-17T05:00:30.286414Z",
+      "actor": "system",
+      "reason": "Workflow plan created."
+    },
+    {
+      "status": "PLANNING",
+      "timestamp": "2026-11-17T05:00:30.286496Z",
+      "actor": "system",
+      "reason": "Dry-run planning and configuration preflight started."
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "timestamp": "2026-11-17T05:00:30.286507Z",
+      "actor": "system",
+      "reason": "Execution plan requires human approval."
+    },
+    {
+      "status": "READY",
+      "timestamp": "2026-11-17T05:08:08.451449Z",
+      "actor": "User",
+      "reason": "Approved for local Blender production with manual image and continuity review."
+    },
+    {
+      "status": "EXECUTING",
+      "timestamp": "2026-11-17T05:08:21.413994Z",
+      "actor": "system",
+      "reason": "User explicitly started workflow execution."
+    },
+    {
+      "status": "FAILED",
+      "timestamp": "2026-11-17T05:11:28.968707Z",
+      "actor": "system",
+      "reason": "ImageReviewDeclined: Image review declined for scene_001; no video request was made."
+    }
+  ],
+  "policy": {
+    "require_plan_approval": true,
+    "require_approved_references": false,
+    "require_approved_annotations": false,
+    "require_validation_review_before_composition": true,
+    "require_final_approval": false,
+    "validation_mode": "deterministic",
+    "backend_overrides": {
+      "scene_001": "blender",
+      "scene_002": "blender",
+      "scene_003": "blender",
+      "scene_004": "blender",
+      "scene_005": "blender",
+      "scene_006": "blender",
+      "scene_007": "blender",
+      "scene_008": "blender",
+      "scene_009": "blender"
+    }
+  },
+  "error": "ImageReviewDeclined: Image review declined for scene_001; no video request was made.",
+  "cancellation_requested": false,
+  "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\workflow_report_v001.md"
+}

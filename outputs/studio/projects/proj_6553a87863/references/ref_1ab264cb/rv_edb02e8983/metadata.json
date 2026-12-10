@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Environment reference of Plant security gate, wide establishing view, no people. Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings. Bright clear morning daylight. Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background. Avoid: people, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-06T15:37:56.650981+00:00",
+  "status": "completed",
+  "task_id": "08e9fd33-4c36-4627-8419-457a249b032e",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_1ab264cb\\rv_edb02e8983\\image.png",
+  "completed_at_utc": "2026-12-06T15:38:29.939726+00:00"
+}

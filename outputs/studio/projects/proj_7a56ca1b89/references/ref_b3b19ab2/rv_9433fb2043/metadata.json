@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Environment reference of Machine area with safety barricade, wide establishing view, no people. Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor. Bright even industrial LED lighting. Yellow-black barricade rail between the walkway and the moving machine. Avoid: people, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:58:19.417232+00:00",
+  "status": "completed",
+  "task_id": "ebe4259b-d88b-4648-86b0-86d6948602fc",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_b3b19ab2\\rv_9433fb2043\\image.png",
+  "completed_at_utc": "2026-12-03T06:58:45.117519+00:00"
+}

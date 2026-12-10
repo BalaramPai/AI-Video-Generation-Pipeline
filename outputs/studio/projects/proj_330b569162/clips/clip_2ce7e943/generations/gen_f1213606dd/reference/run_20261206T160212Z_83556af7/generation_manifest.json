@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "operation": "scene_reference_preparation",
+  "run_id": "run_20261206T160212Z_83556af7",
+  "created_at": "2026-12-06T16:02:12.902490+00:00",
+  "image_provider": "gen4_image",
+  "scene_reference_backends": {
+    "a1_s2": "user_import"
+  },
+  "asset_registry_project_id": "proj_330b569162",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7\\storyboard.json",
+  "storyboard_sha256": "03208e2e0d50b82d1f529d8f879b3451d53afd7a11a98b96cabddf6ac81576f5",
+  "status": "references_prepared",
+  "scenes": {
+    "a1_s2": {
+      "scene_id": "a1_s2",
+      "status": "completed",
+      "image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7\\scene_001_reference.png",
+      "prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7\\scene_001_reference_prompt.txt",
+      "provider": "user_import",
+      "provider_task_id": null,
+      "sha256": "1934c60e6567220b0af03c97f2752be22b550a0f6ee9f8834d7dd8146b7dcff2",
+      "approval_status": "approved",
+      "approved_visual_context_added": true,
+      "format": "PNG",
+      "dimensions": [
+        1920,
+        1088
+      ],
+      "reference_version": 1,
+      "active_reference_version": 1,
+      "asset_id": "asset_c5259588003b4875b863d48fc236a906",
+      "asset_index_version": 1,
+      "backend_metadata": {
+        "source_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\references\\ref_c93b2bc2\\rv_e87c37dc55\\upload.png"
+      },
+      "generation_metadata_path": null
+    }
+  },
+  "contact_sheet": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7\\scene_reference_contact_sheet.png",
+    "sha256": "922d5f8f37891511af270e838ac99cce7121de1f31cbf4b67a588b035cd346f9"
+  }
+}

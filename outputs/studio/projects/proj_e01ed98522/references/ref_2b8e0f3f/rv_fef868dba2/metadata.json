@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "End state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank. Setting: Wastewater treatment plant process line. Visible: Rectangular settling tank, Sludge layer. Camera: Wide side cutaway, Slightly elevated front view of the open tank side. Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials. Soft overcast daylight.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T11:29:10.869623+00:00",
+  "status": "completed",
+  "task_id": "bd14fa27-3321-44d0-9605-3bc1b892ceaf",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\references\\ref_2b8e0f3f\\rv_fef868dba2\\image.png",
+  "completed_at_utc": "2026-11-23T11:30:20.089897+00:00"
+}

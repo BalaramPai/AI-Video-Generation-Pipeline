@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that Rahul (white helmet, yellow-green vest) now stands one full step back from the yellow-and-black barricade rail, on the walkway, facing Mohan and nodding, his hands at his sides. Mohan (yellow helmet, glasses, orange vest) stands beside him on the walkway, pointing with one hand at the barricade rail. Both are on the walkway side; nobody touches the rail. Keep the camera framing, machine, barricade, room, colours, lighting, 3D animated style and both men's faces and clothes exactly the same.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_bfc38bfb\\rv_6d10ae7342\\upload.png",
+        "tag": "start",
+        "sha256": "689183da752154980310ceac94a2b388baf093bf8528975d73d0d3eaf85120df"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_cce59779\\rv_aa35dc0957\\upload.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_a93fec89\\rv_6fe5491938\\upload.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-06T16:10:40.862142+00:00",
+  "status": "completed",
+  "task_id": "5db79eb0-b870-4681-9e9c-00a8ba118db0",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_18c67c80\\rv_e7f411e994\\image.png",
+  "completed_at_utc": "2026-12-06T16:11:19.963199+00:00"
+}

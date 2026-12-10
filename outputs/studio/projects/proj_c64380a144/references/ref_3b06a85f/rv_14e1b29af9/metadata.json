@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "End state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen. Setting: Wastewater treatment plant process line. Visible: Inlet channel, Bar screen, Screened debris. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left. Photorealistic industrial footage of a municipal wastewater treatment plant; grey concrete, galvanised steel, murky grey-brown wastewater becoming clearer; soft overcast daylight; paved grey plant yard. Same paved grey plant yard, overcast sky, grey concrete and galvanised steel in all three scenes. Soft overcast daylight.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T12:07:29.369689+00:00",
+  "status": "completed",
+  "task_id": "3e4e802b-27b2-4ac6-9d71-be150eea6f86",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_c64380a144\\references\\ref_3b06a85f\\rv_14e1b29af9\\image.png",
+  "completed_at_utc": "2026-11-23T12:08:57.195004+00:00"
+}

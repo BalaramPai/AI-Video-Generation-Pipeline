@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); PHONE is Rahul's phone (Black smartphone); WALKWAY is Plant interior walkway (Yellow-marked pedestrian walkway down the middle, racks on both sides)

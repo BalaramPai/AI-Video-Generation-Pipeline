@@ -1,0 +1,12 @@
+{
+  "generated_at_utc": "2026-11-23T12:07:10.131278+00:00",
+  "prompt": "Wide three-quarter cutaway establishing; complete scene setup; Props: Inlet channel; Bar screen; Screened debris; Keep the whole bar screen and the channel in frame; Wastewater carrying drifting debris enters the upstream end of the inlet channel; Natural scale; clean background; no duplicates; Elevated oblique from the front-left; Soft overcast daylight",
+  "negative_prompt": "low quality, blurry, watermark, logo, people, text, labels, logos, debris passing through the screen",
+  "model_id": "runwayml/stable-diffusion-v1-5",
+  "dimensions": {
+    "width": 768,
+    "height": 432
+  },
+  "num_inference_steps": 35,
+  "guidance_scale": 6.5
+}

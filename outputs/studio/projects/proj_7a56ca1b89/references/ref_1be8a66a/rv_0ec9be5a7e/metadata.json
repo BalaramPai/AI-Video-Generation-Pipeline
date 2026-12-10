@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Environment reference of Plant interior walkway, wide establishing view, no people. Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. Bright even industrial LED lighting. Yellow-marked pedestrian walkway down the middle, racks on both sides. Avoid: people, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:57:47.943102+00:00",
+  "status": "completed",
+  "task_id": "d18ccd3f-48b6-4e1f-a824-b3d2ebe4b906",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_1be8a66a\\rv_0ec9be5a7e\\image.png",
+  "completed_at_utc": "2026-12-03T06:58:19.379225+00:00"
+}

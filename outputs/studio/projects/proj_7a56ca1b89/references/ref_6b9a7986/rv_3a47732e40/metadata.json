@@ -1,0 +1,23 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "The same person as @rahul: identical face, hairstyle, skin tone, age and build; only the outfit and accessories are as described here. Character reference of Rahul, one person, full figure from head to shoes, front view, standing and facing the camera, plain light grey studio background. Indian man about 35 years old, slim and tall, warm medium-brown skin. the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag. short black hair with soft waves, mostly covered by the helmet. white helmet, yellow-green hi-vis vest over a light-blue shirt. white helmet, yellow-green vest, visitor lanyard. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c59d2603\\rv_3692c798cd\\upload.png",
+        "tag": "rahul",
+        "sha256": "e04b73ed8d21defeb02d02c81204c595a818961469da7a4934763bedd5f602f8"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T06:29:44.348088+00:00",
+  "status": "completed",
+  "task_id": "7af5d86f-346c-4efa-81f6-7c99c9f19b97",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_3a47732e40\\image.png",
+  "completed_at_utc": "2026-12-03T06:30:11.501461+00:00"
+}

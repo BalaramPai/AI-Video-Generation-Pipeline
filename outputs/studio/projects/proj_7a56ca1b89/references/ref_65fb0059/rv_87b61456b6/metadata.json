@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Character reference of Security guard, one person, full figure from head to shoes, front view, standing and facing the camera, plain light grey studio background. Indian man about 52 years old, stocky and heavy-set, deeper brown skin. navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder. short grey hair under the cap. navy cap and light-blue security uniform. grey moustache, peaked cap, uniform with epaulettes. eyes dark brown. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:30:11.530020+00:00",
+  "status": "completed",
+  "task_id": "89208ba7-2d5e-4f60-ba1c-bbdea9041338",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_65fb0059\\rv_87b61456b6\\image.png",
+  "completed_at_utc": "2026-12-03T06:30:42.876588+00:00"
+}

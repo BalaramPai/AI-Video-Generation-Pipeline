@@ -1,0 +1,93 @@
+{
+  "output_path": "compilations/comp_dcc8d6f521/final_video.mp4",
+  "output_sha256": "570dcf407510c322f1af52dc7cd3f52f60ef7f9e0a346044e6172503e3b46ec8",
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "frame_count",
+        "passed": true,
+        "detail": "408 frames (expected 408)."
+      },
+      {
+        "name": "frame_rate",
+        "passed": true,
+        "detail": "24.000 fps."
+      },
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1280x720."
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "17.00s (storyboard timeline 17s)."
+      },
+      {
+        "name": "audio_streams_uniform",
+        "passed": true,
+        "detail": "audio present"
+      }
+    ],
+    "method": "ffprobe frame/stream verification of the joined output (per-clip pipeline validation ran at generation time)."
+  },
+  "media": {
+    "duration_seconds": 17.0,
+    "frame_count": 408,
+    "frame_rate": 24.0,
+    "frame_rate_text": "24",
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "size_bytes": 21167912
+  },
+  "timeline": {
+    "frame_rate": "24",
+    "resolution": [
+      1280,
+      720
+    ],
+    "transitions": "hard cuts (the only transition the existing composer supports)",
+    "audio": "clip audio preserved; silent tracks added where a clip has none"
+  },
+  "inputs": [
+    {
+      "clip_id": "clip_9812c02b",
+      "name": "Clip 1",
+      "generation_id": "gen_0e01fb3ced",
+      "number": 1,
+      "path": "clips/clip_9812c02b/generations/gen_0e01fb3ced/run_20261123T111151Z_5d0f7f0a/scene_001.mp4",
+      "sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_1d5536a5",
+      "name": "Clip 2",
+      "generation_id": "gen_8ab8fabf7d",
+      "number": 3,
+      "path": "clips/clip_1d5536a5/generations/gen_8ab8fabf7d/run_20261123T113354Z_55304d32/scene_001.mp4",
+      "sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_600ecb63",
+      "name": "Clip 3",
+      "generation_id": "gen_e9a091b224",
+      "number": 2,
+      "path": "clips/clip_600ecb63/generations/gen_e9a091b224/run_20261123T114753Z_c3143762/scene_001.mp4",
+      "sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+      "duration_seconds": 5,
+      "backend": "runway",
+      "mock": false
+    }
+  ],
+  "mock_inputs": []
+}

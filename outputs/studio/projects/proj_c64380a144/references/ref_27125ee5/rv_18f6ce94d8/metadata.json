@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Wide side cutaway establishing; complete scene setup; Props: Rectangular settling tank; Sludge layer; Keep the full tank length, the inlet pipe and the outlet weir in frame; Murky screened wastewater fills the settling tank with fine solids suspended throughout; only a thin sludge layer covers the floor; Natural scale; clean background; no duplicates.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T12:08:57.223770+00:00",
+  "status": "completed",
+  "task_id": "56b2471a-0d9a-4758-9d8c-e1224bd40824",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_c64380a144\\references\\ref_27125ee5\\rv_18f6ce94d8\\image.png",
+  "completed_at_utc": "2026-11-23T12:10:25.205833+00:00"
+}

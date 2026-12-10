@@ -1,0 +1,4168 @@
+{
+  "schema_version": 1,
+  "project_id": "proj_e27c10449b",
+  "name": "Waster_water",
+  "created_at": "2026-11-23T10:25:13+00:00",
+  "updated_at": "2026-11-23T11:08:14+00:00",
+  "revision": 31,
+  "storyboard": {
+    "source_filename": "wastewater_treatment_basic.json",
+    "sha256": "ebe8e0b297e21ede94440a846aae456436d01a50c361c099b96b1fded624d90d",
+    "size_bytes": 53273,
+    "uploaded_at": "2026-11-23T10:25:39+00:00",
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration.",
+    "video_type": "process_explainer",
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+    "declared_duration_seconds": 17,
+    "scene_count": 3,
+    "warnings": [
+      {
+        "code": "generic_genre",
+        "severity": "info",
+        "message": "video_type 'process_explainer' has no specialised prompt strategy; the generic strategy is used."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'enter' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'release' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'rise' has no explicit timing; the compiler did not invent keyframe times."
+      }
+    ]
+  },
+  "storyboard_shell": {
+    "video_type": "process_explainer",
+    "genre_config": {
+      "color_palette": [
+        "concrete grey",
+        "galvanised steel",
+        "muted brown wastewater",
+        "clearer blue-green water"
+      ]
+    },
+    "project": {
+      "title": "How a Wastewater Treatment Plant Works",
+      "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration.",
+      "duration_seconds": 17,
+      "aspect_ratio": "16:9",
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale"
+    },
+    "characters": [],
+    "locations": [
+      {
+        "id": "PLANT",
+        "name": "Wastewater treatment plant process line",
+        "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+        "lighting": "Soft overcast daylight",
+        "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+        "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+      }
+    ],
+    "props": [
+      {
+        "id": "INLET_CHANNEL",
+        "name": "Inlet channel",
+        "description": "Open concrete channel carrying incoming wastewater",
+        "continuity_anchor": "Grey concrete channel with brown water"
+      },
+      {
+        "id": "BAR_SCREEN",
+        "name": "Bar screen",
+        "description": "Row of vertical galvanised steel bars across the channel",
+        "continuity_anchor": "Six evenly spaced steel bars"
+      },
+      {
+        "id": "SCREENINGS",
+        "name": "Screened debris",
+        "description": "Plastic bottle, rag and twig caught on the bar screen",
+        "continuity_anchor": ""
+      },
+      {
+        "id": "SETTLING_TANK",
+        "name": "Rectangular settling tank",
+        "description": "Long open concrete tank with an outlet weir",
+        "continuity_anchor": "Long grey concrete tank, weir at the far end"
+      },
+      {
+        "id": "SLUDGE",
+        "name": "Sludge layer",
+        "description": "Dark brown settled solids on the tank floor",
+        "continuity_anchor": ""
+      },
+      {
+        "id": "AERATION_TANK",
+        "name": "Aeration tank",
+        "description": "Deep open concrete tank holding greyish-brown mixed liquor",
+        "continuity_anchor": "Grey concrete tank matching the settling tank"
+      },
+      {
+        "id": "AIR_DIFFUSERS",
+        "name": "Air diffusers",
+        "description": "Grid of disc diffusers on the aeration tank floor releasing fine bubbles",
+        "continuity_anchor": ""
+      }
+    ]
+  },
+  "clips": [
+    {
+      "clip_id": "clip_f1f710c8",
+      "scene_id": "scene_001",
+      "name": "Clip 1",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_001"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_CHANNEL",
+          "BAR_SCREEN",
+          "SCREENINGS"
+        ],
+        "action": "Wastewater flows down the inlet channel; a bar screen catches floating debris while the water passes into the screening chamber.",
+        "dialogue": null,
+        "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": "32 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+          "required_start_state": "Wastewater carrying floating debris enters the upstream end of the inlet channel.",
+          "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole bar screen and the channel in frame.",
+        "shot_intent": "Show large debris being separated from the water.",
+        "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+        "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_001",
+          "duration_seconds": 6,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Cutaway view of an open concrete inlet channel. Brown wastewater flows toward a vertical steel bar screen; floating debris is stopped at the bars while water passes into the screening chamber.",
+          "narrative_action": "Wastewater carries debris down the inlet channel; the bar screen retains the debris and the water continues into the screening chamber.",
+          "shot_intent": "Make the separation of large debris from the water readable.",
+          "visual_continuity": "Same plant yard, concrete and steel materials and daylight as the following settling-tank scene.",
+          "negative_prompt": "No people, text, labels, logos, or debris passing through the screen.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+          "environment": {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "description": "Outdoor concrete treatment units connected in a straight process line.",
+            "visual_style": "Grey concrete and galvanised steel",
+            "lighting": "Soft overcast daylight"
+          },
+          "camera": {
+            "shot_type": "Wide three-quarter cutaway",
+            "angle": "Elevated oblique from the front-left",
+            "movement": "Slow push-in toward the bar screen",
+            "position": [
+              -3.0,
+              -12.5,
+              6.5
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.6
+            ],
+            "lens_mm": 32.0
+          },
+          "lighting": {
+            "key": "Soft overcast daylight from above",
+            "fill": "Gentle sky fill"
+          },
+          "entry_state": {
+            "summary": "Debris and flow markers enter at the upstream end of the channel.",
+            "entity_states": {
+              "DEBRIS_PLASTIC": "Upstream, floating.",
+              "DEBRIS_RAG": "Upstream, floating.",
+              "DEBRIS_BRANCH": "Upstream, floating."
+            }
+          },
+          "exit_state": {
+            "summary": "All debris rests against the bar screen; flow markers have passed into the chamber.",
+            "entity_states": {
+              "DEBRIS_PLASTIC": "Held at the screen.",
+              "DEBRIS_RAG": "Held at the screen.",
+              "DEBRIS_BRANCH": "Held at the screen."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "PLANT",
+              "name": "Wastewater treatment plant process line",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Concrete process units on a paved yard."
+              }
+            },
+            {
+              "entity_id": "GROUND",
+              "name": "Paved plant yard",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                -0.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                26,
+                12,
+                0.1
+              ],
+              "appearance": {
+                "color": [
+                  0.42,
+                  0.43,
+                  0.42,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "CHANNEL_FLOOR",
+              "name": "Inlet channel floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                2.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHANNEL_WALL_BACK",
+              "name": "Inlet channel back wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                1.3,
+                0.55
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                0.2,
+                1.1
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHANNEL_WALL_FRONT",
+              "name": "Inlet channel front wall (low cutaway)",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                -1.3,
+                0.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                0.2,
+                0.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "INLET_WATER",
+              "name": "Incoming wastewater",
+              "entity_type": "fluid_volume",
+              "shape": "box",
+              "position": [
+                -3.5,
+                0,
+                0.45
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                2.4,
+                0.5
+              ],
+              "appearance": {
+                "color": [
+                  0.36,
+                  0.29,
+                  0.2,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "CHAMBER_FLOOR",
+              "name": "Screening chamber floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                5,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                4,
+                3.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHAMBER_WATER",
+              "name": "Screened wastewater in chamber",
+              "entity_type": "fluid_volume",
+              "shape": "box",
+              "position": [
+                5,
+                0,
+                0.42
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                4,
+                3.2,
+                0.44
+              ],
+              "appearance": {
+                "color": [
+                  0.4,
+                  0.36,
+                  0.28,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "SCREEN_FRAME",
+              "name": "Bar screen top frame",
+              "entity_type": "machine_part",
+              "shape": "box",
+              "position": [
+                1.0,
+                0,
+                1.25
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.15,
+                2.6,
+                0.12
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_1",
+              "name": "Bar screen bar 1",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -1.0,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_2",
+              "name": "Bar screen bar 2",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -0.6,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_3",
+              "name": "Bar screen bar 3",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -0.2,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_4",
+              "name": "Bar screen bar 4",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                0.2,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_5",
+              "name": "Bar screen bar 5",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                0.6,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_6",
+              "name": "Bar screen bar 6",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                1.0,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "DEBRIS_PLASTIC",
+              "name": "Plastic bottle debris",
+              "entity_type": "debris",
+              "shape": "cylinder",
+              "position": [
+                -9.0,
+                -0.7,
+                0.74
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0
+              ],
+              "dimensions": [
+                0.45,
+                0.16,
+                0.16
+              ],
+              "appearance": {
+                "color": [
+                  0.85,
+                  0.88,
+                  0.92,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "DEBRIS_RAG",
+              "name": "Rag debris",
+              "entity_type": "debris",
+              "shape": "box",
+              "position": [
+                -9.0,
+                0.1,
+                0.74
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.4,
+                0.3,
+                0.08
+              ],
+              "appearance": {
+                "color": [
+                  0.72,
+                  0.66,
+                  0.52,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "DEBRIS_BRANCH",
+              "name": "Twig debris",
+              "entity_type": "debris",
+              "shape": "cylinder",
+              "position": [
+                -9.0,
+                0.65,
+                0.74
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0.3
+              ],
+              "dimensions": [
+                0.7,
+                0.07,
+                0.07
+              ],
+              "appearance": {
+                "color": [
+                  0.35,
+                  0.24,
+                  0.14,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "FLOW_MARKER_1",
+              "name": "Water flow marker 1",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -9.0,
+                -0.45,
+                0.71
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.7,
+                  0.78,
+                  1.0
+                ],
+                "roughness": 0.3
+              }
+            },
+            {
+              "entity_id": "FLOW_MARKER_2",
+              "name": "Water flow marker 2",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -9.0,
+                0.45,
+                0.71
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.7,
+                  0.78,
+                  1.0
+                ],
+                "roughness": 0.3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "debris-plastic-to-screen",
+              "operation": "flow",
+              "sequence_order": 0,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 4.2,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.75,
+                  -0.7,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_PLASTIC",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "debris-rag-to-screen",
+              "operation": "flow",
+              "sequence_order": 1,
+              "start_time_seconds": 0.7,
+              "end_time_seconds": 4.6,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.78,
+                  0.1,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_RAG",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "debris-twig-to-screen",
+              "operation": "flow",
+              "sequence_order": 2,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 5.0,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.72,
+                  0.65,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_BRANCH",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "water-passes-screen-1",
+              "operation": "follow_path",
+              "sequence_order": 3,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 5.6,
+              "duration_seconds": 5.3,
+              "parameters": {
+                "path": [
+                  [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    -4.0,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    0.6,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    1.4,
+                    -0.45,
+                    0.68
+                  ],
+                  [
+                    6.4,
+                    -0.45,
+                    0.66
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "FLOW_MARKER_1",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "water-passes-screen-2",
+              "operation": "follow_path",
+              "sequence_order": 4,
+              "start_time_seconds": 0.9,
+              "end_time_seconds": 5.9,
+              "duration_seconds": 5.0,
+              "parameters": {
+                "path": [
+                  [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    -4.0,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    0.6,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    1.4,
+                    0.45,
+                    0.68
+                  ],
+                  [
+                    6.4,
+                    0.45,
+                    0.66
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "FLOW_MARKER_2",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "camera-push-to-screen",
+              "operation": "camera_move",
+              "sequence_order": 5,
+              "start_time_seconds": 0.2,
+              "end_time_seconds": 5.8,
+              "duration_seconds": 5.6,
+              "parameters": {
+                "destination_position": [
+                  -0.5,
+                  -8.5,
+                  4.6
+                ],
+                "destination_target": [
+                  0.8,
+                  0,
+                  0.7
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            }
+          ],
+          "layers": [],
+          "issues": [],
+          "execution_status": "ready"
+        }
+      },
+      "original_scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_CHANNEL",
+          "BAR_SCREEN",
+          "SCREENINGS"
+        ],
+        "action": "Wastewater flows down the inlet channel; a bar screen catches floating debris while the water passes into the screening chamber.",
+        "dialogue": null,
+        "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": "32 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+          "required_start_state": "Wastewater carrying floating debris enters the upstream end of the inlet channel.",
+          "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole bar screen and the channel in frame.",
+        "shot_intent": "Show large debris being separated from the water.",
+        "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+        "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_001",
+          "duration_seconds": 6,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Cutaway view of an open concrete inlet channel. Brown wastewater flows toward a vertical steel bar screen; floating debris is stopped at the bars while water passes into the screening chamber.",
+          "narrative_action": "Wastewater carries debris down the inlet channel; the bar screen retains the debris and the water continues into the screening chamber.",
+          "shot_intent": "Make the separation of large debris from the water readable.",
+          "visual_continuity": "Same plant yard, concrete and steel materials and daylight as the following settling-tank scene.",
+          "negative_prompt": "No people, text, labels, logos, or debris passing through the screen.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+          "environment": {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "description": "Outdoor concrete treatment units connected in a straight process line.",
+            "visual_style": "Grey concrete and galvanised steel",
+            "lighting": "Soft overcast daylight"
+          },
+          "camera": {
+            "shot_type": "Wide three-quarter cutaway",
+            "angle": "Elevated oblique from the front-left",
+            "movement": "Slow push-in toward the bar screen",
+            "position": [
+              -3.0,
+              -12.5,
+              6.5
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.6
+            ],
+            "lens_mm": 32.0
+          },
+          "lighting": {
+            "key": "Soft overcast daylight from above",
+            "fill": "Gentle sky fill"
+          },
+          "entry_state": {
+            "summary": "Debris and flow markers enter at the upstream end of the channel.",
+            "entity_states": {
+              "DEBRIS_PLASTIC": "Upstream, floating.",
+              "DEBRIS_RAG": "Upstream, floating.",
+              "DEBRIS_BRANCH": "Upstream, floating."
+            }
+          },
+          "exit_state": {
+            "summary": "All debris rests against the bar screen; flow markers have passed into the chamber.",
+            "entity_states": {
+              "DEBRIS_PLASTIC": "Held at the screen.",
+              "DEBRIS_RAG": "Held at the screen.",
+              "DEBRIS_BRANCH": "Held at the screen."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "PLANT",
+              "name": "Wastewater treatment plant process line",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Concrete process units on a paved yard."
+              }
+            },
+            {
+              "entity_id": "GROUND",
+              "name": "Paved plant yard",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                -0.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                26,
+                12,
+                0.1
+              ],
+              "appearance": {
+                "color": [
+                  0.42,
+                  0.43,
+                  0.42,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "CHANNEL_FLOOR",
+              "name": "Inlet channel floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                2.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHANNEL_WALL_BACK",
+              "name": "Inlet channel back wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                1.3,
+                0.55
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                0.2,
+                1.1
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHANNEL_WALL_FRONT",
+              "name": "Inlet channel front wall (low cutaway)",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -3.5,
+                -1.3,
+                0.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                0.2,
+                0.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "INLET_WATER",
+              "name": "Incoming wastewater",
+              "entity_type": "fluid_volume",
+              "shape": "box",
+              "position": [
+                -3.5,
+                0,
+                0.45
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                13,
+                2.4,
+                0.5
+              ],
+              "appearance": {
+                "color": [
+                  0.36,
+                  0.29,
+                  0.2,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "CHAMBER_FLOOR",
+              "name": "Screening chamber floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                5,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                4,
+                3.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "CHAMBER_WATER",
+              "name": "Screened wastewater in chamber",
+              "entity_type": "fluid_volume",
+              "shape": "box",
+              "position": [
+                5,
+                0,
+                0.42
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                4,
+                3.2,
+                0.44
+              ],
+              "appearance": {
+                "color": [
+                  0.4,
+                  0.36,
+                  0.28,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "SCREEN_FRAME",
+              "name": "Bar screen top frame",
+              "entity_type": "machine_part",
+              "shape": "box",
+              "position": [
+                1.0,
+                0,
+                1.25
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.15,
+                2.6,
+                0.12
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_1",
+              "name": "Bar screen bar 1",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -1.0,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_2",
+              "name": "Bar screen bar 2",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -0.6,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_3",
+              "name": "Bar screen bar 3",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                -0.2,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_4",
+              "name": "Bar screen bar 4",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                0.2,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_5",
+              "name": "Bar screen bar 5",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                0.6,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "SCREEN_BAR_6",
+              "name": "Bar screen bar 6",
+              "entity_type": "machine_part",
+              "shape": "cylinder",
+              "position": [
+                1.0,
+                1.0,
+                0.65
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "DEBRIS_PLASTIC",
+              "name": "Plastic bottle debris",
+              "entity_type": "debris",
+              "shape": "cylinder",
+              "position": [
+                -9.0,
+                -0.7,
+                0.74
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0
+              ],
+              "dimensions": [
+                0.45,
+                0.16,
+                0.16
+              ],
+              "appearance": {
+                "color": [
+                  0.85,
+                  0.88,
+                  0.92,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "DEBRIS_RAG",
+              "name": "Rag debris",
+              "entity_type": "debris",
+              "shape": "box",
+              "position": [
+                -9.0,
+                0.1,
+                0.74
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.4,
+                0.3,
+                0.08
+              ],
+              "appearance": {
+                "color": [
+                  0.72,
+                  0.66,
+                  0.52,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "DEBRIS_BRANCH",
+              "name": "Twig debris",
+              "entity_type": "debris",
+              "shape": "cylinder",
+              "position": [
+                -9.0,
+                0.65,
+                0.74
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0.3
+              ],
+              "dimensions": [
+                0.7,
+                0.07,
+                0.07
+              ],
+              "appearance": {
+                "color": [
+                  0.35,
+                  0.24,
+                  0.14,
+                  1.0
+                ],
+                "roughness": 0.7
+              }
+            },
+            {
+              "entity_id": "FLOW_MARKER_1",
+              "name": "Water flow marker 1",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -9.0,
+                -0.45,
+                0.71
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.7,
+                  0.78,
+                  1.0
+                ],
+                "roughness": 0.3
+              }
+            },
+            {
+              "entity_id": "FLOW_MARKER_2",
+              "name": "Water flow marker 2",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -9.0,
+                0.45,
+                0.71
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.7,
+                  0.78,
+                  1.0
+                ],
+                "roughness": 0.3
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "debris-plastic-to-screen",
+              "operation": "flow",
+              "sequence_order": 0,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 4.2,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.75,
+                  -0.7,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_PLASTIC",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "debris-rag-to-screen",
+              "operation": "flow",
+              "sequence_order": 1,
+              "start_time_seconds": 0.7,
+              "end_time_seconds": 4.6,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.78,
+                  0.1,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_RAG",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "debris-twig-to-screen",
+              "operation": "flow",
+              "sequence_order": 2,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 5.0,
+              "duration_seconds": 3.9,
+              "parameters": {
+                "destination_position": [
+                  0.72,
+                  0.65,
+                  0.74
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "DEBRIS_BRANCH",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "water-passes-screen-1",
+              "operation": "follow_path",
+              "sequence_order": 3,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 5.6,
+              "duration_seconds": 5.3,
+              "parameters": {
+                "path": [
+                  [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    -4.0,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    0.6,
+                    -0.45,
+                    0.71
+                  ],
+                  [
+                    1.4,
+                    -0.45,
+                    0.68
+                  ],
+                  [
+                    6.4,
+                    -0.45,
+                    0.66
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "FLOW_MARKER_1",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "water-passes-screen-2",
+              "operation": "follow_path",
+              "sequence_order": 4,
+              "start_time_seconds": 0.9,
+              "end_time_seconds": 5.9,
+              "duration_seconds": 5.0,
+              "parameters": {
+                "path": [
+                  [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    -4.0,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    0.6,
+                    0.45,
+                    0.71
+                  ],
+                  [
+                    1.4,
+                    0.45,
+                    0.68
+                  ],
+                  [
+                    6.4,
+                    0.45,
+                    0.66
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "FLOW_MARKER_2",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            },
+            {
+              "action_id": "camera-push-to-screen",
+              "operation": "camera_move",
+              "sequence_order": 5,
+              "start_time_seconds": 0.2,
+              "end_time_seconds": 5.8,
+              "duration_seconds": 5.6,
+              "parameters": {
+                "destination_position": [
+                  -0.5,
+                  -8.5,
+                  4.6
+                ],
+                "destination_target": [
+                  0.8,
+                  0,
+                  0.7
+                ]
+              },
+              "easing": "linear",
+              "execution_mode": "parallel",
+              "parallel_group": "inflow"
+            }
+          ],
+          "layers": [],
+          "issues": [],
+          "execution_status": "ready"
+        }
+      },
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_42832ec7/rv_53c1860af5/image.png",
+        "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+        "filename": "Clip 1 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T10:36:23+00:00"
+      },
+      "flags": [],
+      "status": "needs_changes",
+      "status_reason": "Rejected by the reviewer.",
+      "generations": [
+        {
+          "generation_id": "gen_8921d588db",
+          "number": 1,
+          "request_id": "adf31472b1337a83",
+          "backend": "blender",
+          "backend_mode": "auto",
+          "provider_label": "Blender (deterministic 3D render)",
+          "model": null,
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Inlet channel, Bar screen, Screened debris; preserve its shape and appearance throughout the shot. Starting state: Wastewater carrying floating debris enters the upstream end of the inlet channel.. Action: Wastewater flows down the inlet channel; a bar screen catches floating debris while the water passes into the screening chamber.. Ending state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left, Slow push-in toward the bar screen. Props: Inlet channel; Bar screen; Screened debris. No extra or duplicate props. Blocking: Keep the whole bar screen and the channel in frame. Lens: 32 mm. Avoid: No people; No text; No labels; No logos; No debris passing through the screen Visual: Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.. Relevant props: Open concrete channel carrying incoming wastewater, Grey concrete channel with brown water, Row of vertical galvanised steel bars across the channel, Six evenly spaced steel bars, Plastic bottle, rag and twig caught on the bar screen. Subject state: No characters are present.. Environment: Plant yard in soft overcast daylight; inlet channel and screening chamber visible.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show large debris being separated from the water.. Visual continuity: Grey concrete, galvanised steel and overcast daylight shared by all three scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "84c5b21ebebd6bc3",
+          "created_at": "2026-11-23T11:04:19+00:00",
+          "started_at": "2026-11-23T11:04:19+00:00",
+          "finished_at": "2026-11-23T11:05:32+00:00",
+          "workflow_id": "workflow_c4a669c364864d95a8cd15fb33587aaf",
+          "run_directory": "clips/clip_f1f710c8/generations/gen_8921d588db/run_20261123T110419Z_c4a669c3",
+          "output_path": "clips/clip_f1f710c8/generations/gen_8921d588db/run_20261123T110419Z_c4a669c3/scene_001.mp4",
+          "output_sha256": "01e29d7463668445300acdf51bb8ac547c2fd690b592273126207a0430a5ab11",
+          "thumbnail_path": "clips/clip_f1f710c8/generations/gen_8921d588db/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "size_bytes": 481541
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "rejected",
+          "approval_decided_at": "2026-11-23T11:08:14+00:00",
+          "approval_note": "Rejected by the reviewer.",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": null,
+            "final_credits": null,
+            "plan_estimate": {
+              "status": "provider_credits_not_applicable",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "No hosted provider request is planned for this backend."
+            }
+          },
+          "first_frame_source": "blender_render",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": false,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:04:19+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:04:23+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:05:31+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:05:31+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:05:31+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:05:32+00:00",
+              "event": "completed"
+            }
+          ]
+        }
+      ],
+      "approved_generation_id": null,
+      "content_revision": 2,
+      "updated_at": "2026-11-23T10:36:23+00:00"
+    },
+    {
+      "clip_id": "clip_8c595f2f",
+      "scene_id": "scene_002",
+      "name": "Clip 2",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_002"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "SETTLING_TANK",
+          "SLUDGE"
+        ],
+        "action": "Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.",
+        "dialogue": null,
+        "visual_description": "Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.",
+        "camera": {
+          "shot_type": "Wide side cutaway",
+          "angle": "Slightly elevated front view of the open tank side",
+          "movement": "Locked cutaway view",
+          "lens": "30 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+          "required_start_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+        "shot_intent": "Show solids separating from clearer water.",
+        "visual_continuity": "Water is clearer than in the inlet channel; same concrete and steel materials.",
+        "negative_prompt": "people, text, labels, logos, foam, solids rising",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 6,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Cutaway of a long rectangular concrete settling tank. Dark suspended solids sink slowly to the floor and build a sludge layer, while clearer water near the surface moves toward the outlet weir.",
+          "narrative_action": "Solids settle to the tank floor while clearer surface water flows to the outlet weir.",
+          "shot_intent": "Show the separation of heavy solids from clearer water.",
+          "visual_continuity": "Same plant materials and daylight as the screening scene; the water is noticeably less murky than in the inlet channel.",
+          "negative_prompt": "No people, text, labels, logos, foam, or solids rising.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+          "environment": {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "description": "Outdoor concrete treatment units connected in a straight process line.",
+            "visual_style": "Grey concrete and galvanised steel",
+            "lighting": "Soft overcast daylight"
+          },
+          "camera": {
+            "shot_type": "Wide side cutaway",
+            "angle": "Slightly elevated front view of the open tank side",
+            "movement": "Locked cutaway view",
+            "position": [
+              0.0,
+              -15.0,
+              5.5
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.1
+            ],
+            "lens_mm": 30.0
+          },
+          "lighting": {
+            "key": "Soft overcast daylight from above",
+            "fill": "Gentle sky fill"
+          },
+          "entry_state": {
+            "summary": "Screened wastewater fills the tank; solids are suspended at mid-depth.",
+            "entity_states": {
+              "SLUDGE_LAYER": "Thin layer on the floor."
+            }
+          },
+          "exit_state": {
+            "summary": "Solids rest on the floor inside a thicker sludge layer; clearer water spills over the weir.",
+            "entity_states": {
+              "SLUDGE_LAYER": "Visibly thicker."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "PLANT",
+              "name": "Wastewater treatment plant process line",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Concrete process units on a paved yard."
+              }
+            },
+            {
+              "entity_id": "GROUND",
+              "name": "Paved plant yard",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                -0.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                26,
+                12,
+                0.1
+              ],
+              "appearance": {
+                "color": [
+                  0.42,
+                  0.43,
+                  0.42,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "TANK_FLOOR",
+              "name": "Settling tank floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                4.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "TANK_WALL_BACK",
+              "name": "Settling tank back wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                2.3,
+                1.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                0.2,
+                2.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "TANK_WALL_INLET",
+              "name": "Settling tank inlet wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -6.1,
+                0,
+                1.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.2,
+                4.4,
+                2.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "OUTLET_WEIR",
+              "name": "Outlet weir wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                6.1,
+                0,
+                1.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.2,
+                4.4,
+                2.1
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "INLET_PIPE",
+              "name": "Inlet pipe from screening",
+              "entity_type": "pipe",
+              "shape": "cylinder",
+              "position": [
+                -7.2,
+                0,
+                1.6
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.5,
+                2.0
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "WATER_SURFACE",
+              "name": "Settling tank water surface",
+              "entity_type": "fluid_surface",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                2.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                4.4,
+                0.04
+              ],
+              "appearance": {
+                "color": [
+                  0.46,
+                  0.5,
+                  0.46,
+                  1.0
+                ],
+                "roughness": 0.1
+              }
+            },
+            {
+              "entity_id": "SLUDGE_LAYER",
+              "name": "Settled sludge layer",
+              "entity_type": "sediment",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                0.24
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                11.8,
+                4.2,
+                0.08
+              ],
+              "appearance": {
+                "color": [
+                  0.25,
+                  0.19,
+                  0.12,
+                  1.0
+                ],
+                "roughness": 0.95
+              }
+            },
+            {
+              "entity_id": "SOLID_1",
+              "name": "Suspended solid particle 1",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -4.5,
+                -0.8,
+                1.7
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_2",
+              "name": "Suspended solid particle 2",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -3.0,
+                0.6,
+                1.5
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_3",
+              "name": "Suspended solid particle 3",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -1.5,
+                -0.2,
+                1.8
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_4",
+              "name": "Suspended solid particle 4",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                0.0,
+                0.9,
+                1.4
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_5",
+              "name": "Suspended solid particle 5",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                1.5,
+                -0.9,
+                1.6
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_6",
+              "name": "Suspended solid particle 6",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                3.0,
+                0.3,
+                1.75
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "CLEAR_WATER_MARKER_1",
+              "name": "Clearer water marker 1",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -5.5,
+                -0.8,
+                2.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.6,
+                0.25,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.45,
+                  0.62,
+                  0.66,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "CLEAR_WATER_MARKER_2",
+              "name": "Clearer water marker 2",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -5.5,
+                0.8,
+                2.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.6,
+                0.25,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.45,
+                  0.62,
+                  0.66,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "solid-1-settles",
+              "operation": "settle",
+              "sequence_order": 0,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 3.5,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -3.9,
+                  -0.8,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_1",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-2-settles",
+              "operation": "settle",
+              "sequence_order": 1,
+              "start_time_seconds": 0.7,
+              "end_time_seconds": 3.9,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -2.4,
+                  0.6,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_2",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-3-settles",
+              "operation": "settle",
+              "sequence_order": 2,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 4.3,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -0.9,
+                  -0.2,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_3",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-4-settles",
+              "operation": "settle",
+              "sequence_order": 3,
+              "start_time_seconds": 1.5,
+              "end_time_seconds": 4.7,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  0.6,
+                  0.9,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_4",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-5-settles",
+              "operation": "settle",
+              "sequence_order": 4,
+              "start_time_seconds": 1.9,
+              "end_time_seconds": 5.1,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  2.1,
+                  -0.9,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_5",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-6-settles",
+              "operation": "settle",
+              "sequence_order": 5,
+              "start_time_seconds": 2.3,
+              "end_time_seconds": 5.5,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  3.6,
+                  0.3,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_6",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "clear-water-1-to-weir",
+              "operation": "follow_path",
+              "sequence_order": 6,
+              "start_time_seconds": 0.5,
+              "end_time_seconds": 5.7,
+              "duration_seconds": 5.2,
+              "parameters": {
+                "path": [
+                  [
+                    -5.5,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    -1.0,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    3.5,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    6.1,
+                    -0.8,
+                    2.14
+                  ],
+                  [
+                    6.9,
+                    -0.8,
+                    1.9
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "CLEAR_WATER_MARKER_1",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "clear-water-2-to-weir",
+              "operation": "follow_path",
+              "sequence_order": 7,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 5.7,
+              "duration_seconds": 4.6,
+              "parameters": {
+                "path": [
+                  [
+                    -5.5,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    -1.0,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    3.5,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    6.1,
+                    0.8,
+                    2.14
+                  ],
+                  [
+                    6.9,
+                    0.8,
+                    1.9
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "CLEAR_WATER_MARKER_2",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "sludge-layer-builds",
+              "operation": "scale",
+              "sequence_order": 9,
+              "start_time_seconds": 1.0,
+              "end_time_seconds": 5.6,
+              "duration_seconds": 4.6,
+              "parameters": {
+                "initial_scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "destination_scale": [
+                  1.0,
+                  1.0,
+                  3.0
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SLUDGE_LAYER",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            }
+          ],
+          "layers": [],
+          "issues": [],
+          "execution_status": "ready"
+        }
+      },
+      "original_scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "SETTLING_TANK",
+          "SLUDGE"
+        ],
+        "action": "Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.",
+        "dialogue": null,
+        "visual_description": "Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.",
+        "camera": {
+          "shot_type": "Wide side cutaway",
+          "angle": "Slightly elevated front view of the open tank side",
+          "movement": "Locked cutaway view",
+          "lens": "30 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+          "required_start_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+        "shot_intent": "Show solids separating from clearer water.",
+        "visual_continuity": "Water is clearer than in the inlet channel; same concrete and steel materials.",
+        "negative_prompt": "people, text, labels, logos, foam, solids rising",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 6,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Cutaway of a long rectangular concrete settling tank. Dark suspended solids sink slowly to the floor and build a sludge layer, while clearer water near the surface moves toward the outlet weir.",
+          "narrative_action": "Solids settle to the tank floor while clearer surface water flows to the outlet weir.",
+          "shot_intent": "Show the separation of heavy solids from clearer water.",
+          "visual_continuity": "Same plant materials and daylight as the screening scene; the water is noticeably less murky than in the inlet channel.",
+          "negative_prompt": "No people, text, labels, logos, foam, or solids rising.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+          "environment": {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "description": "Outdoor concrete treatment units connected in a straight process line.",
+            "visual_style": "Grey concrete and galvanised steel",
+            "lighting": "Soft overcast daylight"
+          },
+          "camera": {
+            "shot_type": "Wide side cutaway",
+            "angle": "Slightly elevated front view of the open tank side",
+            "movement": "Locked cutaway view",
+            "position": [
+              0.0,
+              -15.0,
+              5.5
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.1
+            ],
+            "lens_mm": 30.0
+          },
+          "lighting": {
+            "key": "Soft overcast daylight from above",
+            "fill": "Gentle sky fill"
+          },
+          "entry_state": {
+            "summary": "Screened wastewater fills the tank; solids are suspended at mid-depth.",
+            "entity_states": {
+              "SLUDGE_LAYER": "Thin layer on the floor."
+            }
+          },
+          "exit_state": {
+            "summary": "Solids rest on the floor inside a thicker sludge layer; clearer water spills over the weir.",
+            "entity_states": {
+              "SLUDGE_LAYER": "Visibly thicker."
+            }
+          },
+          "entities": [
+            {
+              "entity_id": "PLANT",
+              "name": "Wastewater treatment plant process line",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Concrete process units on a paved yard."
+              }
+            },
+            {
+              "entity_id": "GROUND",
+              "name": "Paved plant yard",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                -0.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                26,
+                12,
+                0.1
+              ],
+              "appearance": {
+                "color": [
+                  0.42,
+                  0.43,
+                  0.42,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "TANK_FLOOR",
+              "name": "Settling tank floor",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                0.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                4.4,
+                0.2
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "TANK_WALL_BACK",
+              "name": "Settling tank back wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                0,
+                2.3,
+                1.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                0.2,
+                2.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "TANK_WALL_INLET",
+              "name": "Settling tank inlet wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                -6.1,
+                0,
+                1.3
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.2,
+                4.4,
+                2.6
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "OUTLET_WEIR",
+              "name": "Outlet weir wall",
+              "entity_type": "structure",
+              "shape": "box",
+              "position": [
+                6.1,
+                0,
+                1.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.2,
+                4.4,
+                2.1
+              ],
+              "appearance": {
+                "color": [
+                  0.62,
+                  0.62,
+                  0.6,
+                  1.0
+                ],
+                "roughness": 0.85
+              }
+            },
+            {
+              "entity_id": "INLET_PIPE",
+              "name": "Inlet pipe from screening",
+              "entity_type": "pipe",
+              "shape": "cylinder",
+              "position": [
+                -7.2,
+                0,
+                1.6
+              ],
+              "orientation": [
+                0,
+                1.5708,
+                0
+              ],
+              "dimensions": [
+                0.5,
+                0.5,
+                2.0
+              ],
+              "appearance": {
+                "color": [
+                  0.55,
+                  0.58,
+                  0.62,
+                  1.0
+                ],
+                "metallic": 0.85,
+                "roughness": 0.35
+              }
+            },
+            {
+              "entity_id": "WATER_SURFACE",
+              "name": "Settling tank water surface",
+              "entity_type": "fluid_surface",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                2.05
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                12,
+                4.4,
+                0.04
+              ],
+              "appearance": {
+                "color": [
+                  0.46,
+                  0.5,
+                  0.46,
+                  1.0
+                ],
+                "roughness": 0.1
+              }
+            },
+            {
+              "entity_id": "SLUDGE_LAYER",
+              "name": "Settled sludge layer",
+              "entity_type": "sediment",
+              "shape": "box",
+              "position": [
+                0,
+                0,
+                0.24
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                11.8,
+                4.2,
+                0.08
+              ],
+              "appearance": {
+                "color": [
+                  0.25,
+                  0.19,
+                  0.12,
+                  1.0
+                ],
+                "roughness": 0.95
+              }
+            },
+            {
+              "entity_id": "SOLID_1",
+              "name": "Suspended solid particle 1",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -4.5,
+                -0.8,
+                1.7
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_2",
+              "name": "Suspended solid particle 2",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -3.0,
+                0.6,
+                1.5
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_3",
+              "name": "Suspended solid particle 3",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                -1.5,
+                -0.2,
+                1.8
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_4",
+              "name": "Suspended solid particle 4",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                0.0,
+                0.9,
+                1.4
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_5",
+              "name": "Suspended solid particle 5",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                1.5,
+                -0.9,
+                1.6
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "SOLID_6",
+              "name": "Suspended solid particle 6",
+              "entity_type": "particle",
+              "shape": "sphere",
+              "position": [
+                3.0,
+                0.3,
+                1.75
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.22,
+                0.22,
+                0.22
+              ],
+              "appearance": {
+                "color": [
+                  0.3,
+                  0.22,
+                  0.13,
+                  1.0
+                ],
+                "roughness": 0.9
+              }
+            },
+            {
+              "entity_id": "CLEAR_WATER_MARKER_1",
+              "name": "Clearer water marker 1",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -5.5,
+                -0.8,
+                2.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.6,
+                0.25,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.45,
+                  0.62,
+                  0.66,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            },
+            {
+              "entity_id": "CLEAR_WATER_MARKER_2",
+              "name": "Clearer water marker 2",
+              "entity_type": "flow_indicator",
+              "shape": "box",
+              "position": [
+                -5.5,
+                0.8,
+                2.1
+              ],
+              "orientation": [
+                0,
+                0,
+                0
+              ],
+              "dimensions": [
+                0.6,
+                0.25,
+                0.03
+              ],
+              "appearance": {
+                "color": [
+                  0.45,
+                  0.62,
+                  0.66,
+                  1.0
+                ],
+                "roughness": 0.2
+              }
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "solid-1-settles",
+              "operation": "settle",
+              "sequence_order": 0,
+              "start_time_seconds": 0.3,
+              "end_time_seconds": 3.5,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -3.9,
+                  -0.8,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_1",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-2-settles",
+              "operation": "settle",
+              "sequence_order": 1,
+              "start_time_seconds": 0.7,
+              "end_time_seconds": 3.9,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -2.4,
+                  0.6,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_2",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-3-settles",
+              "operation": "settle",
+              "sequence_order": 2,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 4.3,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  -0.9,
+                  -0.2,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_3",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-4-settles",
+              "operation": "settle",
+              "sequence_order": 3,
+              "start_time_seconds": 1.5,
+              "end_time_seconds": 4.7,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  0.6,
+                  0.9,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_4",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-5-settles",
+              "operation": "settle",
+              "sequence_order": 4,
+              "start_time_seconds": 1.9,
+              "end_time_seconds": 5.1,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  2.1,
+                  -0.9,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_5",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "solid-6-settles",
+              "operation": "settle",
+              "sequence_order": 5,
+              "start_time_seconds": 2.3,
+              "end_time_seconds": 5.5,
+              "duration_seconds": 3.2,
+              "parameters": {
+                "destination_position": [
+                  3.6,
+                  0.3,
+                  0.36
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SOLID_6",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "clear-water-1-to-weir",
+              "operation": "follow_path",
+              "sequence_order": 6,
+              "start_time_seconds": 0.5,
+              "end_time_seconds": 5.7,
+              "duration_seconds": 5.2,
+              "parameters": {
+                "path": [
+                  [
+                    -5.5,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    -1.0,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    3.5,
+                    -0.8,
+                    2.1
+                  ],
+                  [
+                    6.1,
+                    -0.8,
+                    2.14
+                  ],
+                  [
+                    6.9,
+                    -0.8,
+                    1.9
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "CLEAR_WATER_MARKER_1",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "clear-water-2-to-weir",
+              "operation": "follow_path",
+              "sequence_order": 7,
+              "start_time_seconds": 1.1,
+              "end_time_seconds": 5.7,
+              "duration_seconds": 4.6,
+              "parameters": {
+                "path": [
+                  [
+                    -5.5,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    -1.0,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    3.5,
+                    0.8,
+                    2.1
+                  ],
+                  [
+                    6.1,
+                    0.8,
+                    2.14
+                  ],
+                  [
+                    6.9,
+                    0.8,
+                    1.9
+                  ]
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "CLEAR_WATER_MARKER_2",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            },
+            {
+              "action_id": "sludge-layer-builds",
+              "operation": "scale",
+              "sequence_order": 9,
+              "start_time_seconds": 1.0,
+              "end_time_seconds": 5.6,
+              "duration_seconds": 4.6,
+              "parameters": {
+                "initial_scale": [
+                  1.0,
+                  1.0,
+                  1.0
+                ],
+                "destination_scale": [
+                  1.0,
+                  1.0,
+                  3.0
+                ]
+              },
+              "easing": "ease_in_out",
+              "target_entity_id": "SLUDGE_LAYER",
+              "execution_mode": "parallel",
+              "parallel_group": "sedimentation"
+            }
+          ],
+          "layers": [],
+          "issues": [],
+          "execution_status": "ready"
+        }
+      },
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_4cc9bd46/rv_5362345c30/image.png",
+        "sha256": "d1928225e63c2cea0bad29e65996a414d16bf13a7cb090bc27dd36d7a190a9f1",
+        "filename": "Clip 2 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T10:36:27+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 2,
+      "updated_at": "2026-11-23T10:36:27+00:00"
+    },
+    {
+      "clip_id": "clip_5af1c94b",
+      "scene_id": "scene_003",
+      "name": "Clip 3",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_003"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 5,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "AERATION_TANK",
+          "AIR_DIFFUSERS"
+        ],
+        "action": "Settled water enters an aeration tank; diffusers on the floor release streams of fine air bubbles that rise and churn the water in a rolling circulation.",
+        "dialogue": null,
+        "visual_description": "Cutaway of a deep concrete aeration tank; columns of fine bubbles rise from floor diffusers and the greyish-brown water turns over vigorously.",
+        "camera": {
+          "shot_type": "Medium cutaway",
+          "angle": "Eye level with the tank wall section",
+          "movement": "Slow lateral tracking along the tank",
+          "lens": "35 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+          "required_start_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the diffuser grid and the water surface in frame.",
+        "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+        "visual_continuity": "Same concrete and steel materials and overcast daylight as the previous scenes.",
+        "negative_prompt": "people, text, labels, logos, fish, splashing over the walls",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 5,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "AERATION_TANK",
+          "AIR_DIFFUSERS"
+        ],
+        "action": "Settled water enters an aeration tank; diffusers on the floor release streams of fine air bubbles that rise and churn the water in a rolling circulation.",
+        "dialogue": null,
+        "visual_description": "Cutaway of a deep concrete aeration tank; columns of fine bubbles rise from floor diffusers and the greyish-brown water turns over vigorously.",
+        "camera": {
+          "shot_type": "Medium cutaway",
+          "angle": "Eye level with the tank wall section",
+          "movement": "Slow lateral tracking along the tank",
+          "lens": "35 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+          "required_start_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the diffuser grid and the water surface in frame.",
+        "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+        "visual_continuity": "Same concrete and steel materials and overcast daylight as the previous scenes.",
+        "negative_prompt": "people, text, labels, logos, fish, splashing over the walls",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_112cd504/rv_b99992ae1c/image.png",
+        "sha256": "f07757059431a6fa8b9c70d5cdd6982ba0526e98558cbc9e67b4c941156b2c80",
+        "filename": "Clip 3 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T10:36:35+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 2,
+      "updated_at": "2026-11-23T10:36:35+00:00"
+    }
+  ],
+  "archived_clips": [],
+  "compilations": [],
+  "reference_slots": [
+    {
+      "slot_id": "ref_42832ec7",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_f1f710c8",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — first frame",
+      "purpose": "Optional: this clip has a structured scene specification, so Blender can render its own first frame from geometry. An approved image is used if an AI video backend is chosen.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_53c1860af5",
+          "number": 1,
+          "request_id": "6d96f479062d2259:0",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Wide three-quarter cutaway establishing; complete scene setup; Props: Inlet channel; Bar screen; Screened debris; Keep the whole bar screen and the channel in frame; Wastewater carrying floating debris enters the upstream end of the inlet channel; Natural scale; clean background; no duplicates; Elevated oblique from the front-left; Soft overcast daylight",
+          "negative_prompt": "low quality, blurry, watermark, logo, people, text, labels, logos, debris passing through the screen",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:27:02+00:00",
+          "finished_at": "2026-11-23T10:28:36+00:00",
+          "path": "references/ref_42832ec7/rv_53c1860af5/image.png",
+          "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "8a41904869454cc0"
+        }
+      ],
+      "approved_version_id": "rv_53c1860af5",
+      "approved_at": "2026-11-23T10:36:23+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    },
+    {
+      "slot_id": "ref_7dda4e4b",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_f1f710c8",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — end state",
+      "purpose": "The scene changes substantially between its start and end state; this key frame lets you review the intended end state. It is a review aid: the current video integrations accept only a first frame.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_7f2c7010d5",
+          "number": 1,
+          "request_id": "6d96f479062d2259:1",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "End state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen. Setting: Wastewater treatment plant process line. Visible: Inlet channel, Bar screen, Screened debris. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left. Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Grey concrete, galvanised steel and overcast daylight shared by all three scenes. Soft overcast daylight.",
+          "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:28:36+00:00",
+          "finished_at": "2026-11-23T10:29:53+00:00",
+          "path": "references/ref_7dda4e4b/rv_7f2c7010d5/image.png",
+          "sha256": "82289bf48e9a570a18d6cd177032cbdd841bccb232b4733f3c902f1c691b6888",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "8a41904869454cc0"
+        }
+      ],
+      "approved_version_id": "rv_7f2c7010d5",
+      "approved_at": "2026-11-23T10:36:25+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    },
+    {
+      "slot_id": "ref_4cc9bd46",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_8c595f2f",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — first frame",
+      "purpose": "Optional: this clip has a structured scene specification, so Blender can render its own first frame from geometry. An approved image is used if an AI video backend is chosen.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_5362345c30",
+          "number": 1,
+          "request_id": "6d96f479062d2259:2",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Wide side cutaway establishing; complete scene setup; Props: Rectangular settling tank; Sludge layer; Keep the full tank length, the inlet pipe and the outlet weir in frame; Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen; Natural scale; clean background; no duplicates; Soft overcast daylight",
+          "negative_prompt": "low quality, blurry, watermark, logo, people, text, labels, logos, foam, solids rising",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:29:53+00:00",
+          "finished_at": "2026-11-23T10:31:21+00:00",
+          "path": "references/ref_4cc9bd46/rv_5362345c30/image.png",
+          "sha256": "d1928225e63c2cea0bad29e65996a414d16bf13a7cb090bc27dd36d7a190a9f1",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "5f8b91ac56d20ae2"
+        }
+      ],
+      "approved_version_id": "rv_5362345c30",
+      "approved_at": "2026-11-23T10:36:27+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    },
+    {
+      "slot_id": "ref_bffef184",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_8c595f2f",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — end state",
+      "purpose": "The scene changes substantially between its start and end state; this key frame lets you review the intended end state. It is a review aid: the current video integrations accept only a first frame.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_c69bf0287b",
+          "number": 1,
+          "request_id": "6d96f479062d2259:3",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "End state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank. Setting: Wastewater treatment plant process line. Visible: Rectangular settling tank, Sludge layer. Camera: Wide side cutaway, Slightly elevated front view of the open tank side. Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Water is clearer than in the inlet channel; same concrete and steel materials. Soft overcast daylight.",
+          "negative_prompt": "people, text, labels, logos, foam, solids rising",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:31:21+00:00",
+          "finished_at": "2026-11-23T10:32:49+00:00",
+          "path": "references/ref_bffef184/rv_c69bf0287b/image.png",
+          "sha256": "86a68c1fc8884d618f0f0881211a2b790b89998dd46c72df25071fedb665db34",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "5f8b91ac56d20ae2"
+        }
+      ],
+      "approved_version_id": "rv_c69bf0287b",
+      "approved_at": "2026-11-23T10:36:28+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    },
+    {
+      "slot_id": "ref_112cd504",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_5af1c94b",
+      "scene_id": "scene_003",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 3 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_b99992ae1c",
+          "number": 1,
+          "request_id": "6d96f479062d2259:4",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Medium cutaway establishing; complete scene setup; Props: Aeration tank; Air diffusers; Keep the diffuser grid and the water surface in frame; A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank; Natural scale; clean background; no duplicates; Eye level with the tank wall section",
+          "negative_prompt": "low quality, blurry, watermark, logo, people, text, labels, logos, fish, splashing over the walls",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:32:49+00:00",
+          "finished_at": "2026-11-23T10:34:17+00:00",
+          "path": "references/ref_112cd504/rv_b99992ae1c/image.png",
+          "sha256": "f07757059431a6fa8b9c70d5cdd6982ba0526e98558cbc9e67b4c941156b2c80",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "f3464059e733bffc"
+        }
+      ],
+      "approved_version_id": "rv_b99992ae1c",
+      "approved_at": "2026-11-23T10:36:35+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    },
+    {
+      "slot_id": "ref_4a248954",
+      "kind": "subject",
+      "role": "subject",
+      "clip_id": null,
+      "scene_id": null,
+      "subject_type": "location",
+      "subject_id": "PLANT",
+      "label": "Location: Wastewater treatment plant process line",
+      "purpose": "Appears in 3 clips (Clip 1, Clip 2, Clip 3). An approved image is a shared visual anchor for reviewing consistency across those clips.",
+      "required": false,
+      "related_clip_ids": [
+        "clip_f1f710c8",
+        "clip_8c595f2f",
+        "clip_5af1c94b"
+      ],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_ca7fd226ff",
+          "number": 1,
+          "request_id": "6d96f479062d2259:5",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Environment reference of Wastewater treatment plant process line, wide establishing view, no people. Outdoor concrete treatment units connected in a straight process line on a paved yard. Soft overcast daylight. Grey concrete units with galvanised steel fittings under overcast daylight. Clean industrial 3D cutaway, grey concrete and galvanised steel.",
+          "negative_prompt": "people, text, watermark",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T10:27:02+00:00",
+          "started_at": "2026-11-23T10:34:17+00:00",
+          "finished_at": "2026-11-23T10:35:45+00:00",
+          "path": "references/ref_4a248954/rv_ca7fd226ff/image.png",
+          "sha256": "ae3e4bf1fcd44d54e1120641c1bf52c318a4cf6ccf6b7d597f3cd515558506b6",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": null
+        }
+      ],
+      "approved_version_id": "rv_ca7fd226ff",
+      "approved_at": "2026-11-23T10:36:37+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T10:26:34+00:00"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-23T10:25:13+00:00",
+      "event": "project_created",
+      "detail": "Waster_water"
+    },
+    {
+      "at": "2026-11-23T10:25:39+00:00",
+      "event": "storyboard_uploaded",
+      "detail": "wastewater_treatment_basic.json: 3 scenes"
+    },
+    {
+      "at": "2026-11-23T10:26:34+00:00",
+      "event": "references_planned",
+      "detail": "{\"added\": 6, \"archived\": 0, \"restored\": 0}"
+    },
+    {
+      "at": "2026-11-23T10:27:02+00:00",
+      "event": "references_queued",
+      "detail": "6 image(s)"
+    },
+    {
+      "at": "2026-11-23T10:36:23+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_42832ec7\", \"version_id\": \"rv_53c1860af5\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_f1f710c8\"}"
+    },
+    {
+      "at": "2026-11-23T10:36:25+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_7dda4e4b\", \"version_id\": \"rv_7f2c7010d5\"}"
+    },
+    {
+      "at": "2026-11-23T10:36:27+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_4cc9bd46\", \"version_id\": \"rv_5362345c30\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_8c595f2f\"}"
+    },
+    {
+      "at": "2026-11-23T10:36:28+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_bffef184\", \"version_id\": \"rv_c69bf0287b\"}"
+    },
+    {
+      "at": "2026-11-23T10:36:35+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_112cd504\", \"version_id\": \"rv_b99992ae1c\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_5af1c94b\"}"
+    },
+    {
+      "at": "2026-11-23T10:36:37+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_4a248954\", \"version_id\": \"rv_ca7fd226ff\"}"
+    },
+    {
+      "at": "2026-11-23T11:04:19+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 1 v1 via Blender (deterministic 3D render)"
+    },
+    {
+      "at": "2026-11-23T11:05:32+00:00",
+      "event": "generation_completed",
+      "detail": "gen_8921d588db"
+    },
+    {
+      "at": "2026-11-23T11:08:14+00:00",
+      "event": "clip_rejected",
+      "detail": "Clip 1"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Side cutaway of a deep rectangular concrete aeration tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is completely full of calm, opaque greyish-brown mixed liquor (wastewater with suspended biological floc), so the water is murky, not clear. A regular grid of round membrane disc air diffusers sits directly on the clean concrete floor, connected by a steel air header pipe; only a few first fine bubbles are starting to rise. No sludge layer, no outlet weir, no waterfall. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T11:39:26.259775+00:00",
+  "status": "completed",
+  "task_id": "ed3fe3b6-06e3-4d23-81f8-e043d0ee99a9",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\references\\ref_4fc8c4dd\\rv_ca9e6d9106\\image.png",
+  "completed_at_utc": "2026-11-23T11:40:41.476423+00:00"
+}

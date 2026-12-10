@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -21,6 +22,17 @@ class VideoInfo:
     audio_codec: str | None
     audio_sample_rate: int | None
     audio_channels: int | None
+
+
+@dataclass(frozen=True)
+class VideoOverlay:
+    path: str | Path
+    start_time_seconds: float = 0.0
+    end_time_seconds: float | None = None
+    position: tuple[float, float] = (0.0, 0.0)
+    scale: tuple[float, float] = (1.0, 1.0)
+    opacity: float = 1.0
+    z_order: int = 0
 
 
 def get_ffmpeg() -> str:
@@ -73,7 +85,12 @@ def get_ffprobe() -> str:
 
 
 def _parse_fraction(value: object, description: str) -> Fraction:
-    if not isinstance(value, str) or value in {"", "N/A", "0/0"}:
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (str, int, float, Fraction))
+        or (isinstance(value, str) and value in {"", "N/A", "0/0"})
+        or (isinstance(value, float) and not math.isfinite(value))
+    ):
         raise ValueError(f"Video {description} is missing or invalid: {value!r}")
     try:
         parsed = Fraction(value)
@@ -84,6 +101,44 @@ def _parse_fraction(value: object, description: str) -> Fraction:
     if parsed <= 0:
         raise ValueError(f"Video {description} must be positive: {value!r}")
     return parsed
+
+
+def _parse_aspect_ratio(value: str) -> Fraction:
+    try:
+        width, height = (int(part) for part in value.split(":"))
+        ratio = Fraction(width, height)
+    except (AttributeError, ValueError, ZeroDivisionError) as exc:
+        raise ValueError(
+            f"Target aspect ratio is invalid: {value!r}"
+        ) from exc
+    if ratio <= 0:
+        raise ValueError(f"Target aspect ratio must be positive: {value!r}")
+    return ratio
+
+
+def _padded_dimensions(
+    width: int,
+    height: int,
+    aspect_ratio: Fraction,
+) -> tuple[int, int]:
+    if Fraction(width, height) > aspect_ratio:
+        output_width = width
+        output_height = (
+            width * aspect_ratio.denominator
+            + aspect_ratio.numerator
+            - 1
+        ) // aspect_ratio.numerator
+    else:
+        output_height = height
+        output_width = (
+            height * aspect_ratio.numerator
+            + aspect_ratio.denominator
+            - 1
+        ) // aspect_ratio.denominator
+    return (
+        output_width + output_width % 2,
+        output_height + output_height % 2,
+    )
 
 
 def probe_video(video_path: str | Path) -> VideoInfo:
@@ -199,6 +254,311 @@ def probe_video(video_path: str | Path) -> VideoInfo:
     )
 
 
+def extract_first_frame(
+    video_path: str | Path,
+    output_path: str | Path,
+    *,
+    resolution: tuple[int, int] | None = None,
+) -> Path:
+    source = Path(video_path)
+    if not source.is_file():
+        raise FileNotFoundError(f"Video not found: {source}")
+    output = Path(output_path)
+    if output.exists():
+        raise FileExistsError(f"Refusing to overwrite preserved frame: {output}")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    command = [get_ffmpeg(), "-v", "error", "-i", str(source)]
+    if resolution is not None:
+        width = resolution[0] + resolution[0] % 2
+        height = resolution[1] + resolution[1] % 2
+        command.extend(
+            [
+                "-vf",
+                (
+                    f"scale={width}:{height}:"
+                    "force_original_aspect_ratio=decrease,"
+                    f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,"
+                    "setsar=1"
+                ),
+            ]
+        )
+    command.extend(
+        ["-frames:v", "1", "-update", "1", str(output)]
+    )
+    subprocess.run(command, check=True)
+    if not output.is_file() or output.stat().st_size == 0:
+        raise RuntimeError(f"FFmpeg did not extract a first frame from {source}.")
+    return output
+
+
+def create_still_video(
+    image_path: str | Path,
+    output_path: str | Path,
+    *,
+    duration_seconds: float,
+    frame_rate: Fraction | str,
+    resolution: tuple[int, int],
+) -> Path:
+    image = Path(image_path)
+    if not image.is_file():
+        raise FileNotFoundError(f"Image not found: {image}")
+    output = Path(output_path)
+    if output.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite preserved local media output: {output}"
+        )
+    if duration_seconds <= 0 or not math.isfinite(duration_seconds):
+        raise ValueError("Still-video duration must be positive and finite.")
+    if len(resolution) != 2 or any(value <= 0 for value in resolution):
+        raise ValueError("Still-video resolution dimensions must be positive.")
+    fps = (
+        frame_rate
+        if isinstance(frame_rate, Fraction)
+        else _parse_fraction(frame_rate, "target frame rate")
+    )
+    if fps <= 0:
+        raise ValueError("Still-video frame rate must be positive.")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    frame_count = calculate_scene_frame_counts([duration_seconds], fps)[0]
+    width = resolution[0] + resolution[0] % 2
+    height = resolution[1] + resolution[1] % 2
+    command = [
+        get_ffmpeg(),
+        "-y",
+        "-loop",
+        "1",
+        "-framerate",
+        f"{fps.numerator}/{fps.denominator}",
+        "-i",
+        str(image),
+        "-vf",
+        (
+            f"scale={width}:{height}:force_original_aspect_ratio=decrease,"
+            f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black,"
+            "setsar=1,format=yuv420p"
+        ),
+        "-frames:v",
+        str(frame_count),
+        "-r",
+        f"{fps.numerator}/{fps.denominator}",
+        "-fps_mode",
+        "cfr",
+        "-an",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-movflags",
+        "+faststart",
+        str(output),
+    ]
+    subprocess.run(command, check=True)
+    result = probe_video(output)
+    if result.frame_count != frame_count or result.frame_rate != fps:
+        raise RuntimeError(
+            f"Still-video output has {result.frame_count} frames at "
+            f"{result.frame_rate}; expected {frame_count} at {fps}."
+        )
+    return output
+
+
+def composite_video_layers(
+    base_video_path: str | Path,
+    overlays: Sequence[VideoOverlay],
+    output_path: str | Path,
+    *,
+    resolution: tuple[int, int] | None = None,
+    frame_rate: Fraction | str | None = None,
+    duration_seconds: float | None = None,
+) -> VideoInfo:
+    base = Path(base_video_path)
+    if not base.is_file():
+        raise FileNotFoundError(f"Base scene media was not found: {base}")
+    output = Path(output_path)
+    if output.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite preserved scene composite: {output}"
+        )
+    ordered_overlays = sorted(overlays, key=lambda item: item.z_order)
+    for overlay in ordered_overlays:
+        path = Path(overlay.path)
+        if not path.is_file():
+            raise FileNotFoundError(f"Overlay media was not found: {path}")
+        if (
+            not math.isfinite(overlay.start_time_seconds)
+            or overlay.start_time_seconds < 0
+            or (
+                overlay.end_time_seconds is not None
+                and (
+                    not math.isfinite(overlay.end_time_seconds)
+                    or overlay.end_time_seconds <= overlay.start_time_seconds
+                )
+            )
+        ):
+            raise ValueError("Overlay timing must be finite and ordered.")
+        if (
+            len(overlay.position) != 2
+            or any(not math.isfinite(value) or value < 0 for value in overlay.position)
+            or len(overlay.scale) != 2
+            or any(not math.isfinite(value) or value <= 0 for value in overlay.scale)
+            or not math.isfinite(overlay.opacity)
+            or not 0 <= overlay.opacity <= 1
+        ):
+            raise ValueError("Overlay position, scale, and opacity are invalid.")
+
+    base_info = probe_video(base)
+    fps = (
+        frame_rate
+        if isinstance(frame_rate, Fraction)
+        else (
+            _parse_fraction(frame_rate, "target frame rate")
+            if frame_rate is not None
+            else base_info.frame_rate
+        )
+    )
+    target_width, target_height = resolution or (
+        base_info.width,
+        base_info.height,
+    )
+    target_width += target_width % 2
+    target_height += target_height % 2
+    target_duration = (
+        base_info.duration_seconds
+        if duration_seconds is None
+        else Fraction(str(duration_seconds))
+    )
+    if target_duration <= 0 or target_duration > base_info.duration_seconds:
+        raise ValueError(
+            "The base media must cover the positive requested scene duration."
+        )
+    frame_count = calculate_scene_frame_counts([target_duration], fps)[0]
+    duration = Fraction(frame_count, 1) / fps
+    fps_text = f"{fps.numerator}/{fps.denominator}"
+    filter_parts = [
+        (
+            f"[0:v]fps=fps={fps_text}:round=near,"
+            f"scale={target_width}:{target_height}:"
+            "force_original_aspect_ratio=decrease,"
+            f"pad={target_width}:{target_height}:"
+            "(ow-iw)/2:(oh-ih)/2:color=black,"
+            "setsar=1,format=yuv420p,setpts=PTS-STARTPTS[base0]"
+        )
+    ]
+    previous_label = "base0"
+    input_args: list[str] = []
+    for index, overlay in enumerate(ordered_overlays, start=1):
+        overlay_path = Path(overlay.path)
+        if overlay_path.suffix.casefold() in {".png", ".jpg", ".jpeg", ".webp"}:
+            input_args.extend(
+                [
+                    "-loop",
+                    "1",
+                    "-framerate",
+                    fps_text,
+                    "-i",
+                    str(overlay_path),
+                ]
+            )
+        else:
+            input_args.extend(["-i", str(overlay_path)])
+        end_time = (
+            min(overlay.end_time_seconds, float(duration))
+            if overlay.end_time_seconds is not None
+            else float(duration)
+        )
+        x_position = round(overlay.position[0] * target_width)
+        y_position = round(overlay.position[1] * target_height)
+        input_index = index
+        overlay_label = f"overlay{index}"
+        result_label = f"base{index}"
+        filter_parts.append(
+            f"[{input_index}:v]fps=fps={fps_text}:round=near,"
+            f"scale=iw*{overlay.scale[0]:.9f}:"
+            f"ih*{overlay.scale[1]:.9f},"
+            "format=rgba,"
+            f"colorchannelmixer=aa={overlay.opacity:.9f},"
+            "setpts=PTS-STARTPTS"
+            f"[{overlay_label}]"
+        )
+        filter_parts.append(
+            f"[{previous_label}][{overlay_label}]overlay="
+            f"x={x_position}:y={y_position}:"
+            "eof_action=pass:shortest=0:format=auto:"
+            f"enable='between(t,{overlay.start_time_seconds:.9f},"
+            f"{end_time:.9f})'[{result_label}]"
+        )
+        previous_label = result_label
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary_output = output.with_name(
+        f".{output.stem}.composing{output.suffix}"
+    )
+    if temporary_output.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite temporary composition: {temporary_output}"
+        )
+    command = [
+        get_ffmpeg(),
+        "-y",
+        "-i",
+        str(base),
+        *input_args,
+        "-filter_complex",
+        ";".join(filter_parts),
+        "-map",
+        f"[{previous_label}]",
+        "-map",
+        "0:a?",
+        "-frames:v",
+        str(frame_count),
+        "-r",
+        fps_text,
+        "-fps_mode",
+        "cfr",
+        "-c:v",
+        "libx264",
+        "-preset",
+        "fast",
+        "-crf",
+        "18",
+        "-pix_fmt",
+        "yuv420p",
+        "-c:a",
+        "aac",
+        "-af",
+        f"atrim=duration={float(duration):.9f},asetpts=PTS-STARTPTS",
+        "-movflags",
+        "+faststart",
+        str(temporary_output),
+    ]
+    try:
+        subprocess.run(command, check=True)
+        result = probe_video(temporary_output)
+        if (
+            result.frame_count != frame_count
+            or result.frame_rate != fps
+            or (result.width, result.height) != (target_width, target_height)
+        ):
+            raise RuntimeError(
+                "FFmpeg hybrid composite did not match the requested timing "
+                "and dimensions."
+            )
+        if base_info.audio_codec is not None and result.audio_codec is None:
+            raise RuntimeError("FFmpeg hybrid composite dropped base audio.")
+        temporary_output.replace(output)
+        return result
+    except subprocess.CalledProcessError as exc:
+        raise RuntimeError(
+            f"FFmpeg failed to composite layers over {base}."
+        ) from exc
+    finally:
+        temporary_output.unlink(missing_ok=True)
+
+
 def _round_fraction_half_up(value: Fraction) -> int:
     """Round positive frame boundaries to nearest frame; ties round up."""
     return (2 * value.numerator + value.denominator) // (
@@ -256,8 +616,16 @@ def normalize_video_clip(
     *,
     target_frame_rate: Fraction | str,
     target_frame_count: int,
+    target_aspect_ratio: str | None = None,
+    target_resolution: tuple[int, int] | None = None,
+    ensure_audio: bool = False,
 ) -> VideoInfo:
-    """Encode a clip to an exact CFR frame count and retain optional audio."""
+    """Encode a clip to an exact CFR frame count and retain optional audio.
+
+    ``target_resolution`` scales (preserving aspect) and pads the picture to an
+    exact size so clips from different backends can be joined, and
+    ``ensure_audio`` adds a silent stereo track to clips that have none.
+    """
     source = Path(input_path)
     source_info = probe_video(source)
     fps = (
@@ -269,6 +637,18 @@ def normalize_video_clip(
         raise ValueError("Target frame rate must be positive.")
     if target_frame_count <= 0:
         raise ValueError("Target frame count must be positive.")
+    target_dimensions = None
+    if target_resolution is not None:
+        target_dimensions = (
+            target_resolution[0] + target_resolution[0] % 2,
+            target_resolution[1] + target_resolution[1] % 2,
+        )
+    elif target_aspect_ratio is not None:
+        target_dimensions = _padded_dimensions(
+            source_info.width,
+            source_info.height,
+            _parse_aspect_ratio(target_aspect_ratio),
+        )
 
     target_duration = Fraction(target_frame_count, 1) / fps
     available_duration = Fraction(
@@ -289,35 +669,68 @@ def normalize_video_clip(
         f".{output.stem}.normalized{output.suffix}"
     )
     frame_rate_text = f"{fps.numerator}/{fps.denominator}"
+    video_filters = [
+        f"fps=fps={frame_rate_text}:round=near",
+        f"trim=end_frame={target_frame_count}",
+        "setpts=PTS-STARTPTS",
+    ]
+    if target_dimensions is not None:
+        width, height = target_dimensions
+        if target_resolution is not None:
+            video_filters.append(
+                f"scale={width}:{height}:force_original_aspect_ratio=decrease"
+            )
+        video_filters.extend(
+            [
+                f"pad={width}:{height}:(ow-iw)/2:(oh-ih)/2:color=black",
+                "setsar=1",
+            ]
+        )
+    silent_audio = ensure_audio and source_info.audio_codec is None
     command = [
         get_ffmpeg(),
         "-y",
         "-i",
         str(source),
-        "-map",
-        "0:v:0",
-        "-vf",
-        (
-            f"fps=fps={frame_rate_text}:round=near,"
-            f"trim=end_frame={target_frame_count},"
-            "setpts=PTS-STARTPTS"
-        ),
-        "-frames:v",
-        str(target_frame_count),
-        "-r",
-        frame_rate_text,
-        "-fps_mode",
-        "cfr",
-        "-c:v",
-        "libx264",
-        "-preset",
-        "fast",
-        "-crf",
-        "18",
-        "-pix_fmt",
-        "yuv420p",
     ]
-    if source_info.audio_codec is not None:
+    if silent_audio:
+        command.extend(
+            [
+                "-f",
+                "lavfi",
+                "-t",
+                f"{float(target_duration):.9f}",
+                "-i",
+                "anullsrc=r=48000:cl=stereo",
+            ]
+        )
+    command.extend(
+        [
+            "-map",
+            "0:v:0",
+            "-vf",
+            ",".join(video_filters),
+            "-frames:v",
+            str(target_frame_count),
+            "-r",
+            frame_rate_text,
+            "-fps_mode",
+            "cfr",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "fast",
+            "-crf",
+            "18",
+            "-pix_fmt",
+            "yuv420p",
+        ]
+    )
+    if silent_audio:
+        command.extend(
+            ["-map", "1:a:0", "-c:a", "aac", "-ar", "48000", "-ac", "2"]
+        )
+    elif source_info.audio_codec is not None:
         command.extend(
             [
                 "-map",
@@ -356,6 +769,17 @@ def normalize_video_clip(
                 f"FFmpeg produced {normalized_info.frame_count} frames at "
                 f"{normalized_info.frame_rate} fps; expected "
                 f"{target_frame_count} frames at {fps} fps."
+            )
+        if (
+            target_dimensions is not None
+            and (normalized_info.width, normalized_info.height)
+            != target_dimensions
+        ):
+            raise RuntimeError(
+                f"FFmpeg produced {normalized_info.width}x"
+                f"{normalized_info.height}; expected "
+                f"{target_dimensions[0]}x{target_dimensions[1]} for "
+                f"{target_aspect_ratio}."
             )
         temporary_output.replace(output)
         return normalized_info

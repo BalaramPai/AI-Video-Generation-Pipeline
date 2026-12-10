@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan; @production is the setting. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Animated scenario 5: the emergency alarm sounds. Opening moment: Rahul and Mohan stand facing each other near the production area, talking; the beacon lights are off. Camera: Medium-wide, both full figure with a beacon visible, Eye level, three-quarter view. People in frame: Rahul, Mohan. Setting: Production area. Edge of a production area with stainless-steel tanks and pipework, a pedestrian walkway with yellow lines, and round red-and-amber emergency beacon lights mounted on the steel columns. 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Avoid: photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_d57e20e5\\rv_e34f7fe786\\image.png",
+        "tag": "production",
+        "sha256": "bd2a0f453afc8d9893f3db7c25fb9ce7a8013da68810f5990d288dca507e3386"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:02:36.776297+00:00",
+  "status": "completed",
+  "task_id": "bcd05102-fd7d-4fcd-ab1d-649c51df6e62",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3c167ae1\\rv_04ee8fc7d7\\image.png",
+  "completed_at_utc": "2026-12-03T07:03:15.812692+00:00"
+}

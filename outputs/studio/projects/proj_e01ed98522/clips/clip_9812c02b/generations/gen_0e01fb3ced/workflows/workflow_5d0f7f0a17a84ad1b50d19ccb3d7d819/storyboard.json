@@ -1,0 +1,99 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "galvanised steel",
+      "muted brown wastewater",
+      "clearer blue-green water"
+    ],
+    "scene_planning": {
+      "scene_001": {}
+    },
+    "project_id": "proj_e01ed98522"
+  },
+  "project": {
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "PLANT",
+      "name": "Wastewater treatment plant process line",
+      "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+      "lighting": "Soft overcast daylight",
+      "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+    }
+  ],
+  "props": [
+    {
+      "id": "INLET_CHANNEL",
+      "name": "Inlet channel",
+      "description": "Open concrete channel carrying incoming wastewater",
+      "continuity_anchor": "Grey concrete channel with brown water"
+    },
+    {
+      "id": "BAR_SCREEN",
+      "name": "Bar screen",
+      "description": "Row of vertical galvanised steel bars across the channel",
+      "continuity_anchor": "Six evenly spaced steel bars"
+    },
+    {
+      "id": "SCREENINGS",
+      "name": "Screened debris",
+      "description": "Plastic bottle, rag and twig caught on the bar screen",
+      "continuity_anchor": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "INLET_CHANNEL",
+        "BAR_SCREEN",
+        "SCREENINGS"
+      ],
+      "action": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+      "dialogue": null,
+      "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+      "camera": {
+        "shot_type": "Wide three-quarter cutaway",
+        "angle": "Elevated oblique from the front-left",
+        "movement": "Slow push-in toward the bar screen",
+        "lens": "32 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+        "required_start_state": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+        "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the whole bar screen and the channel in frame.",
+      "shot_intent": "Show large debris being separated from the water.",
+      "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+      "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

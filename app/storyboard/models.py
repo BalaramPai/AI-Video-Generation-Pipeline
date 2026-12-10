@@ -77,7 +77,7 @@
 #     props: List[Prop]
 #     scenes: List[Scene]
 
-from typing import Any, List, Optional
+from typing import Any, List, Literal, Optional
 
 from pydantic import BaseModel, Field, model_validator
 
@@ -106,6 +106,9 @@ class Character(BaseModel):
     name: str
     appearance: CharacterAppearance
     role: str = ""
+    # Another character this one is drawn from (the same person in a second
+    # outfit): its approved image is the reference for this character's sheet.
+    reference_character_id: str = ""
 
 
 class Location(BaseModel):
@@ -131,12 +134,88 @@ class Camera(BaseModel):
     lens: Optional[str] = None
 
 
+class SceneStateDetails(BaseModel):
+    summary: str = ""
+    object_states: dict[str, str] = Field(default_factory=dict)
+    expected_visible_object_ids: list[str] = Field(default_factory=list)
+    expected_absent_object_ids: list[str] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def object_state_is_unambiguous(self) -> SceneStateDetails:
+        if set(self.expected_visible_object_ids) & set(
+            self.expected_absent_object_ids
+        ):
+            raise ValueError(
+                "An object cannot be both expected visible and absent."
+            )
+        return self
+
+
+class ObjectValidationRequirement(BaseModel):
+    object_id: str
+    presence: Literal["required", "optional", "absent"] = "optional"
+    identity_required: bool = True
+    appearance_requirements: list[str] = Field(default_factory=list)
+    position_constraint: str = ""
+    orientation_constraint: str = ""
+    state_requirement: str = ""
+
+
+class SceneValidationSpec(BaseModel):
+    state_transition: str = ""
+    object_requirements: list[ObjectValidationRequirement] = Field(
+        default_factory=list
+    )
+    required_asset_ids: list[str] = Field(default_factory=list)
+    sampling_strategy: Literal[
+        "first_last",
+        "timestamps",
+        "periodic",
+    ] = "first_last"
+    sample_timestamps_seconds: list[float] = Field(default_factory=list)
+    sample_interval_seconds: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def sampling_settings_match_strategy(self) -> SceneValidationSpec:
+        if (
+            self.sampling_strategy == "timestamps"
+            and not self.sample_timestamps_seconds
+        ):
+            raise ValueError(
+                "Timestamp sampling requires sample_timestamps_seconds."
+            )
+        if (
+            self.sampling_strategy != "timestamps"
+            and self.sample_timestamps_seconds
+        ):
+            raise ValueError(
+                "sample_timestamps_seconds requires timestamps strategy."
+            )
+        if (
+            self.sampling_strategy == "periodic"
+            and self.sample_interval_seconds is None
+        ):
+            raise ValueError(
+                "Periodic sampling requires sample_interval_seconds."
+            )
+        if (
+            self.sampling_strategy != "periodic"
+            and self.sample_interval_seconds is not None
+        ):
+            raise ValueError(
+                "sample_interval_seconds requires periodic strategy."
+            )
+        return self
+
+
 class Continuity(BaseModel):
     previous_scene_id: Optional[str] = None
     character_state: str
     environment_state: str
     required_start_state: str
     ending_state: str
+    expected_start: SceneStateDetails | None = None
+    expected_end: SceneStateDetails | None = None
 
 
 class Scene(BaseModel):
@@ -158,6 +237,11 @@ class Scene(BaseModel):
     shot_intent: str = ""
     visual_continuity: str = ""
     negative_prompt: str = ""
+    initial_image_prompt_instructions: str = ""
+    initial_image_negative_prompt: str = ""
+    validation: SceneValidationSpec = Field(
+        default_factory=SceneValidationSpec
+    )
 
     @model_validator(mode="before")
     @classmethod
@@ -211,6 +295,8 @@ class Scene(BaseModel):
 
 
 class Storyboard(BaseModel):
+    video_type: Optional[str] = None
+    genre_config: dict[str, Any] = Field(default_factory=dict)
     project: Project
     characters: List[Character]
     locations: List[Location]

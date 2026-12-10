@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: INLET_TEE is Inlet tee (Steel tee on the left wall with a blue inflow arrow); COMP1 is First compartment (Dark teal water on the left); INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.)

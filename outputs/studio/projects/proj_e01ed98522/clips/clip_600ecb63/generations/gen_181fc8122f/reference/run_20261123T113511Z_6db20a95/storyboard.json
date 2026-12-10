@@ -1,0 +1,92 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "galvanised steel",
+      "muted brown wastewater",
+      "clearer blue-green water"
+    ],
+    "scene_planning": {
+      "scene_003": {}
+    },
+    "project_id": "proj_e01ed98522"
+  },
+  "project": {
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+    "duration_seconds": 5,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "PLANT",
+      "name": "Wastewater treatment plant process line",
+      "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+      "lighting": "Soft overcast daylight",
+      "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+    }
+  ],
+  "props": [
+    {
+      "id": "AERATION_TANK",
+      "name": "Aeration tank",
+      "description": "Deep open concrete tank holding greyish-brown mixed liquor",
+      "continuity_anchor": "Grey concrete tank matching the settling tank"
+    },
+    {
+      "id": "AIR_DIFFUSERS",
+      "name": "Air diffusers",
+      "description": "Grid of disc diffusers on the aeration tank floor releasing fine bubbles",
+      "continuity_anchor": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_003",
+      "previous_scene_id": null,
+      "duration_seconds": 5,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "AERATION_TANK",
+        "AIR_DIFFUSERS"
+      ],
+      "action": "Settled water enters an aeration tank; diffusers on the floor release streams of fine air bubbles that rise and churn the water in a rolling circulation.",
+      "dialogue": null,
+      "visual_description": "Cutaway of a deep concrete aeration tank; columns of fine bubbles rise from floor diffusers and the greyish-brown water turns over vigorously.",
+      "camera": {
+        "shot_type": "Medium cutaway",
+        "angle": "Eye level with the tank wall section",
+        "movement": "Slow lateral tracking along the tank",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+        "required_start_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+        "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the diffuser grid and the water surface in frame.",
+      "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+      "visual_continuity": "Same concrete and steel materials and overcast daylight as the previous scenes.",
+      "negative_prompt": "people, text, labels, logos, fish, splashing over the walls",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

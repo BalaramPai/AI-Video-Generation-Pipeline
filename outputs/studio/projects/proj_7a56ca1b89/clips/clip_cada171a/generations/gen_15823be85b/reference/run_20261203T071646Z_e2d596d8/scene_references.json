@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "a1_s2": {
+      "active_version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_cada171a\\generations\\gen_15823be85b\\reference\\run_20261203T071646Z_e2d596d8\\scene_001_reference.png",
+          "sha256": "81416f25d9cde1207a94dc43f94af1811d646a358b160e6186d57bca40da2864",
+          "format": "PNG",
+          "dimensions": [
+            1920,
+            1088
+          ],
+          "source": "user_import",
+          "approval_status": "approved",
+          "depends_on_scene_ids": [],
+          "created_at_utc": "2026-12-03T07:16:46.756264+00:00",
+          "metadata": {
+            "prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_cada171a\\generations\\gen_15823be85b\\reference\\run_20261203T071646Z_e2d596d8\\scene_001_reference_prompt.txt",
+            "request_parameters": null,
+            "backend_metadata": {
+              "source_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_46ab49fb\\rv_5e3062d9cf\\chained.png"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

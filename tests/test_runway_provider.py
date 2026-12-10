@@ -52,7 +52,13 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
                 "Bearer test-runway-secret"
             )
             assert request.headers["X-Runway-Version"] == RUNWAY_API_VERSION
-            return httpx.Response(200, json={"id": "task-123"})
+            return httpx.Response(
+                200,
+                json={
+                    "id": "task-123",
+                    "estimatedCost": {"credits": 12.5},
+                },
+            )
         if request.url.path == "/v1/tasks/task-123":
             poll_count += 1
             if poll_count == 1:
@@ -66,6 +72,7 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
                     "id": "task-123",
                     "status": "SUCCEEDED",
                     "output": ["https://cdn.runwayml.com/clip.mp4"],
+                    "cost": {"credits": 11},
                 },
             )
         if request.url.host == "cdn.runwayml.com":
@@ -99,6 +106,8 @@ def test_gen45_request_task_poll_and_download_lifecycle(tmp_path):
     assert result.provider == "runway"
     assert result.generation_id == "task-123"
     assert result.duration_seconds == 5
+    assert result.metadata["estimated_cost_credits"] == 12.5
+    assert result.metadata["final_cost_credits"] == 11
 
 
 def test_grok_imagine_uses_model_specific_image_payload(tmp_path):
@@ -140,6 +149,7 @@ def test_grok_imagine_uses_model_specific_image_payload(tmp_path):
     assert "ratio" not in payload
     assert payload["promptText"] == "Continue the previous scene."
     assert result.metadata["model"] == "grok_imagine_1_5"
+    assert result.metadata["provider_task_status"] == "SUCCEEDED"
 
 
 @pytest.mark.parametrize(
@@ -382,6 +392,45 @@ def test_interrupted_runway_task_resumes_without_resubmitting(tmp_path):
     assert not (tmp_path / "scene.runway-input.png").exists()
 
 
+def test_indeterminate_runway_submission_blocks_duplicate_request(tmp_path):
+    image_path = tmp_path / "scene.png"
+    image_path.write_bytes(b"image")
+    output_path = tmp_path / "scene.mp4"
+    post_count = 0
+
+    def handle_request(request):
+        nonlocal post_count
+        if request.method == "POST":
+            post_count += 1
+            raise httpx.ReadTimeout("response lost", request=request)
+        pytest.fail(f"Unexpected request: {request.url}")
+
+    with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+        provider = _provider(client)
+        with pytest.raises(VideoProviderError, match="outcome is uncertain"):
+            provider.generate_video(
+                prompt="A test clip.",
+                output_path=output_path,
+                duration_seconds=5,
+                first_frame=image_path,
+            )
+
+        task_state_path = tmp_path / "scene.runway-task.json"
+        task_state = json.loads(task_state_path.read_text(encoding="utf-8"))
+        assert task_state["status"] == "submission_pending"
+        assert (tmp_path / "scene.runway-input.png").is_file()
+
+        with pytest.raises(VideoProviderError, match="may have reached"):
+            provider.generate_video(
+                prompt="A test clip.",
+                output_path=output_path,
+                duration_seconds=5,
+                first_frame=image_path,
+            )
+
+    assert post_count == 1
+
+
 def test_runway_does_not_resubmit_when_saved_request_changed(tmp_path):
     image_path = tmp_path / "scene.png"
     image_path.write_bytes(b"image")
@@ -458,3 +507,44 @@ def test_runway_rejects_non_https_output_url(tmp_path):
                 tmp_path / "video.mp4",
                 time.monotonic() + 5,
             )
+
+
+def _keyframe_call(tmp_path, model):
+    first = tmp_path / "first.png"
+    last = tmp_path / "last.png"
+    first.write_bytes(b"first frame")
+    last.write_bytes(b"last frame")
+    payload = {}
+
+    def handle_request(request):
+        if request.method == "POST":
+            payload.update(json.loads(request.content))
+            return httpx.Response(200, json={"id": "kf-task"})
+        if request.url.path == "/v1/tasks/kf-task":
+            return httpx.Response(200, json={
+                "id": "kf-task", "status": "SUCCEEDED",
+                "output": ["https://cdn.runwayml.com/kf.mp4"]})
+        return httpx.Response(200, content=b"video")
+
+    with httpx.Client(transport=httpx.MockTransport(handle_request)) as client:
+        _provider(client, model=model).generate_video(
+            prompt="The water settles slowly.",
+            output_path=tmp_path / "kf.mp4",
+            duration_seconds=5,
+            first_frame=first,
+            last_frame=last,
+        )
+    return payload
+
+
+def test_keyframe_models_receive_first_and_last_frame(tmp_path):
+    payload = _keyframe_call(tmp_path, "kling3.0_standard")
+    images = payload["promptImage"]
+    assert [item["position"] for item in images] == ["first", "last"]
+    assert payload["audio"] is False  # schema default is true; silent is cheaper
+    assert base64.b64decode(images[1]["uri"].split(",", 1)[1]) == b"last frame"
+
+
+def test_models_without_keyframes_reject_last_frame_before_any_request(tmp_path):
+    with pytest.raises(ValueError, match="does not accept a last frame"):
+        _keyframe_call(tmp_path, "gen4.5")

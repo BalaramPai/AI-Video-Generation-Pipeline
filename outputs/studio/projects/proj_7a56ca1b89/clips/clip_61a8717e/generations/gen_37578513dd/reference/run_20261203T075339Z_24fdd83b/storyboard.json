@@ -1,0 +1,117 @@
+{
+  "video_type": "multi_character_interaction",
+  "genre_config": {
+    "color_palette": [
+      "light blue",
+      "navy",
+      "fluorescent yellow-green",
+      "safety orange",
+      "safety yellow",
+      "grey epoxy floor",
+      "green trees"
+    ],
+    "scene_planning": {
+      "a3_s2": {
+        "video_prompt": "The camera stays perfectly still. Both men stay on the near walkway side of the yellow-and-black barricade for the whole shot; nobody crosses or climbs the barricade. Rahul, in the white helmet and yellow-green vest, bends forward and leans his upper body over the rail, reaching one hand towards the turning machine rollers. Mohan, in the yellow helmet, glasses and orange vest, walks up beside Rahul on the walkway side, places a hand on Rahul's shoulder and raises his other hand, palm out, speaking firmly but politely. Rahul straightens up, steps back away from the rail and nods. At the end both stand a step back from the barricade on the walkway, Mohan pointing at the barricade. Smooth natural motion, 3D animated cartoon CGI style, not photorealistic, crisp sharp focus."
+      }
+    },
+    "project_id": "proj_7a56ca1b89"
+  },
+  "project": {
+    "title": "Cargill EHS visitor induction: animated scenarios",
+    "description": "The animated scenarios of the visitor safety induction, delivered as separate clips with one consistent cast: (1) security check-in at the gate, (2) phone use while walking, (3) leaning over a barricade, (4) reporting a spill, (5) emergency alarm.",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus"
+  },
+  "characters": [
+    {
+      "id": "RAHUL_SITE",
+      "name": "Rahul",
+      "appearance": {
+        "age": 35,
+        "hair": "short black hair with soft waves, mostly covered by the helmet",
+        "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+        "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+        "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+        "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+      },
+      "role": "Visitor inside the premises",
+      "reference_character_id": "RAHUL"
+    },
+    {
+      "id": "MOHAN_SITE",
+      "name": "Mohan",
+      "appearance": {
+        "age": 40,
+        "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+        "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+        "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+        "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+        "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+      },
+      "role": "Host inside the premises",
+      "reference_character_id": "MOHAN"
+    }
+  ],
+  "locations": [
+    {
+      "id": "MACHINE_AREA",
+      "name": "Machine area with safety barricade",
+      "description": "Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor",
+      "lighting": "Bright even industrial LED lighting",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Yellow-black barricade rail between the walkway and the moving machine"
+    }
+  ],
+  "props": [],
+  "scenes": [
+    {
+      "id": "a3_s2",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "MACHINE_AREA",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [],
+      "action": "Rahul leans forward over the barricade rail towards the moving rollers; Mohan steps in beside him, raises his hand and speaks firmly but politely, and Rahul straightens up and steps back behind the barricade, nodding",
+      "dialogue": "Mohan: Rahul, please stay behind the barricade. Don't lean over it. There's a safety hazard here, you could get caught or entangled in the equipment.",
+      "visual_description": "Animated scenario 3, shot 2: Mohan asks Rahul not to lean over the barricade.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure with the barricade",
+        "angle": "Eye level, side-on",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul stands right at the barricade rail looking at the moving machine; Mohan is a step behind him.",
+        "ending_state": "Rahul stands a step back from the barricade, nodding; Mohan stands beside him pointing at the barricade.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "",
+      "shot_intent": "Show the host stopping the visitor from leaning over the barricade.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

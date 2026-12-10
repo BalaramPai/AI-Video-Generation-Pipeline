@@ -1,0 +1,462 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261125T114259Z_22669055",
+  "created_at": "2026-11-25T11:43:02.192393+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\storyboard.json",
+  "storyboard_sha256": "cf2dc527642ea2d9ddfd5bea67e04482c3386e4b3524644a564d0fc749c42fa4",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_001",
+      "genre": "process_explainer",
+      "objective": "Wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment; gentle ripples spread across the dark teal water surface",
+      "visual_content": "Straight-on view of the full labelled grease interceptor cutaway, as in the reference image. Focus: Wastewater entering through the inlet tee into the first compartment.",
+      "object_relationships": [
+        "Inlet tee: Steel tee on the left wall with a blue inflow arrow",
+        "First compartment: Dark teal water on the left"
+      ],
+      "object_ids": [
+        "COMP1",
+        "INLET_TEE"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "people, camera movement, extra pipes, rearranged labels, changed text"
+      ],
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "The full labelled cutaway is visible: dark teal water on the left, a yellow FOG layer over blue water and brown sludge in the middle, clear blue water on the right.",
+        "ending_state": "Wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INLET_TEE is Inlet tee (Steel tee on the left wall with a blue inflow arrow); COMP1 is First compartment (Dark teal water on the left); INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_001",
+        "duration_seconds": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the reference image. Focus: Wastewater entering through the inlet tee into the first compartment.",
+        "narrative_action": "Wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment; gentle ripples spread across the dark teal water surface",
+        "visual_constraints": [
+          "Keep the whole cutaway, every pipe and every label in frame and in place.",
+          "people, camera movement, extra pipes, rearranged labels, changed text"
+        ],
+        "shot_intent": "Show the wastewater entering slowly through the inlet pipe.",
+        "visual_continuity": "Identical cutaway, labels, colours and white background in all six scenes.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "genre": "process_explainer",
+        "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+        "environment": {
+          "entity_id": "INTERCEPTOR",
+          "name": "Grease interceptor cutaway",
+          "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+          "visual_style": "Photorealistic 3D technical cutaway illustration",
+          "lighting": "Even, soft studio lighting on a white background"
+        },
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Even, soft studio lighting on a white background"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "The full labelled cutaway is visible: dark teal water on the left, a yellow FOG layer over blue water and brown sludge in the middle, clear blue water on the right.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "Wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "INTERCEPTOR",
+            "name": "Grease interceptor cutaway",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+              "visual_style": "Photorealistic 3D technical cutaway illustration",
+              "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "INLET_TEE",
+            "name": "Inlet tee",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Steel tee pipe entering the left compartment",
+              "continuity_anchor": "Steel tee on the left wall with a blue inflow arrow"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "COMP1",
+            "name": "First compartment",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Left compartment holding dark teal wastewater",
+              "continuity_anchor": "Dark teal water on the left"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_001.action-1",
+            "operation": "pour",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "INLET_TEE",
+            "source_entity_id": null,
+            "destination_entity_id": "INLET_TEE",
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [
+              "transferred_to:INLET_TEE"
+            ],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_source_ambiguous",
+            "message": "Could not reliably identify the source entity for operation 'pour'.",
+            "action_id": "scene_001.action-1",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'pour' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_001.action-1",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\reference\\run_20261125T114259Z_ad67e00c",
+  "asset_registry_project_id": "proj_5fdeba678b",
+  "registered_scene_contexts": {
+    "scene_001": "Registered scene objects: INLET_TEE is Inlet tee (Steel tee on the left wall with a blue inflow arrow); COMP1 is First compartment (Dark teal water on the left); INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.)"
+  },
+  "scenes": {
+    "scene_001": {
+      "scene_id": "scene_001",
+      "status": "completed",
+      "provider": "runway",
+      "model": "grok_imagine_1_5",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment. Then gentle ripples spread across the dark teal water surface. By the end of the shot, wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently. Continuous, seamless shot. Keep consistent: Steel tee on the left wall with a blue inflow arrow; Dark teal water on the left. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "b5f7f1272bda46b68d57a714058d22d2e50e36e65ca02bf41d80cefd8b7bfd6d",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001.mp4",
+          "sha256": "f1e8bad00956abab0b96a08796f1dce22487cd0e2c8a7b4cfef6d19bb7fd54d7",
+          "provider": "runway",
+          "provider_task_id": "3e7a4b8c-2c51-424b-8677-750651e54dfa",
+          "created_at_utc": "2026-11-25T11:45:48.410483+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001.mp4",
+      "active_video_sha256": "f1e8bad00956abab0b96a08796f1dce22487cd0e2c8a7b4cfef6d19bb7fd54d7",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "grok_imagine_1_5",
+        "promptText": "The locked-off camera remains perfectly still as wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment. Then gentle ripples spread across the dark teal water surface. By the end of the shot, wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently. Continuous, seamless shot. Keep consistent: Steel tee on the left wall with a blue inflow arrow; Dark teal water on the left. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "duration": 5,
+        "resolution": "720p",
+        "promptImage": {
+          "sha256": "b5f7f1272bda46b68d57a714058d22d2e50e36e65ca02bf41d80cefd8b7bfd6d",
+          "mime_type": "image/png",
+          "size_bytes": 636871,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "3e7a4b8c-2c51-424b-8677-750651e54dfa",
+      "video_estimated_cost_credits": 81,
+      "video_final_cost_credits": 81,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\reference\\run_20261125T114259Z_ad67e00c",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\reference\\run_20261125T114259Z_ad67e00c\\scene_001_reference.png",
+        "sha256": "b5f7f1272bda46b68d57a714058d22d2e50e36e65ca02bf41d80cefd8b7bfd6d",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "f1e8bad00956abab0b96a08796f1dce22487cd0e2c8a7b4cfef6d19bb7fd54d7",
+      "asset_ids": {
+        "first_frame": "asset_69b09bd5906544128b854dace944914b",
+        "video": "asset_6466a33631e54e339b49b16c7f7b0ffd"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\final_video.mp4",
+    "sha256": "2836bd44c5bed4c6f1c2a18c2d2a9e1ffc2262effc467f385725ad7e704c6daf",
+    "size_bytes": 1205882
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_d7f90671f74f43e1b4e8264ca533b761",
+        "run_id": "run_20261125T114259Z_22669055",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-25T11:45:49.564789+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_001": {
+            "scene_id": "scene_001",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-25T11:45:49.895483+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_d7f90671f74f43e1b4e8264ca533b761",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_22669055c5d945fdaec81f5aed713dbf",
+    "run_id": "run_20261125T114259Z_22669055",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_5fdeba678b\\clips\\clip_878770d4\\generations\\gen_f06ccd4ff9\\run_20261125T114259Z_22669055",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-25T11:42:59.813483Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-25T11:42:59.813505Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-25T11:42:59.813509Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-25T11:42:59.832819Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-25T11:42:59.844588Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-25T11:45:49.534736Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-25T11:45:49.916252Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-25T11:45:50.601451Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_001": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_001": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-25T11:43:02.204910Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-25T11:45:49.505293Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-25T11:42:59.832775Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

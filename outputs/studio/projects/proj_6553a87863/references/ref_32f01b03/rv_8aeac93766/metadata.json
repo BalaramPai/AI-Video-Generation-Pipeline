@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul is Rahul; @guard is Security guard. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that Rahul has walked up to the cabin and now stands right at the open window of the security cabin, facing the guard, holding a small white ID card out through the window with one hand; the guard reaches out to take it. Keep the camera framing, background, cabin, barrier, colours, lighting, 3D animated style and both characters' faces and clothes exactly the same. No text or signs anywhere.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_6894950c\\rv_03ab72e697\\image.png",
+        "tag": "start",
+        "sha256": "10933d9b186e402dd58272b24ce137b7f5a1885ab7c020d2841dca5618cf8c53"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_f32327aa\\rv_855018c2bc\\upload.png",
+        "tag": "rahul",
+        "sha256": "e04b73ed8d21defeb02d02c81204c595a818961469da7a4934763bedd5f602f8"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_4251c134\\rv_798860ca2a\\upload.png",
+        "tag": "guard",
+        "sha256": "e6bb8ca22367cf7d6e1824f5e2596b9b934d13e690dd459cfdeed2f998a4d5e6"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-06T15:49:10.720910+00:00",
+  "status": "completed",
+  "task_id": "c4ca4685-d650-4a83-9f9c-6e4b2cb79829",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_32f01b03\\rv_8aeac93766\\image.png",
+  "completed_at_utc": "2026-12-06T15:49:49.705807+00:00"
+}

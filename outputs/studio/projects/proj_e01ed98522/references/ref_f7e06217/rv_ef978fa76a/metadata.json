@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Side cutaway of a long rectangular concrete primary settling tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is filled with cloudy, murky grey-brown wastewater, with many small dark suspended particles spread evenly through the full depth of the water. Only a thin dark sludge layer covers the tank floor. A steel inlet pipe on the left gently pours murky grey-brown water, not mud, into the tank just below the surface. At the far right, a steel V-notch outlet weir with a thin film of slightly clearer water spilling over it. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T11:27:35.834456+00:00",
+  "status": "generation_failed",
+  "task_id": "f929a76c-884c-4834-906c-d96f61fdd3ed",
+  "estimated_cost_credits": 6,
+  "error": "ImageGenerationProviderError: Runway image generation failed (not retryable): failed: Task creation timed out"
+}

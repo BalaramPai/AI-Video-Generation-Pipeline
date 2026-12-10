@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Environment reference of Production area, wide establishing view, no people. Edge of a production area with stainless-steel tanks and pipework, a pedestrian walkway with yellow lines, and round red-and-amber emergency beacon lights mounted on the steel columns. Bright even industrial LED lighting. Steel columns with round beacon lights, stainless tanks behind. Avoid: people, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:58:45.205723+00:00",
+  "status": "completed",
+  "task_id": "a32c70c6-fec4-4d36-8b99-b0c98a91da7e",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_d57e20e5\\rv_e34f7fe786\\image.png",
+  "completed_at_utc": "2026-12-03T06:59:16.224441+00:00"
+}

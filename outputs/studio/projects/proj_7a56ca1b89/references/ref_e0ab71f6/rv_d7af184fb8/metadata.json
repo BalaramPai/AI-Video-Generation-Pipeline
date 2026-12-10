@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Stylised 3D animated cartoon character, Pixar-style animated feature film render, not photorealistic, smooth clean shading, expressive eyes, crisp sharp focus, soft studio lighting. A single full-body portrait of ONE man standing alone, front view, whole body from head to shoes visible, plain light grey background, no text, no letters, no extra views or panels. Factory worker: Indian man about 27 years old, slim and fit, medium height, medium-dark brown skin, young lean face, short neatly trimmed black beard, focused friendly expression. He wears a dark-blue full-length work coverall with silver reflective stripes on the arms and legs, a blue safety helmet, clear safety glasses, grey work gloves, black safety boots. Natural healthy proportions. Avoid: multiple views, turnaround sheet, model sheet, duplicate person, second figure, close-up inset, text, letters, logo, watermark, photorealistic, photograph, overweight, chubby, fat, bulky muscles, blurry.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:47:37.371276+00:00",
+  "status": "completed",
+  "task_id": "694a0549-80e2-4b8a-8472-5258c0aa57d8",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_e0ab71f6\\rv_d7af184fb8\\image.png",
+  "completed_at_utc": "2026-12-03T06:48:08.447865+00:00"
+}

@@ -1,0 +1,299 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261126T173416Z_15892edb",
+  "created_at": "2026-11-26T17:34:19.610454+00:00",
+  "provider": "runway",
+  "model": "kling3.0_standard",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\storyboard.json",
+  "storyboard_sha256": "6a79e2f5ea7f253905b2944678405bca4df7b570a6fc3d7f14213481f4cd3c21",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_005",
+      "genre": "process_explainer",
+      "objective": "The skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky liquid in the middle of the compartment gradually clears to a cleaner blue-green",
+      "visual_content": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: Tank 2 water clears.",
+      "object_relationships": [
+        "Second compartment: Yellow FOG layer over blue water above brown sludge",
+        "Skimmer belt: Grey inclined belt above the FOG layer",
+        "Oil collection: Box at the upper end of the skimmer belt"
+      ],
+      "object_ids": [
+        "COMP2",
+        "OIL_BOX",
+        "SKIMMER"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "people, camera movement, extra pipes, rearranged labels, changed text"
+      ],
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "The second compartment has a yellow FOG layer over murky brown liquid and the sludge layer.",
+        "ending_state": "The second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge); SKIMMER is Skimmer belt (Grey inclined belt above the FOG layer); OIL_BOX is Oil collection (Box at the upper end of the skimmer belt)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_005",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: Tank 2 water clears.",
+        "narrative_action": "The skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky liquid in the middle of the compartment gradually clears to a cleaner blue-green",
+        "visual_constraints": [
+          "Keep the whole cutaway, every pipe and every label in frame and in place.",
+          "people, camera movement, extra pipes, rearranged labels, changed text"
+        ],
+        "shot_intent": "Show the separated water becoming clearer.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "genre": "process_explainer",
+        "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+        "environment": {
+          "entity_id": "INTERCEPTOR",
+          "name": "Grease interceptor cutaway",
+          "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+          "visual_style": "Photorealistic 3D technical cutaway illustration",
+          "lighting": "Even, soft studio lighting on a white background"
+        },
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Even, soft studio lighting on a white background"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "The second compartment has a yellow FOG layer over murky brown liquid and the sludge layer.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "The second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "INTERCEPTOR",
+            "name": "Grease interceptor cutaway",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+              "visual_style": "Photorealistic 3D technical cutaway illustration",
+              "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "COMP2",
+            "name": "Second compartment",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+              "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SKIMMER",
+            "name": "Skimmer belt",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Inclined conveyor belt above the middle compartment leading to the oil collection box",
+              "continuity_anchor": "Grey inclined belt above the FOG layer"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "OIL_BOX",
+            "name": "Oil collection",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Box at the top right of the middle compartment receiving skimmed oil and grease",
+              "continuity_anchor": "Box at the upper end of the skimmer belt"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_005.action-1",
+            "operation": "rotate",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "COMP2",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rotate' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_005.action-1",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\reference\\run_20261126T173416Z_23b83681",
+  "asset_registry_project_id": "proj_fcddbb2372",
+  "registered_scene_contexts": {
+    "scene_005": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge); SKIMMER is Skimmer belt (Grey inclined belt above the FOG layer); OIL_BOX is Oil collection (Box at the upper end of the skimmer belt)"
+  },
+  "scenes": {
+    "scene_005": {
+      "scene_id": "scene_005",
+      "status": "image_approved",
+      "provider": "runway",
+      "model": "kling3.0_standard",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as the skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky liquid in the middle of the compartment gradually clears to a cleaner blue-green. By the end of the shot, the second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "27a53986eda447efc205f12eb976009d2a614dffecf00f4625b635beccb90668",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [],
+      "active_video_version": null,
+      "active_video_path": null,
+      "active_video_sha256": null,
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": null,
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": null,
+      "video_estimated_cost_credits": null,
+      "video_final_cost_credits": null,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\reference\\run_20261126T173416Z_23b83681",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\reference\\run_20261126T173416Z_23b83681\\scene_001_reference.png",
+        "sha256": "27a53986eda447efc205f12eb976009d2a614dffecf00f4625b635beccb90668",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_2419aad217\\run_20261126T173416Z_15892edb\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved"
+    }
+  },
+  "final_composition": null
+}

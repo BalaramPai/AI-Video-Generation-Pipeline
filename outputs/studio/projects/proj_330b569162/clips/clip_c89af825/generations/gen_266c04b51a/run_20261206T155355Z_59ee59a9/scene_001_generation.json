@@ -1,0 +1,376 @@
+{
+  "run_id": "run_20261206T155355Z_59ee59a9",
+  "scene_id": "a4_s2",
+  "video_type": "multi_character_interaction",
+  "requested_duration_seconds": 6,
+  "aspect_ratio": "16:9",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "execution_plan": {
+    "scene_id": "a4_s2",
+    "genre": "multi_character_interaction",
+    "objective": "A worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch",
+    "visual_content": "Animated scenario 4, shot 2: a worker places a warning cone and tapes off the spill.",
+    "object_relationships": [
+      "Liquid spill: Shiny puddle on the grey floor inside the yellow walkway lines",
+      "Warning cone: Yellow A-frame wet floor cone"
+    ],
+    "object_ids": [
+      "CONE",
+      "MOHAN_SITE",
+      "RAHUL_SITE",
+      "SPILL",
+      "WORKER"
+    ],
+    "character_requirements": [
+      "Worker: Indian man about 27 years old, slim and fit, medium height, medium-dark brown skin",
+      "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+      "Mohan: Indian man about 40 years old, fit and of average build, medium height, medium-brown skin"
+    ],
+    "camera_requirements": {
+      "shot_type": "Medium-wide, the worker and puddle in front, Rahul and Mohan behind",
+      "angle": "Eye level",
+      "movement": "Locked-off camera",
+      "lens": "35 mm"
+    },
+    "motion_requirements": [],
+    "geometry_requirements": [],
+    "physical_constraints": [
+      "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    ],
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+    "continuity_requirements": {
+      "previous_scene_id": null,
+      "starting_state": "Rahul and Mohan stand a few steps behind the puddle; the worker walks in from the background carrying a yellow wet-floor cone and a roll of red-and-white tape.",
+      "ending_state": "A yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch."
+    },
+    "reference_requirements": [],
+    "required_reference_capabilities": [],
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "required_capabilities": [
+      "video.render"
+    ],
+    "backend_configuration": {},
+    "preferred_reference_backend": null,
+    "backend_route": {
+      "backend_id": "runway",
+      "backend_type": "video",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "capabilities_used": [
+        "video.render"
+      ],
+      "reason": "Selected by explicit scene backend override.",
+      "alternatives": [
+        "veo",
+        "ffmpeg",
+        "blender"
+      ]
+    },
+    "auxiliary_routes": {},
+    "layer_routes": {},
+    "registered_visual_context": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); WALKWAY is Plant interior walkway (Yellow-marked pedestrian walkway down the middle, racks on both sides); SPILL is Liquid spill (Shiny puddle on the grey floor inside the yellow walkway lines); WORKER is Worker (Plant worker); CONE is Warning cone (Yellow A-frame wet floor cone)",
+    "scene_specification": {
+      "schema_version": 1,
+      "scene_id": "a4_s2",
+      "duration_seconds": 6.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "frame_rate": 24,
+      "visual_description": "Animated scenario 4, shot 2: a worker places a warning cone and tapes off the spill.",
+      "narrative_action": "A worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch",
+      "visual_constraints": [
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+      ],
+      "shot_intent": "Show the spill being made safe immediately.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion",
+      "genre": "multi_character_interaction",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "environment": {
+        "entity_id": "WALKWAY",
+        "name": "Plant interior walkway",
+        "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. No signs or lettering anywhere",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "lighting": "Bright even industrial LED lighting"
+      },
+      "camera": {
+        "shot_type": "Medium-wide, the worker and puddle in front, Rahul and Mohan behind",
+        "angle": "Eye level",
+        "movement": "Locked-off camera",
+        "lens": "35 mm",
+        "position": null,
+        "target": null,
+        "lens_mm": null
+      },
+      "lighting": {
+        "description": "Bright even industrial LED lighting"
+      },
+      "dependencies": [],
+      "entry_state": {
+        "summary": "Rahul and Mohan stand a few steps behind the puddle; the worker walks in from the background carrying a yellow wet-floor cone and a roll of red-and-white tape.",
+        "entity_states": {}
+      },
+      "exit_state": {
+        "summary": "A yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch.",
+        "entity_states": {}
+      },
+      "entities": [
+        {
+          "entity_id": "WALKWAY",
+          "name": "Plant interior walkway",
+          "entity_type": "environment",
+          "visual_properties": {
+            "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. No signs or lettering anywhere",
+            "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+            "continuity_anchor": "Yellow-marked pedestrian walkway down the middle, racks on both sides"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "WORKER",
+          "name": "Worker",
+          "entity_type": "character",
+          "visual_properties": {
+            "role": "Plant worker",
+            "appearance": {
+              "age": 27,
+              "hair": "short black hair under the helmet",
+              "clothing": "dark-blue work coverall with silver reflective stripes, blue safety helmet, clear safety glasses, grey work gloves, black safety boots",
+              "facial_features": "young lean face, short trimmed black beard, focused expression",
+              "physical_description": "Indian man about 27 years old, slim and fit, medium height, medium-dark brown skin",
+              "eye_color": "dark brown",
+              "distinctive_features": "blue helmet and dark-blue coverall, short beard",
+              "wardrobe_anchor": "blue helmet and dark-blue coverall"
+            }
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "RAHUL_SITE",
+          "name": "Rahul",
+          "entity_type": "character",
+          "visual_properties": {
+            "role": "Visitor inside the premises",
+            "appearance": {
+              "age": 35,
+              "hair": "short black hair with soft waves, mostly covered by the helmet",
+              "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+              "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+              "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+              "eye_color": "dark brown",
+              "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+              "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+            }
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "MOHAN_SITE",
+          "name": "Mohan",
+          "entity_type": "character",
+          "visual_properties": {
+            "role": "Host inside the premises",
+            "appearance": {
+              "age": 40,
+              "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+              "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+              "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+              "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+              "eye_color": "dark brown",
+              "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+              "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+            }
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "SPILL",
+          "name": "Liquid spill",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "A small clear pool of water on the walkway floor",
+            "continuity_anchor": "Shiny puddle on the grey floor inside the yellow walkway lines"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "CONE",
+          "name": "Warning cone",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "A yellow wet-floor warning cone",
+            "continuity_anchor": "Yellow A-frame wet floor cone"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "a4_s2.action-1",
+          "operation": "move",
+          "sequence_order": 0,
+          "start_time_seconds": null,
+          "end_time_seconds": null,
+          "duration_seconds": null,
+          "target_entity_id": "CONE",
+          "source_entity_id": null,
+          "destination_entity_id": null,
+          "parameters": {},
+          "easing": null,
+          "execution_mode": "sequential",
+          "parallel_group": null,
+          "dependencies": [],
+          "preconditions": [],
+          "postconditions": [],
+          "expected_result": {}
+        }
+      ],
+      "layers": [],
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "action_timing_unspecified",
+          "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+          "action_id": "a4_s2.action-1",
+          "entity_id": null
+        }
+      ],
+      "execution_status": "review_required"
+    }
+  },
+  "image_provider": "scene_reference",
+  "image_model": null,
+  "image_generation_parameters": null,
+  "video_generation_parameters": {
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "target_frame_rate": "measured from first generated clip",
+    "target_frame_count": "calculated from measured frame rate"
+  },
+  "image_prompt": null,
+  "image_prompt_diagnostics": null,
+  "image_prompt_applied": false,
+  "negative_prompt": "",
+  "dialogue": null,
+  "audio_generation": "not supported by this video pipeline",
+  "image_prompt_path": null,
+  "image_generation_metadata_path": null,
+  "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\run_20261206T155355Z_59ee59a9\\scene_001.png",
+  "reference_frame_paths": [],
+  "continuity_image_generation_mode": "scene_reference",
+  "continuity_reference_sha256": null,
+  "first_frame_image_sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be",
+  "first_frame_image_format": "PNG",
+  "first_frame_image_dimensions": [
+    1920,
+    1088
+  ],
+  "provider_generation_id": "a75e7f6e-095e-42f7-9783-9471e2a58c99",
+  "provider_generation_metadata": {
+    "model": "grok_imagine_1_5",
+    "aspect_ratio": "16:9",
+    "requested_duration_seconds": 6,
+    "provider_task_status": "SUCCEEDED",
+    "estimated_cost_credits": 97,
+    "final_cost_credits": 97,
+    "request_parameters": {
+      "model": "grok_imagine_1_5",
+      "promptText": "The locked-off camera remains perfectly still as a worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch. By the end of the shot, a yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+      "duration": 6,
+      "resolution": "720p",
+      "promptImage": {
+        "sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be",
+        "mime_type": "image/png",
+        "size_bytes": 1792396,
+        "position": "first"
+      }
+    }
+  },
+  "provider_request_parameters": {
+    "model": "grok_imagine_1_5",
+    "promptText": "The locked-off camera remains perfectly still as a worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch. By the end of the shot, a yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+    "duration": 6,
+    "resolution": "720p",
+    "promptImage": {
+      "sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be",
+      "mime_type": "image/png",
+      "size_bytes": 1792396,
+      "position": "first"
+    }
+  },
+  "image_review_status": "approved",
+  "video_prompt": "The locked-off camera remains perfectly still as a worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch. By the end of the shot, a yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+  "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\run_20261206T155355Z_59ee59a9\\scene_001_video_prompt.txt",
+  "video_prompt_character_count": 573,
+  "video_prompt_character_limit": 2500,
+  "video_prompt_character_count_unit": "UTF-16 code units",
+  "video_prompt_omitted_context": [],
+  "video_prompt_omitted_negative_constraints": [],
+  "video_reference_images_requested": [],
+  "scene_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\run_20261206T155355Z_59ee59a9\\scene_001.mp4",
+  "generated_frame_count": 144,
+  "generated_frame_rate": "24",
+  "generated_duration_seconds": "6",
+  "generated_audio_codec": "aac",
+  "transition_strategy": "hard_cut",
+  "video_prompt_source": "authored",
+  "video_prompt_optimization_required": false,
+  "image_approval_status": "approved",
+  "scene_reference": {
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\reference\\run_20261206T155354Z_7a5ea9df",
+    "version": 1,
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\reference\\run_20261206T155354Z_7a5ea9df\\scene_001_reference.png",
+    "sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be",
+    "approval_status": "approved"
+  },
+  "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_c89af825\\generations\\gen_266c04b51a\\run_20261206T155355Z_59ee59a9\\scene_001_first_frame.png",
+  "video_reference_images_submitted": [],
+  "video_registered_reference_images_requested": []
+}

@@ -220,6 +220,7 @@ def test_generate_scene_video_normalizes_provider_duration(
     assert normalization_calls[0][1] == {
         "target_frame_rate": Fraction(24, 1),
         "target_frame_count": 120,
+        "target_aspect_ratio": "9:16",
     }
 
 

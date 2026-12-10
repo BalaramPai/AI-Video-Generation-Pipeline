@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Stylised 3D animated cartoon character, Pixar-style animated feature film render, not photorealistic, crisp sharp focus, soft studio lighting. Exactly one man, centred, standing alone facing the camera, full body from head to shoes, plain light grey background, nothing else in the image. Mohan: a slim, fit Indian office manager about 40 years old, medium-brown skin, oval face, clean-shaven except a neat short black moustache, dark rectangular glasses, short neat black hair greying slightly at the temples, warm confident smile. Navy-blue long-sleeve formal shirt with buttoned cuffs at the wrists and a pen in the pocket, tucked into charcoal-grey formal trousers, black belt, black formal shoes, silver wristwatch. Avoid: duplicate person, second figure, back view, side view, text, watermark, photorealistic, overweight, chubby, beard, stubble, blurry.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:51:46.650171+00:00",
+  "status": "completed",
+  "task_id": "c0d4022d-6c49-4d37-b5a9-d80de994894a",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3070a5b3\\rv_cd24566ba7\\image.png",
+  "completed_at_utc": "2026-12-03T06:52:12.517164+00:00"
+}

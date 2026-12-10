@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Character sheet of Mohan: one person shown once, full figure head to shoes, front view, plain light grey background. Indian man about 40 years old, fit and of average build, medium height, medium-brown skin. oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression. navy-blue long-sleeve formal shirt with a pen in the chest pocket, charcoal-grey formal trousers, black belt, black formal shoes, silver wristwatch. short neat black hair, greying at the temples. glasses and moustache, greying temples. eyes dark brown. navy-blue formal shirt and grey trousers. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:37:55.769961+00:00",
+  "status": "completed",
+  "task_id": "f09c1990-ae36-405b-84a7-4a2ea6c8fcce",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3070a5b3\\rv_84863b45bc\\image.png",
+  "completed_at_utc": "2026-12-03T06:38:27.239726+00:00"
+}

@@ -1,0 +1,92 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "galvanised steel",
+      "muted brown wastewater",
+      "clearer blue-green water"
+    ],
+    "scene_planning": {
+      "scene_002": {}
+    },
+    "project_id": "proj_e01ed98522"
+  },
+  "project": {
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "PLANT",
+      "name": "Wastewater treatment plant process line",
+      "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+      "lighting": "Soft overcast daylight",
+      "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+    }
+  ],
+  "props": [
+    {
+      "id": "SETTLING_TANK",
+      "name": "Rectangular settling tank",
+      "description": "Long open concrete tank with an outlet weir",
+      "continuity_anchor": "Long grey concrete tank, weir at the far end"
+    },
+    {
+      "id": "SLUDGE",
+      "name": "Sludge layer",
+      "description": "Dark brown settled solids on the tank floor",
+      "continuity_anchor": ""
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_002",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "SETTLING_TANK",
+        "SLUDGE"
+      ],
+      "action": "Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.",
+      "dialogue": null,
+      "visual_description": "Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.",
+      "camera": {
+        "shot_type": "Wide side cutaway",
+        "angle": "Slightly elevated front view of the open tank side",
+        "movement": "Locked cutaway view",
+        "lens": "30 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+        "required_start_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+        "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+      "shot_intent": "Show solids separating from clearer water.",
+      "visual_continuity": "Water is clearer than in the inlet channel; same concrete and steel materials.",
+      "negative_prompt": "people, text, labels, logos, foam, solids rising",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,552 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261202T052724Z_6c6890b6",
+  "created_at": "2026-12-02T05:27:27.128463+00:00",
+  "provider": "runway",
+  "model": "veo3.1_fast",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\storyboard.json",
+  "storyboard_sha256": "092f9d7b28f681ef073ec54f58875e455ac6c781cc58237f3d4c6955d77e59d7",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_005",
+      "genre": "process_explainer",
+      "objective": "The skimmer belt above the second compartment runs: the belt moves steadily up its incline, picking the yellow oil and grease up from the surface and carrying it up as a yellow coating on the belt, then dropping it into the oil collection box at the belt's upper end, which fills with yellow oil, while the yellow layer on the water gets thinner and thinner until it is gone and the remaining water turns clear blue-green",
+      "visual_content": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: The skimmer removes the oil.",
+      "object_relationships": [
+        "Second compartment: Yellow FOG layer over blue water above brown sludge",
+        "Skimmer belt: Grey inclined belt above the FOG layer",
+        "Oil collection: Box at the upper end of the skimmer belt"
+      ],
+      "object_ids": [
+        "COMP2",
+        "OIL_BOX",
+        "SKIMMER"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "people, camera movement, extra pipes, rearranged labels, changed text"
+      ],
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "The second compartment has a yellow FOG layer on top of greenish brown water; the oil collection box is empty.",
+        "ending_state": "The yellow FOG layer is gone, the second compartment is full of clear blue-green water, the belt carries a yellow oil coating and the oil collection box holds yellow oil. The first and third compartments are still empty."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge); SKIMMER is Skimmer belt (Grey inclined belt above the FOG layer); OIL_BOX is Oil collection (Box at the upper end of the skimmer belt)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_005",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: The skimmer removes the oil.",
+        "narrative_action": "The skimmer belt above the second compartment runs: the belt moves steadily up its incline, picking the yellow oil and grease up from the surface and carrying it up as a yellow coating on the belt, then dropping it into the oil collection box at the belt's upper end, which fills with yellow oil, while the yellow layer on the water gets thinner and thinner until it is gone and the remaining water turns clear blue-green",
+        "visual_constraints": [
+          "Keep the whole cutaway, every pipe and every label in frame and in place.",
+          "people, camera movement, extra pipes, rearranged labels, changed text"
+        ],
+        "shot_intent": "Show the skimmer belt carrying the oil and grease into the oil collection box.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "genre": "process_explainer",
+        "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+        "environment": {
+          "entity_id": "INTERCEPTOR",
+          "name": "Grease interceptor cutaway",
+          "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+          "visual_style": "Photorealistic 3D technical cutaway illustration",
+          "lighting": "Even, soft studio lighting on a white background"
+        },
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Even, soft studio lighting on a white background"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "The second compartment has a yellow FOG layer on top of greenish brown water; the oil collection box is empty.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "The yellow FOG layer is gone, the second compartment is full of clear blue-green water, the belt carries a yellow oil coating and the oil collection box holds yellow oil. The first and third compartments are still empty.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "INTERCEPTOR",
+            "name": "Grease interceptor cutaway",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+              "visual_style": "Photorealistic 3D technical cutaway illustration",
+              "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "COMP2",
+            "name": "Second compartment",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+              "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SKIMMER",
+            "name": "Skimmer belt",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Inclined conveyor belt above the middle compartment leading to the oil collection box",
+              "continuity_anchor": "Grey inclined belt above the FOG layer"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "OIL_BOX",
+            "name": "Oil collection",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Box at the top right of the middle compartment receiving skimmed oil and grease",
+              "continuity_anchor": "Box at the upper end of the skimmer belt"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_005.action-1",
+            "operation": "move",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "OIL_BOX",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "scene_005.action-2",
+            "operation": "move",
+            "sequence_order": 1,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "OIL_BOX",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "scene_005.action-3",
+            "operation": "fill",
+            "sequence_order": 2,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "OIL_BOX",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "scene_005.action-4",
+            "operation": "rotate",
+            "sequence_order": 3,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "OIL_BOX",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_005.action-1",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_005.action-2",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'fill' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_005.action-3",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rotate' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_005.action-4",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\reference\\run_20261202T052723Z_f7cf8daf",
+  "asset_registry_project_id": "proj_fcddbb2372",
+  "registered_scene_contexts": {
+    "scene_005": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge); SKIMMER is Skimmer belt (Grey inclined belt above the FOG layer); OIL_BOX is Oil collection (Box at the upper end of the skimmer belt)"
+  },
+  "scenes": {
+    "scene_005": {
+      "scene_id": "scene_005",
+      "status": "completed",
+      "provider": "runway",
+      "model": "veo3.1_fast",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as the skimmer belt above the second compartment runs: the belt moves steadily up its incline, picking the yellow oil and grease up from the surface and carrying it up as a yellow coating on the belt, then dropping it into the oil collection box at the belt's upper end, which fills with yellow oil, while the yellow layer on the water gets thinner and thinner until it is gone and the remaining water turns clear blue-green. By the end of the shot, the yellow FOG layer is gone, the second compartment is full of clear blue-green water, the belt carries a yellow oil coating and the oil collection box holds yellow oil. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "efd371fe8c3c35f76bf137f967f14cd9c235166c78f33105253095114e9a2046",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001.mp4",
+          "sha256": "02f6e7f54fe0f52a34d30c8831d80a7b841db2a08aca92cc62b32e1d88a21038",
+          "provider": "runway",
+          "provider_task_id": "17084acf-0a5e-4d7c-bb45-c678199b8aec",
+          "created_at_utc": "2026-12-02T05:28:20.477724+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001.mp4",
+      "active_video_sha256": "02f6e7f54fe0f52a34d30c8831d80a7b841db2a08aca92cc62b32e1d88a21038",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "veo3.1_fast",
+        "promptText": "The locked-off camera remains perfectly still as the skimmer belt above the second compartment runs: the belt moves steadily up its incline, picking the yellow oil and grease up from the surface and carrying it up as a yellow coating on the belt, then dropping it into the oil collection box at the belt's upper end, which fills with yellow oil, while the yellow layer on the water gets thinner and thinner until it is gone and the remaining water turns clear blue-green. By the end of the shot, the yellow FOG layer is gone, the second compartment is full of clear blue-green water, the belt carries a yellow oil coating and the oil collection box holds yellow oil. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "duration": 6,
+        "ratio": "1280:720",
+        "audio": false,
+        "promptImage": {
+          "sha256": "efd371fe8c3c35f76bf137f967f14cd9c235166c78f33105253095114e9a2046",
+          "mime_type": "image/png",
+          "size_bytes": 594582,
+          "position": "first",
+          "last_frame_sha256": "6082e7950c03efce6b0a01815129fb1f369e71509914f7f09c46e1e86b89e85e"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "17084acf-0a5e-4d7c-bb45-c678199b8aec",
+      "video_estimated_cost_credits": 60,
+      "video_final_cost_credits": 60,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\reference\\run_20261202T052723Z_f7cf8daf",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\reference\\run_20261202T052723Z_f7cf8daf\\scene_001_reference.png",
+        "sha256": "efd371fe8c3c35f76bf137f967f14cd9c235166c78f33105253095114e9a2046",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "02f6e7f54fe0f52a34d30c8831d80a7b841db2a08aca92cc62b32e1d88a21038",
+      "asset_ids": {
+        "first_frame": "asset_6249d7a799b64a4c8421b0d359573f18",
+        "video": "asset_61bab5f4170249be8d01a4cc77315900"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\final_video.mp4",
+    "sha256": "f6ebbdc53cec1f8dfcb56a76541343f77d8a28c350029567430b1ae5ad1ddf7e",
+    "size_bytes": 532819
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_977a048e870d483aa89c8be3fa038ac4",
+        "run_id": "run_20261202T052724Z_6c6890b6",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-12-02T05:28:21.226760+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_005": {
+            "scene_id": "scene_005",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-12-02T05:28:21.436185+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_977a048e870d483aa89c8be3fa038ac4",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_6c6890b68bac4047b341ad89aef68806",
+    "run_id": "run_20261202T052724Z_6c6890b6",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_362dde2a\\generations\\gen_c9b6c7076f\\run_20261202T052724Z_6c6890b6",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-12-02T05:27:24.407210Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-12-02T05:27:24.407235Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-12-02T05:27:24.407240Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-12-02T05:27:24.439491Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-02T05:27:24.450297Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-12-02T05:28:21.201872Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-12-02T05:28:21.452212Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-02T05:28:21.979187Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_005": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_005": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-12-02T05:27:27.143067Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-02T05:28:21.172366Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-12-02T05:27:24.439474Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

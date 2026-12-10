@@ -1,0 +1,479 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261123T113354Z_55304d32",
+  "created_at": "2026-11-23T11:33:56.804462+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\storyboard.json",
+  "storyboard_sha256": "e35f18e527da3c3dab2c58bfe8fe8a9b98db9f1479e0faa2d1a5bb97b3cf1a95",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_002",
+      "genre": "process_explainer",
+      "objective": "Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.",
+      "visual_content": "Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.",
+      "object_relationships": [
+        "Rectangular settling tank: Long grey concrete tank, weir at the far end",
+        "Sludge layer: Dark brown settled solids on the tank floor"
+      ],
+      "object_ids": [
+        "SETTLING_TANK",
+        "SLUDGE"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide side cutaway",
+        "angle": "Slightly elevated front view of the open tank side",
+        "movement": "Locked cutaway view",
+        "lens": "30 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+        "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising"
+      ],
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+        "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); SETTLING_TANK is Rectangular settling tank (Long grey concrete tank, weir at the far end); SLUDGE is Sludge layer (Dark brown settled solids on the tank floor)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_002",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.",
+        "narrative_action": "Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.",
+        "visual_constraints": [
+          "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+          "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising"
+        ],
+        "shot_intent": "Show solids separating from clearer water.",
+        "visual_continuity": "Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.",
+        "negative_prompt": "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising",
+        "genre": "process_explainer",
+        "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+        "environment": {
+          "entity_id": "PLANT",
+          "name": "Wastewater treatment plant process line",
+          "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+          "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "lighting": "Soft overcast daylight"
+        },
+        "camera": {
+          "shot_type": "Wide side cutaway",
+          "angle": "Slightly elevated front view of the open tank side",
+          "movement": "Locked cutaway view",
+          "lens": "30 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Soft overcast daylight"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+              "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+              "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SETTLING_TANK",
+            "name": "Rectangular settling tank",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Long open concrete tank with an outlet weir",
+              "continuity_anchor": "Long grey concrete tank, weir at the far end"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SLUDGE",
+            "name": "Sludge layer",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Dark brown settled solids on the tank floor",
+              "continuity_anchor": ""
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_002.action-1",
+            "operation": "flow",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "SLUDGE",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "scene_002.action-2",
+            "operation": "rotate",
+            "sequence_order": 1,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "SLUDGE",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'flow' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_002.action-1",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rotate' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_002.action-2",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\reference\\run_20261123T113354Z_daae4099",
+  "asset_registry_project_id": "proj_e01ed98522",
+  "registered_scene_contexts": {
+    "scene_002": "Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); SETTLING_TANK is Rectangular settling tank (Long grey concrete tank, weir at the far end); SLUDGE is Sludge layer (Dark brown settled solids on the tank floor)"
+  },
+  "scenes": {
+    "scene_002": {
+      "scene_id": "scene_002",
+      "status": "completed",
+      "provider": "runway",
+      "model": "grok_imagine_1_5",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "Subject lock: same Rectangular settling tank, Sludge layer; preserve its shape and appearance throughout the shot. Starting state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Action: Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.. Ending state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Camera: Wide side cutaway, Slightly elevated front view of the open tank side, Locked cutaway view. Props: Rectangular settling tank; Sludge layer. No extra or duplicate props. Blocking: Keep the full tank length, the inlet pipe and the outlet weir in frame. Lens: 30 mm. Avoid: No people; No text; No labels; No logos; No foam; No mud or sludge pouring from the pipe; No solid clumps falling from above; No solids rising Visual: Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.. Relevant props: Long open concrete tank with an outlet weir, Long grey concrete tank, weir at the far end, Dark brown settled solids on the tank floor. Subject state: No characters are present.. Environment: Same plant yard and daylight; settling tank downstream of the screening chamber.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show solids separating from clearer water.. Visual continuity: Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "4ddec51c393b8185e76f3e487fbc5d672b2cb64d4795e4f372ddd8cbda321824",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001.mp4",
+          "sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+          "provider": "runway",
+          "provider_task_id": "4245aded-a685-4fa1-8eb0-4ee593036991",
+          "created_at_utc": "2026-11-23T11:34:41.284124+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001.mp4",
+      "active_video_sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "grok_imagine_1_5",
+        "promptText": "Subject lock: same Rectangular settling tank, Sludge layer; preserve its shape and appearance throughout the shot. Starting state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Action: Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.. Ending state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Camera: Wide side cutaway, Slightly elevated front view of the open tank side, Locked cutaway view. Props: Rectangular settling tank; Sludge layer. No extra or duplicate props. Blocking: Keep the full tank length, the inlet pipe and the outlet weir in frame. Lens: 30 mm. Avoid: No people; No text; No labels; No logos; No foam; No mud or sludge pouring from the pipe; No solid clumps falling from above; No solids rising Visual: Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.. Relevant props: Long open concrete tank with an outlet weir, Long grey concrete tank, weir at the far end, Dark brown settled solids on the tank floor. Subject state: No characters are present.. Environment: Same plant yard and daylight; settling tank downstream of the screening chamber.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show solids separating from clearer water.. Visual continuity: Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+        "duration": 6,
+        "resolution": "720p",
+        "promptImage": {
+          "sha256": "4ddec51c393b8185e76f3e487fbc5d672b2cb64d4795e4f372ddd8cbda321824",
+          "mime_type": "image/png",
+          "size_bytes": 1108932,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "4245aded-a685-4fa1-8eb0-4ee593036991",
+      "video_estimated_cost_credits": 97,
+      "video_final_cost_credits": 97,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\reference\\run_20261123T113354Z_daae4099",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\reference\\run_20261123T113354Z_daae4099\\scene_001_reference.png",
+        "sha256": "4ddec51c393b8185e76f3e487fbc5d672b2cb64d4795e4f372ddd8cbda321824",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+      "asset_ids": {
+        "first_frame": "asset_b3178514eefd4ff28307d4b9d7f4ed53",
+        "video": "asset_1dc8ddcede664a0caacbcb091a8f0e12"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\final_video.mp4",
+    "sha256": "8fabdb53aff2a7bc55e37c230918509f1c20f8fec5db66a6366acc0efa7511e4",
+    "size_bytes": 5887190
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_0252d660006a46aea9cca9892cf969fb",
+        "run_id": "run_20261123T113354Z_55304d32",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-23T11:34:42.001517+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_002": {
+            "scene_id": "scene_002",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-23T11:34:42.649325+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_0252d660006a46aea9cca9892cf969fb",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_55304d32afe24c24afcd020d12e2d2a5",
+    "run_id": "run_20261123T113354Z_55304d32",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_8ab8fabf7d\\run_20261123T113354Z_55304d32",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-23T11:33:54.553000Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-23T11:33:54.553023Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-23T11:33:54.553028Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-23T11:33:54.576289Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-23T11:33:54.583774Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-23T11:34:41.974771Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-23T11:34:42.664135Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-23T11:34:44.073067Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_002": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_002": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-23T11:33:56.815622Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-23T11:34:41.947345Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-23T11:33:54.576271Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

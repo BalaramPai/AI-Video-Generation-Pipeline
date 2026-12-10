@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: RAHUL is Rahul (Visitor, first-time visitor to the plant); GUARD is Security guard (Gate security officer); ID_CARD is Rahul's ID card (Small white card); GATE is Plant security gate (Security cabin window on the right, boom barrier behind, factory building in the background)

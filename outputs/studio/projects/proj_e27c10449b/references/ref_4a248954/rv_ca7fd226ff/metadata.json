@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Environment reference of Wastewater treatment plant process line, wide establishing view, no people. Outdoor concrete treatment units connected in a straight process line on a paved yard. Soft overcast daylight. Grey concrete units with galvanised steel fittings under overcast daylight. Clean industrial 3D cutaway, grey concrete and galvanised steel.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T10:34:17.332756+00:00",
+  "status": "completed",
+  "task_id": "c12efdf4-c8ac-452f-8a34-df084977f02e",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\references\\ref_4a248954\\rv_ca7fd226ff\\image.png",
+  "completed_at_utc": "2026-11-23T10:35:45.599594+00:00"
+}
