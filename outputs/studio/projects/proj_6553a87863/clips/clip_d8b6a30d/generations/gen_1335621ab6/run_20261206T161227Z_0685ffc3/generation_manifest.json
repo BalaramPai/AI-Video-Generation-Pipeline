@@ -1,0 +1,451 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261206T161227Z_0685ffc3",
+  "created_at": "2026-12-06T16:12:30.022397+00:00",
+  "provider": "runway",
+  "model": "veo3.1_fast",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\storyboard.json",
+  "storyboard_sha256": "3847288af70b646f38fc31f8ee7c36fc238711ef9e974a1f736369683d808fd4",
+  "scene_execution_plans": [
+    {
+      "scene_id": "a3_s2",
+      "genre": "multi_character_interaction",
+      "objective": "Rahul bends forward at the waist so his head and shoulders go over the barricade rail towards the turning rollers, his feet staying on the walkway; Mohan steps up beside him on the walkway, puts a hand on his shoulder and calmly raises his other hand; Rahul straightens up, steps one pace back from the rail and nods. Nobody crosses the barricade",
+      "visual_content": "Animated scenario 3, shot 2: Mohan asks Rahul not to lean over the barricade.",
+      "object_relationships": [],
+      "object_ids": [
+        "MOHAN_SITE",
+        "RAHUL_SITE"
+      ],
+      "character_requirements": [
+        "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "Mohan: Indian man about 40 years old, fit and of average build, medium height, medium-brown skin"
+      ],
+      "camera_requirements": {
+        "shot_type": "Medium-wide, both full figure with the barricade",
+        "angle": "Eye level, from behind the two men at a three-quarter angle, so the barricade is between them and the machine",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+      ],
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Rahul stands at the barricade rail with his hands on it, looking at the moving machine on the far side; Mohan is a step behind him on the walkway.",
+        "ending_state": "Rahul stands one step back from the barricade on the walkway, nodding; Mohan beside him points at the barricade."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); MACHINE_AREA is Machine area with safety barricade (Yellow-black barricade rail between the walkway and the moving machine)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "a3_s2",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Animated scenario 3, shot 2: Mohan asks Rahul not to lean over the barricade.",
+        "narrative_action": "Rahul bends forward at the waist so his head and shoulders go over the barricade rail towards the turning rollers, his feet staying on the walkway; Mohan steps up beside him on the walkway, puts a hand on his shoulder and calmly raises his other hand; Rahul straightens up, steps one pace back from the rail and nods. Nobody crosses the barricade",
+        "visual_constraints": [
+          "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+        ],
+        "shot_intent": "Show the host stopping the visitor from leaning over the barricade.",
+        "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+        "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion",
+        "genre": "multi_character_interaction",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "environment": {
+          "entity_id": "MACHINE_AREA",
+          "name": "Machine area with safety barricade",
+          "description": "Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor. No signs or lettering anywhere",
+          "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+          "lighting": "Bright even industrial LED lighting"
+        },
+        "camera": {
+          "shot_type": "Medium-wide, both full figure with the barricade",
+          "angle": "Eye level, from behind the two men at a three-quarter angle, so the barricade is between them and the machine",
+          "movement": "Locked-off camera",
+          "lens": "35 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Bright even industrial LED lighting"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Rahul stands at the barricade rail with his hands on it, looking at the moving machine on the far side; Mohan is a step behind him on the walkway.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "Rahul stands one step back from the barricade on the walkway, nodding; Mohan beside him points at the barricade.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "MACHINE_AREA",
+            "name": "Machine area with safety barricade",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor. No signs or lettering anywhere",
+              "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+              "continuity_anchor": "Yellow-black barricade rail between the walkway and the moving machine"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "RAHUL_SITE",
+            "name": "Rahul",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Visitor inside the premises",
+              "appearance": {
+                "age": 35,
+                "hair": "short black hair with soft waves, mostly covered by the helmet",
+                "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+                "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+                "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+                "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "MOHAN_SITE",
+            "name": "Mohan",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Host inside the premises",
+              "appearance": {
+                "age": 40,
+                "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+                "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+                "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+                "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+                "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "action_id": null,
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\reference\\run_20261206T161227Z_ef8bd075",
+  "asset_registry_project_id": "proj_6553a87863",
+  "registered_scene_contexts": {
+    "a3_s2": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); MACHINE_AREA is Machine area with safety barricade (Yellow-black barricade rail between the walkway and the moving machine)"
+  },
+  "scenes": {
+    "a3_s2": {
+      "scene_id": "a3_s2",
+      "status": "completed",
+      "provider": "runway",
+      "model": "veo3.1_fast",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera stays perfectly still. Rahul, in the white helmet and yellow-green vest, stands at the barricade rail; he bends forward at the waist so his head and shoulders go over the rail towards the turning machine, his feet staying on the walkway. Mohan, in the yellow helmet, glasses and orange vest, stays upright the whole time: he steps up beside Rahul, puts a hand on Rahul's shoulder and raises his other hand, calmly telling him to stop. Rahul straightens up, steps one full pace back from the rail and nods, while Mohan points at the barricade. Nobody crosses the barricade. Smooth natural motion, 3D animated cartoon CGI style, not photorealistic.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "689183da752154980310ceac94a2b388baf093bf8528975d73d0d3eaf85120df",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001.mp4",
+          "sha256": "5f71c1e776b3382a9741dc9507bb6a98cd79e7004fa77c4f16c0df15af2fb702",
+          "provider": "runway",
+          "provider_task_id": "2656a605-630f-4fd6-845f-a4d33bd049f9",
+          "created_at_utc": "2026-12-06T16:14:25.140647+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001.mp4",
+      "active_video_sha256": "5f71c1e776b3382a9741dc9507bb6a98cd79e7004fa77c4f16c0df15af2fb702",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "veo3.1_fast",
+        "promptText": "The locked-off camera stays perfectly still. Rahul, in the white helmet and yellow-green vest, stands at the barricade rail; he bends forward at the waist so his head and shoulders go over the rail towards the turning machine, his feet staying on the walkway. Mohan, in the yellow helmet, glasses and orange vest, stays upright the whole time: he steps up beside Rahul, puts a hand on Rahul's shoulder and raises his other hand, calmly telling him to stop. Rahul straightens up, steps one full pace back from the rail and nods, while Mohan points at the barricade. Nobody crosses the barricade. Smooth natural motion, 3D animated cartoon CGI style, not photorealistic.",
+        "duration": 6,
+        "ratio": "1280:720",
+        "audio": false,
+        "promptImage": {
+          "sha256": "689183da752154980310ceac94a2b388baf093bf8528975d73d0d3eaf85120df",
+          "mime_type": "image/png",
+          "size_bytes": 2731718,
+          "position": "first",
+          "last_frame_sha256": "82f7e0a93a12b5bcd311d5310e0933780fa3b0afaec33edc5fcf6a487631d60f"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "2656a605-630f-4fd6-845f-a4d33bd049f9",
+      "video_estimated_cost_credits": 60,
+      "video_final_cost_credits": 60,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\reference\\run_20261206T161227Z_ef8bd075",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\reference\\run_20261206T161227Z_ef8bd075\\scene_001_reference.png",
+        "sha256": "689183da752154980310ceac94a2b388baf093bf8528975d73d0d3eaf85120df",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1928,
+        1084
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "5f71c1e776b3382a9741dc9507bb6a98cd79e7004fa77c4f16c0df15af2fb702",
+      "asset_ids": {
+        "first_frame": "asset_bba745d9feff4b0fa9f8936af7622f8a",
+        "video": "asset_f74195197fa2487c81b72e6102f9d58a"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\final_video.mp4",
+    "sha256": "3aa27a153416bd22d4002b8971645f8442eb1777f3262157b943b116dc0a428f",
+    "size_bytes": 1741786
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_3a991302f5c449b090d630e8893a96be",
+        "run_id": "run_20261206T161227Z_0685ffc3",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-12-06T16:14:26.623990+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "a3_s2": {
+            "scene_id": "a3_s2",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-12-06T16:14:27.051187+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_3a991302f5c449b090d630e8893a96be",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_0685ffc3d63546bea5e7e7f6bea2e7cf",
+    "run_id": "run_20261206T161227Z_0685ffc3",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\clips\\clip_d8b6a30d\\generations\\gen_1335621ab6\\run_20261206T161227Z_0685ffc3",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-12-06T16:12:27.383747Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-12-06T16:12:27.383796Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-12-06T16:12:27.383807Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-12-06T16:12:27.403079Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-06T16:12:27.410986Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-12-06T16:14:26.593336Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-12-06T16:14:27.066136Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-06T16:14:27.991671Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "a3_s2": "COMPLETED"
+    },
+    "scene_history": {
+      "a3_s2": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-12-06T16:12:30.028898Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-06T16:14:26.565943Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-12-06T16:12:27.403066Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

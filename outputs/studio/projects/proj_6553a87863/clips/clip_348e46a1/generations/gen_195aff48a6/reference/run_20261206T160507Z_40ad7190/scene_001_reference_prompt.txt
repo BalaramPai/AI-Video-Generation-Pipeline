@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); MACHINE_AREA is Machine area with safety barricade (Yellow-black barricade rail between the walkway and the moving machine)

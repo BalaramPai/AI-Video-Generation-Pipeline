@@ -39,6 +39,9 @@ CHARACTER_IMAGE_NEGATIVE_PROMPT = (
 # Keep two CLIP positions free for BOS/EOS, leaving 75 input IDs total.
 IMAGE_PROMPT_MAX_TOKENS = 75
 GROK_IMAGE_PROMPT_MAX_CHARACTERS = 2500
+# Gen-4 Image accepts 1000 characters; the studio keeps room for the sentence
+# that names the attached reference images.
+GEN4_IMAGE_PROMPT_BUDGET = 680
 IMAGE_NUM_INFERENCE_STEPS = 35
 IMAGE_GUIDANCE_SCALE = 6.5
 
@@ -143,12 +146,16 @@ def image_prompt_provider(provider_name: str | None) -> Iterator[None]:
 def _image_prompt_limit() -> tuple[int, str]:
     if _prompt_provider() == "grok":
         return GROK_IMAGE_PROMPT_MAX_CHARACTERS, "UTF-16 code units"
+    if _prompt_provider() == "gen4_image":
+        return GEN4_IMAGE_PROMPT_BUDGET, "characters"
     return IMAGE_PROMPT_MAX_TOKENS, "tokens"
 
 
 def _image_prompt_length(prompt: str) -> int:
     if _prompt_provider() == "grok":
         return len(prompt.encode("utf-16-le")) // 2
+    if _prompt_provider() == "gen4_image":
+        return len(prompt)
     return _token_count(prompt)
 
 
@@ -161,7 +168,7 @@ def _image_prompt_length_diagnostics(prompt: str) -> dict[str, object]:
             "CLIP tokens" if unit == "tokens" else unit
         ),
     }
-    if _prompt_provider() != "grok":
+    if _prompt_provider() not in {"grok", "gen4_image"}:
         diagnostics.update(
             {
                 "image_prompt_token_count": _token_count(prompt),
@@ -968,10 +975,13 @@ def generate_scene_image(
     metadata_path: str | Path | None = None,
     provider_name: str | None = None,
     edit_from: str | Path | None = None,
+    references: list[tuple[str | Path, str]] | None = None,
 ) -> str:
     """Generate one image. With ``edit_from`` the provider edits that image
-    (Grok: reference + edit mode; Stable Diffusion: img2img) instead of
-    drawing a new one, which keeps keyframes consistent."""
+    (Grok: reference + edit mode; Gen-4 Image: reference ``@start``; Stable
+    Diffusion: img2img) instead of drawing a new one, which keeps keyframes
+    consistent. ``references`` are approved cast images as ``(path, tag)``;
+    Stable Diffusion cannot use them and ignores them."""
 
     output = Path(output_path)
     selected_provider = (
@@ -983,15 +993,16 @@ def generate_scene_image(
         exist_ok=True,
     )
 
-    if selected_provider == "grok":
+    if selected_provider in {"grok", "gen4_image"}:
         from app.assets.runway_image_provider import (
+            GEN4_IMAGE_MODEL,
             GROK_IMAGE_MODEL,
             RunwayImageGenerationProvider,
         )
 
         provider = RunwayImageGenerationProvider(
             api_secret=RUNWAY_API_SECRET,
-            model=GROK_IMAGE_MODEL,
+            model=GEN4_IMAGE_MODEL if selected_provider == "gen4_image" else GROK_IMAGE_MODEL,
             poll_interval_seconds=RUNWAY_IMAGE_POLL_INTERVAL_SECONDS,
             timeout_seconds=RUNWAY_IMAGE_TIMEOUT_SECONDS,
         )
@@ -1001,6 +1012,7 @@ def generate_scene_image(
             aspect_ratio=aspect_ratio,
             metadata_path=metadata_path,
             edit_from=edit_from,
+            references=references,
         )
         return str(output)
     if selected_provider != "stable_diffusion":

@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@worker is Worker; @rahul_site is Rahul. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that it shows: A yellow cone stands next to the puddle and red-and-white tape surrounds it; the worker steps back; Rahul and Mohan watch. Keep the camera framing, composition, background, every text label, colours, lighting and visual style exactly the same; change only what this new state requires.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_a9decc85\\rv_a3c37b9713\\chained.png",
+        "tag": "start",
+        "sha256": "bebce070d5001b741ed2938b82c5458f7ae2be3c0412a215d7343b56723831be"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_e0ab71f6\\rv_d7af184fb8\\image.png",
+        "tag": "worker",
+        "sha256": "a716530839845fec7ee00c61691d1aef8d76e2229c2223ccace3fac97fcacc60"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:12:51.999633+00:00",
+  "status": "completed",
+  "task_id": "326a913a-7a54-465b-a5c4-f9a08a740094",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_2acd1761\\rv_f102685772\\image.png",
+  "completed_at_utc": "2026-12-03T07:13:31.470167+00:00"
+}

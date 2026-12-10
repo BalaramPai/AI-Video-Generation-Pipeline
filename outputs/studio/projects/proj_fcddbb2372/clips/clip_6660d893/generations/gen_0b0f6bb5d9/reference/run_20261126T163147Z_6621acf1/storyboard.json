@@ -1,0 +1,106 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "brushed steel",
+      "murky brown wastewater",
+      "yellow FOG layer",
+      "dark-brown sludge",
+      "cleaner blue-green water",
+      "bright clear light-blue clean water",
+      "blue arrows"
+    ],
+    "scene_planning": {
+      "scene_002": {
+        "video_prompt": "The locked-off camera remains perfectly still as liquid murky brown water from the first compartment rises inside the first transfer tee and flows out through its short side outlet, the horizontal pipe with the right-pointing blue arrow, as one steady stream that drops into the empty second compartment, which fills from the bottom up with the same rippling brown liquid, while the top of the partition wall stays dry and the first compartment stays full. By the end of the shot, the first and second compartments are full of murky brown wastewater; the third compartment is still empty. The other compartments stay exactly as they are. Continuous, seamless shot. Keep consistent: Murky brown wastewater on the left; Left steel tee with up and right arrows; Yellow FOG layer over blue water above brown sludge. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "last_frame_image": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\references\\ref_9e180629\\rv_453a365e9a\\upload.png"
+      }
+    },
+    "project_id": "proj_fcddbb2372"
+  },
+  "project": {
+    "title": "How a Grease Interceptor Works (step by step)",
+    "description": "Six clips that fill the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean.",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "INTERCEPTOR",
+      "name": "Grease interceptor cutaway",
+      "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+      "lighting": "Even, soft studio lighting on a white background",
+      "visual_style": "Photorealistic 3D technical cutaway illustration",
+      "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+    }
+  ],
+  "props": [
+    {
+      "id": "COMP1",
+      "name": "First compartment",
+      "description": "Left compartment holding murky brown wastewater",
+      "continuity_anchor": "Murky brown wastewater on the left"
+    },
+    {
+      "id": "TRANSFER_TEE_1",
+      "name": "First transfer tee",
+      "description": "Steel tee in the first partition wall, opening into the middle compartment",
+      "continuity_anchor": "Left steel tee with up and right arrows"
+    },
+    {
+      "id": "COMP2",
+      "name": "Second compartment",
+      "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+      "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_002",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP1",
+        "TRANSFER_TEE_1",
+        "COMP2"
+      ],
+      "action": "Liquid murky brown water from the first compartment rises inside the first transfer tee and flows out through its short side outlet, the horizontal pipe with the right-pointing blue arrow, as one steady stream that drops into the empty second compartment, which fills from the bottom up with the same rippling brown liquid, while the top of the partition wall stays dry and the first compartment stays full",
+      "dialogue": null,
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 2: Tank 2 fills with dirty water.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The first compartment is full of murky brown wastewater; the second and third compartments are empty.",
+        "ending_state": "The first and second compartments are full of murky brown wastewater; the third compartment is still empty. The other compartments stay exactly as they are.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the dirty water transferring into the second compartment.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

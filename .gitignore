@@ -3,6 +3,4 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-outputs/
-_backup*/
-Claude outputs/
+

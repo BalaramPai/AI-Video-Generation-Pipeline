@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Medium cutaway establishing; complete scene setup; Props: Aeration tank; Air diffusers; Keep the diffuser grid and the water surface in frame; A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank; Natural scale; clean background; no duplicates; Eye level with the tank wall section",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T10:32:49.375959+00:00",
+  "status": "completed",
+  "task_id": "f5e7dd82-6bf9-49e3-932f-d1ee924c3e3d",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\references\\ref_112cd504\\rv_b99992ae1c\\image.png",
+  "completed_at_utc": "2026-11-23T10:34:17.294379+00:00"
+}

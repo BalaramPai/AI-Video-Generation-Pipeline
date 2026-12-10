@@ -1,0 +1,694 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_187b3f84bf96408dbc14f0062bfcacf0",
+  "run_id": "run_20261123T111427Z_187b3f84",
+  "status": "COMPLETED",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\workflows\\workflow_187b3f84bf96408dbc14f0062bfcacf0\\storyboard.json",
+  "storyboard_sha256": "ff42767c50e02efbf3f6476a35d25bf8c95b9b192d20ed3e89cf84e0e9950468",
+  "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e",
+  "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84",
+  "state_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\workflows\\workflow_187b3f84bf96408dbc14f0062bfcacf0\\workflow.json",
+  "plan": {
+    "created_at": "2026-11-23T11:14:27.276699Z",
+    "storyboard_sha256": "ff42767c50e02efbf3f6476a35d25bf8c95b9b192d20ed3e89cf84e0e9950468",
+    "storyboard_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\workflows\\workflow_187b3f84bf96408dbc14f0062bfcacf0\\storyboard.json",
+    "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84",
+    "video_provider": "runway",
+    "image_provider": "stable_diffusion",
+    "backend_catalog": [
+      {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "features": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "geometry.precise",
+          "render.alpha_video",
+          "render.animation",
+          "render.still",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4",
+          ".mkv",
+          ".mov"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "ffmpeg",
+        "backend_type": "video",
+        "features": [
+          "media.local_input",
+          "reference.first_frame",
+          "video.alpha_composite",
+          "video.image_to_video",
+          "video.local_fallback",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:blender",
+        "backend_type": "image",
+        "features": [
+          "geometry.3d",
+          "geometry.deterministic",
+          "image.render",
+          "render.still"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png",
+          ".jpg",
+          ".jpeg"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:grok",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:stable_diffusion",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.reference_conditioning",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 15,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "veo",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "reference.last_frame",
+          "reference.multiple_images",
+          "video.extension",
+          "video.image_to_video",
+          "video.render",
+          "video.text_to_video"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 148,
+        "maximum_reference_images": 3,
+        "maximum_resolution": null
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene_002",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ],
+        "auxiliary_routes": {},
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "not_available_preflight",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "The provider capability catalog does not expose a pre-execution estimate."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "approved_scene_reference",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "runway",
+            "duration_seconds": 6,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "runway"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": null,
+            "input": null,
+            "image_mode": null
+          },
+          "asset_dependencies": [
+            "SETTLING_TANK",
+            "SLUDGE"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "not_available_preflight",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "The provider capability catalog does not expose a pre-execution estimate."
+          }
+        },
+        "reference_assets": [
+          {
+            "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\reference\\run_20261123T111426Z_3010c2d3\\scene_001_reference.png",
+            "sha256": "d1928225e63c2cea0bad29e65996a414d16bf13a7cb090bc27dd36d7a190a9f1",
+            "version": 1,
+            "approval_status": "approved"
+          }
+        ],
+        "object_ids": [
+          "SETTLING_TANK",
+          "SLUDGE"
+        ],
+        "dependencies": [],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84\\scene_001.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84\\scene_001_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 6.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.",
+          "narrative_action": "Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.",
+          "visual_constraints": [
+            "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+            "people, text, labels, logos, foam, solids rising"
+          ],
+          "shot_intent": "Show solids separating from clearer water.",
+          "visual_continuity": "Water is clearer than in the inlet channel; same concrete and steel materials.",
+          "negative_prompt": "people, text, labels, logos, foam, solids rising",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "environment": {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+            "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+            "lighting": "Soft overcast daylight"
+          },
+          "camera": {
+            "shot_type": "Wide side cutaway",
+            "angle": "Slightly elevated front view of the open tank side",
+            "movement": "Locked cutaway view",
+            "lens": "30 mm",
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Soft overcast daylight"
+          },
+          "dependencies": [],
+          "entry_state": {
+            "summary": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "PLANT",
+              "name": "Wastewater treatment plant process line",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+                "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+                "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "SETTLING_TANK",
+              "name": "Rectangular settling tank",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Long open concrete tank with an outlet weir",
+                "continuity_anchor": "Long grey concrete tank, weir at the far end"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "SLUDGE",
+              "name": "Sludge layer",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Dark brown settled solids on the tank floor",
+                "continuity_anchor": ""
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_002.action-1",
+              "operation": "enter",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "SETTLING_TANK",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-2",
+              "operation": "settle",
+              "sequence_order": 1,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "SETTLING_TANK",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-3",
+              "operation": "settle",
+              "sequence_order": 2,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "SETTLING_TANK",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-4",
+              "operation": "move",
+              "sequence_order": 3,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "SETTLING_TANK",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'enter' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-2",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-3",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-4",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'enter' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-3",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-4",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      }
+    ],
+    "preflight_issues": [
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'enter' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-3",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-4",
+        "entity_id": null,
+        "unsupported_requirements": []
+      }
+    ],
+    "approval_requirements": [
+      "Execution plan approval"
+    ],
+    "connectivity_checks": {
+      "provider_connectivity": "not_performed",
+      "paid_provider_requests": "not_performed",
+      "reason": "Ordinary workflow planning is offline and checks configuration only."
+    },
+    "can_execute": true
+  },
+  "plan_approval": {
+    "status": "approved",
+    "reviewer": "studio-user",
+    "reason": "Explicit Generate action in the studio UI.",
+    "decided_at": "2026-11-23T11:14:27.297190Z"
+  },
+  "final_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "scene_states": {
+    "scene_002": "COMPLETED"
+  },
+  "scene_history": {
+    "scene_002": [
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-23T11:14:29.779408Z",
+        "reason": "Existing pipeline started this scene.",
+        "attempt": 1
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-23T11:15:13.863076Z",
+        "reason": "Existing pipeline recorded the output as completed.",
+        "attempt": 1
+      }
+    ]
+  },
+  "history": [
+    {
+      "status": "CREATED",
+      "timestamp": "2026-11-23T11:14:27.276741Z",
+      "actor": "system",
+      "reason": "Workflow plan created."
+    },
+    {
+      "status": "PLANNING",
+      "timestamp": "2026-11-23T11:14:27.276764Z",
+      "actor": "system",
+      "reason": "Dry-run planning and configuration preflight started."
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "timestamp": "2026-11-23T11:14:27.276768Z",
+      "actor": "system",
+      "reason": "Execution plan requires human approval."
+    },
+    {
+      "status": "READY",
+      "timestamp": "2026-11-23T11:14:27.297212Z",
+      "actor": "studio-user",
+      "reason": "Explicit Generate action in the studio UI."
+    },
+    {
+      "status": "EXECUTING",
+      "timestamp": "2026-11-23T11:14:27.307502Z",
+      "actor": "system",
+      "reason": "User explicitly started workflow execution."
+    },
+    {
+      "status": "VALIDATING",
+      "timestamp": "2026-11-23T11:15:13.886467Z",
+      "actor": "system",
+      "reason": "Scene outputs are entering validation."
+    },
+    {
+      "status": "COMPOSING",
+      "timestamp": "2026-11-23T11:15:14.441583Z",
+      "actor": "system",
+      "reason": "All required validations passed approval."
+    },
+    {
+      "status": "COMPLETED",
+      "timestamp": "2026-11-23T11:15:15.511318Z",
+      "actor": "system",
+      "reason": "Final composition completed."
+    }
+  ],
+  "policy": {
+    "require_plan_approval": true,
+    "require_approved_references": false,
+    "require_approved_annotations": false,
+    "require_validation_review_before_composition": true,
+    "require_final_approval": false,
+    "validation_mode": "deterministic",
+    "image_prompts_required": false,
+    "backend_overrides": {
+      "scene_002": "runway"
+    },
+    "reference_run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\reference\\run_20261123T111426Z_3010c2d3"
+  },
+  "error": null,
+  "cancellation_requested": false,
+  "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_1d5536a5\\generations\\gen_3ff517240e\\run_20261123T111427Z_187b3f84\\workflow_report_v001.md"
+}

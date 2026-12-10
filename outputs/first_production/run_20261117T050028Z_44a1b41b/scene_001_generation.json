@@ -1,0 +1,3279 @@
+{
+  "run_id": "run_20261117T050028Z_44a1b41b",
+  "scene_id": "scene_001",
+  "video_type": "machine_animation",
+  "requested_duration_seconds": 4,
+  "aspect_ratio": "16:9",
+  "provider": "blender",
+  "model": "local-ffmpeg",
+  "execution_plan": {
+    "scene_id": "scene_001",
+    "genre": "machine_animation",
+    "objective": "Establish the empty three-chamber separator.",
+    "visual_content": "Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet.",
+    "object_relationships": [
+      "Separator tank: Geometry remains fixed.",
+      "Sludge drain assembly: Fixed and inactive throughout."
+    ],
+    "object_ids": [
+      "separator_tank",
+      "sludge_drain_screw_pump"
+    ],
+    "character_requirements": [],
+    "camera_requirements": {
+      "shot_type": "Wide cutaway",
+      "angle": "Fixed front",
+      "movement": "Locked",
+      "lens": null
+    },
+    "motion_requirements": [],
+    "geometry_requirements": [],
+    "physical_constraints": [
+      "Keep all chambers and floors dry; all equipment fixed.",
+      "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry."
+    ],
+    "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+    "continuity_requirements": {
+      "previous_scene_id": null,
+      "starting_state": "All chambers empty and dry; separator stopped; outlet dry.",
+      "ending_state": "All chambers stay empty and dry; outlet dry; separator stopped."
+    },
+    "reference_requirements": [],
+    "required_reference_capabilities": [],
+    "duration_seconds": 4,
+    "aspect_ratio": "16:9",
+    "required_capabilities": [
+      "video.render"
+    ],
+    "backend_configuration": {
+      "blender": {
+        "builder": "wastewater_separator"
+      }
+    },
+    "preferred_reference_backend": null,
+    "backend_route": {
+      "backend_id": "blender",
+      "backend_type": "video",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "capabilities_used": [
+        "video.render"
+      ],
+      "reason": "Selected by explicit scene backend override.",
+      "alternatives": [
+        "runway",
+        "veo",
+        "ffmpeg"
+      ]
+    },
+    "auxiliary_routes": {},
+    "layer_routes": {},
+    "registered_visual_context": "Registered scene objects: separator_tank is Separator tank (Geometry remains fixed.); sludge_drain_screw_pump is Sludge drain assembly (Fixed and inactive throughout.); separator_facility is Three-compartment separator (Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed.)",
+    "scene_specification": {
+      "schema_version": 1,
+      "scene_id": "scene_001",
+      "duration_seconds": 4.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "frame_rate": 24,
+      "visual_description": "Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet.",
+      "narrative_action": "Establish the empty three-chamber separator.",
+      "visual_constraints": [
+        "Keep all chambers and floors dry; all equipment fixed.",
+        "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry.",
+        "No water, wastewater, oil, FOG, grease, sludge, sediment, suspended solids, grit, foam, wetness, splashes or liquid residue."
+      ],
+      "shot_intent": "Establish exact machine geometry and skimmer location.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry.",
+      "genre": "machine_animation",
+      "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+      "environment": {
+        "entity_id": "separator_facility",
+        "name": "Three-compartment separator",
+        "description": "Three-chamber tank cutaway.",
+        "visual_style": "Physically plausible engineering 3D.",
+        "lighting": "Even industrial lighting; clear interior visibility."
+      },
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null,
+        "position": null,
+        "target": null,
+        "lens_mm": null
+      },
+      "lighting": {
+        "description": "Even industrial lighting; clear interior visibility."
+      },
+      "dependencies": [],
+      "entry_state": {
+        "summary": "All chambers empty and dry; separator stopped; outlet dry.",
+        "entity_states": {}
+      },
+      "exit_state": {
+        "summary": "All chambers stay empty and dry; outlet dry; separator stopped.",
+        "entity_states": {}
+      },
+      "entities": [
+        {
+          "entity_id": "separator_facility",
+          "name": "Three-compartment separator",
+          "entity_type": "environment",
+          "visual_properties": {
+            "description": "Three-chamber tank cutaway.",
+            "visual_style": "Physically plausible engineering 3D.",
+            "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "separator_tank",
+          "name": "Separator tank",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+            "continuity_anchor": "Geometry remains fixed."
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "sludge_drain_screw_pump",
+          "name": "Sludge drain assembly",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "Lower sludge hopper and screw pump below the tank.",
+            "continuity_anchor": "Fixed and inactive throughout."
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        }
+      ],
+      "actions": [],
+      "layers": [],
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "action_not_recognized",
+          "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+          "action_id": null,
+          "entity_id": null
+        }
+      ],
+      "execution_status": "review_required"
+    }
+  },
+  "image_provider": "blender",
+  "image_model": null,
+  "image_generation_parameters": null,
+  "video_generation_parameters": {
+    "duration_seconds": 4,
+    "aspect_ratio": "16:9",
+    "target_frame_rate": "measured from first generated clip",
+    "target_frame_count": "calculated from measured frame rate"
+  },
+  "image_prompt": null,
+  "image_prompt_diagnostics": {
+    "selected_prompt_sections": [
+      "Layout",
+      "Composition"
+    ],
+    "omitted_optional_sections": [
+      "Objects",
+      "Starting state",
+      "Scene appearance",
+      "Environment",
+      "Visual style",
+      "Subject identity",
+      "Supplied colour palette"
+    ],
+    "omitted_required_sections": [],
+    "image_prompt_length": 67,
+    "image_prompt_length_limit": 75,
+    "image_prompt_counting_unit": "CLIP tokens",
+    "image_prompt_token_count": 67,
+    "image_prompt_token_limit": 75,
+    "genre": "machine_animation",
+    "scene_id": "scene_001",
+    "approved_visual_context_added": false
+  },
+  "image_prompt_applied": false,
+  "negative_prompt": "low quality, blurry, watermark, logo, No water, wastewater, oil, FOG, grease, sludge, sediment, suspended solids, grit, foam, wetness, splashes or liquid residue., cropped machinery, irregular walls or openings, duplicated equipment, decorative structures, overhead perspective, text, labels, annotations, watermarks",
+  "dialogue": null,
+  "audio_generation": "not supported by this video pipeline",
+  "image_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001_image_prompt.txt",
+  "image_generation_metadata_path": null,
+  "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001.png",
+  "reference_frame_paths": [],
+  "continuity_image_generation_mode": "text_to_image",
+  "continuity_reference_sha256": null,
+  "first_frame_image_sha256": "2474ce957335cc4afeb6a672aceed570f30549d434037ec42da173e5e41f8f78",
+  "first_frame_image_format": "PNG",
+  "first_frame_image_dimensions": [
+    960,
+    540
+  ],
+  "provider_generation_id": null,
+  "provider_generation_metadata": {},
+  "provider_request_parameters": {
+    "provider": "blender",
+    "model": "local-ffmpeg",
+    "promptText": "System: Three-chamber tank cutaway; Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed. Motion: Move only named parts/materials; all others stay fixed. Start: All chambers empty and dry; separator stopped; outlet dry. Mechanical sequence: Establish the empty three-chamber separator. End: All chambers stay empty and dry; outlet dry; separator stopped. Camera: Wide cutaway, Fixed front, Locked. Avoid: No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry. Component roles: Sludge drain assembly: Fixed and inactive throughout. Visual: Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet. Blocking: Keep all chambers and floors dry; all equipment fixed. Visual style: Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D. Palette: murky dark olive-brown influent with visible suspended grit, amber-yellow floating oil and grease, dark-brown settled sediment, medium-teal separated water, light-blue clarified effluent. Registered scene objects: separator_tank is Separator tank (Geometry remains fixed.); sludge_drain_screw_pump is Sludge drain assembly (Fixed and inactive throughout.); separator_facility is Three-compartment separator (Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed.)",
+    "duration": 4,
+    "aspect_ratio": "16:9",
+    "promptImage": {
+      "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001_first_frame.png",
+      "sha256": "2474ce957335cc4afeb6a672aceed570f30549d434037ec42da173e5e41f8f78",
+      "format": "PNG",
+      "dimensions": [
+        960,
+        540
+      ],
+      "position": "first"
+    }
+  },
+  "image_review_status": "declined",
+  "video_prompt": "System: Three-chamber tank cutaway; Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed. Motion: Move only named parts/materials; all others stay fixed. Start: All chambers empty and dry; separator stopped; outlet dry. Mechanical sequence: Establish the empty three-chamber separator. End: All chambers stay empty and dry; outlet dry; separator stopped. Camera: Wide cutaway, Fixed front, Locked. Avoid: No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry. Component roles: Sludge drain assembly: Fixed and inactive throughout. Visual: Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet. Blocking: Keep all chambers and floors dry; all equipment fixed. Visual style: Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D. Palette: murky dark olive-brown influent with visible suspended grit, amber-yellow floating oil and grease, dark-brown settled sediment, medium-teal separated water, light-blue clarified effluent. Registered scene objects: separator_tank is Separator tank (Geometry remains fixed.); sludge_drain_screw_pump is Sludge drain assembly (Fixed and inactive throughout.); separator_facility is Three-compartment separator (Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed.)",
+  "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001_video_prompt.txt",
+  "video_prompt_character_count": 1653,
+  "video_prompt_character_limit": null,
+  "video_prompt_character_count_unit": "Unicode code points; provider-specific limit not declared",
+  "video_prompt_omitted_context": [],
+  "video_prompt_omitted_negative_constraints": [],
+  "video_reference_images_requested": [],
+  "scene_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001.mp4",
+  "generated_frame_count": null,
+  "generated_frame_rate": null,
+  "generated_duration_seconds": null,
+  "generated_audio_codec": null,
+  "transition_strategy": "hard_cut",
+  "genre": "machine_animation",
+  "video_prompt_optimization_required": false,
+  "video_prompt_selected_context": [
+    "subject identity",
+    "required starting state",
+    "action",
+    "ending state",
+    "camera constraints",
+    "safeguards",
+    "prop_relationships",
+    "visual",
+    "blocking",
+    "visual_style",
+    "palette",
+    "registered_object_context"
+  ],
+  "blender_reference_render": {
+    "backend_id": "blender",
+    "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001.png",
+    "metadata": {
+      "executable": "D:\\codinngsoftwares\\Blender\\blender.exe",
+      "scene_object_names": [
+        "Tank floor",
+        "Tank back wall",
+        "Tank left end wall",
+        "Tank right end wall",
+        "Front top rail",
+        "Front lower rail",
+        "Rear top rail",
+        "Tank support skid",
+        "Industrial floor",
+        "Tank support leg 1 front",
+        "Tank support leg 1 rear",
+        "Tank support leg 2 front",
+        "Tank support leg 2 rear",
+        "Tank support leg 3 front",
+        "Tank support leg 3 rear",
+        "Tank support leg 4 front",
+        "Tank support leg 4 rear",
+        "Tank corner post 1",
+        "Tank corner post 2",
+        "Tank corner post 3",
+        "Tank corner post 4",
+        "Partition 1 lower",
+        "Partition 1 upper",
+        "Partition 2 lower",
+        "Partition 2 upper",
+        "Inlet horizontal pipe",
+        "Inlet downleg",
+        "Transfer tee one cross-pipe",
+        "Transfer tee one intake",
+        "Transfer tee two cross-pipe",
+        "Transfer tee two intake",
+        "Outlet horizontal pipe",
+        "Outlet downleg",
+        "Inlet tee flange",
+        "First transfer tee flange",
+        "Second transfer tee flange",
+        "Outlet tee flange",
+        "Skimmer roller left",
+        "Skimmer roller right",
+        "Skimmer belt top",
+        "Skimmer belt lower run",
+        "Skimmer belt left return",
+        "Skimmer belt right return",
+        "Oil receiver",
+        "Oil receiver back wall",
+        "Oil receiver left wall",
+        "Oil receiver right wall",
+        "Sludge hopper front slope",
+        "Sludge hopper rear slope",
+        "Sludge hopper left slope",
+        "Sludge hopper right slope",
+        "Sludge drain auger shaft",
+        "Skimmer scraper flight 1",
+        "Skimmer scraper flight 2",
+        "Skimmer scraper flight 3",
+        "Skimmer scraper flight 4",
+        "Wastewater chamber one",
+        "Wastewater chamber two",
+        "Clarified chamber three",
+        "Water surface chamber 1",
+        "Water surface chamber 2",
+        "Water surface chamber 3"
+      ],
+      "resolution": [
+        960,
+        540
+      ],
+      "frame_rate": 24,
+      "transparent_background": false,
+      "frame_range": [
+        1,
+        96
+      ],
+      "scene_specification": {
+        "scene_id": "scene_001",
+        "description": "Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet.",
+        "genre": "machine_animation",
+        "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text.; Physically plausible engineering 3D.",
+        "objects": [
+          {
+            "name": "Tank floor",
+            "object_id": "SEPARATOR_TANK",
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.1,
+              1.94,
+              0.24
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.66,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.2,
+            "noise_scale": 18.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.045,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank back wall",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.82,
+              1.48
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.1,
+              0.14,
+              2.76
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.24,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.16,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank left end wall",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -4.43,
+              0.0,
+              1.48
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.16,
+              1.78,
+              2.76
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.16,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.035,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank right end wall",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              4.43,
+              0.0,
+              1.48
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.16,
+              1.78,
+              2.76
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.16,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.035,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Front top rail",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              -0.94,
+              2.91
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.15,
+              0.15,
+              0.16
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.7,
+            "roughness": 0.24,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.035,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Front lower rail",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              -0.94,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.15,
+              0.15,
+              0.12
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.7,
+            "roughness": 0.24,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Rear top rail",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.94,
+              2.91
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.15,
+              0.15,
+              0.16
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.7,
+            "roughness": 0.24,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.035,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support skid",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.0,
+              -0.18
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              9.35,
+              2.05,
+              0.14
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.32,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.04,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Industrial floor",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.0,
+              -1.12
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              200.0,
+              200.0,
+              0.08
+            ],
+            "color": [
+              0.075,
+              0.095,
+              0.11,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.82,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 1 front",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -3.9,
+              -0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 1 rear",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -3.9,
+              0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 2 front",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -1.5,
+              -0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 2 rear",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -1.5,
+              0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 3 front",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              1.5,
+              -0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 3 rear",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              1.5,
+              0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 4 front",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              3.9,
+              -0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.05,
+            "noise_scale": 42.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank support leg 4 rear",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              3.9,
+              0.67,
+              -0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.86
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.62,
+            "roughness": 0.3,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank corner post 1",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -4.4,
+              -0.91,
+              1.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.13,
+              0.13,
+              2.82
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.68,
+            "roughness": 0.26,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank corner post 2",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              4.4,
+              -0.91,
+              1.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.13,
+              0.13,
+              2.82
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.68,
+            "roughness": 0.26,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank corner post 3",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              -4.4,
+              0.91,
+              1.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.13,
+              0.13,
+              2.82
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.68,
+            "roughness": 0.26,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Tank corner post 4",
+            "object_id": null,
+            "primitive": "cube",
+            "location": [
+              4.4,
+              0.91,
+              1.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.13,
+              0.13,
+              2.82
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.68,
+            "roughness": 0.26,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Partition 1 lower",
+            "object_id": "PARTITION_1",
+            "primitive": "cube",
+            "location": [
+              -1.5,
+              0.0,
+              0.47
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.14,
+              1.76,
+              0.62
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.14,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Partition 1 upper",
+            "object_id": "PARTITION_1",
+            "primitive": "cube",
+            "location": [
+              -1.5,
+              0.0,
+              2.04
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.14,
+              1.76,
+              1.76
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.14,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Partition 2 lower",
+            "object_id": "PARTITION_2",
+            "primitive": "cube",
+            "location": [
+              1.5,
+              0.0,
+              0.65
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.14,
+              1.76,
+              0.98
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.14,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Partition 2 upper",
+            "object_id": "PARTITION_2",
+            "primitive": "cube",
+            "location": [
+              1.5,
+              0.0,
+              2.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.14,
+              1.76,
+              1.2
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.22,
+            "roughness": 0.62,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.14,
+            "noise_scale": 20.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Inlet horizontal pipe",
+            "object_id": "INLET_TEE",
+            "primitive": "cylinder",
+            "location": [
+              -4.8,
+              -0.18,
+              2.35
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              1.25,
+              0.24,
+              0.24
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Inlet downleg",
+            "object_id": "INLET_TEE",
+            "primitive": "cylinder",
+            "location": [
+              -4.12,
+              -0.18,
+              1.77
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.24,
+              0.24,
+              1.55
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Transfer tee one cross-pipe",
+            "object_id": "FIRST_TRANSFER_TEE",
+            "primitive": "cylinder",
+            "location": [
+              -1.5,
+              -0.22,
+              0.95
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              1.28,
+              0.22,
+              0.22
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Transfer tee one intake",
+            "object_id": "FIRST_TRANSFER_TEE",
+            "primitive": "cylinder",
+            "location": [
+              -2.0,
+              -0.22,
+              0.53
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.76
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Transfer tee two cross-pipe",
+            "object_id": "SECOND_TRANSFER_TEE",
+            "primitive": "cylinder",
+            "location": [
+              1.5,
+              -0.22,
+              1.36
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              1.28,
+              0.22,
+              0.22
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Transfer tee two intake",
+            "object_id": "SECOND_TRANSFER_TEE",
+            "primitive": "cylinder",
+            "location": [
+              1.0,
+              -0.22,
+              0.95
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.22,
+              0.22,
+              0.82
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Outlet horizontal pipe",
+            "object_id": "OUTLET_TEE",
+            "primitive": "cylinder",
+            "location": [
+              4.92,
+              -0.18,
+              1.5
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              1.28,
+              0.24,
+              0.24
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Outlet downleg",
+            "object_id": "OUTLET_TEE",
+            "primitive": "cylinder",
+            "location": [
+              4.38,
+              -0.18,
+              1.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.24,
+              0.24,
+              0.92
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Inlet tee flange",
+            "object_id": "INLET_FLANGE",
+            "primitive": "cylinder",
+            "location": [
+              -4.23,
+              -0.22,
+              2.35
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              0.34,
+              0.34,
+              0.08
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.88,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "First transfer tee flange",
+            "object_id": "FIRST_TRANSFER_FLANGE",
+            "primitive": "cylinder",
+            "location": [
+              -1.5,
+              -0.22,
+              0.95
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              0.34,
+              0.34,
+              0.08
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.88,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Second transfer tee flange",
+            "object_id": "SECOND_TRANSFER_FLANGE",
+            "primitive": "cylinder",
+            "location": [
+              1.5,
+              -0.22,
+              1.36
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              0.34,
+              0.34,
+              0.08
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.88,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Outlet tee flange",
+            "object_id": "OUTLET_FLANGE",
+            "primitive": "cylinder",
+            "location": [
+              4.38,
+              -0.22,
+              1.5
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              0.34,
+              0.34,
+              0.08
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.88,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer roller left",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cylinder",
+            "location": [
+              -0.68,
+              -0.55,
+              2.42
+            ],
+            "rotation_euler": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.56,
+              0.56,
+              1.28
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer roller right",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cylinder",
+            "location": [
+              0.82,
+              -0.55,
+              2.42
+            ],
+            "rotation_euler": [
+              1.5707963267948966,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.56,
+              0.56,
+              1.28
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer belt top",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              0.07,
+              -0.55,
+              2.7
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              1.5,
+              0.1,
+              0.09
+            ],
+            "color": [
+              0.12,
+              0.14,
+              0.15,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.76,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer belt lower run",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              0.07,
+              -0.55,
+              2.14
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              1.5,
+              0.1,
+              0.09
+            ],
+            "color": [
+              0.12,
+              0.14,
+              0.15,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.76,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer belt left return",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              -0.68,
+              -0.55,
+              2.42
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.1,
+              0.1,
+              0.56
+            ],
+            "color": [
+              0.12,
+              0.14,
+              0.15,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.5,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer belt right return",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              0.82,
+              -0.55,
+              2.42
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.1,
+              0.1,
+              0.56
+            ],
+            "color": [
+              0.12,
+              0.14,
+              0.15,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.5,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Oil receiver",
+            "object_id": "OIL_COLLECTION_SECTION",
+            "primitive": "cube",
+            "location": [
+              1.55,
+              -0.38,
+              2.32
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.82,
+              0.58,
+              0.1
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.58,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.035,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Oil receiver back wall",
+            "object_id": "OIL_COLLECTION_SECTION",
+            "primitive": "cube",
+            "location": [
+              1.55,
+              -0.08,
+              2.52
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.82,
+              0.08,
+              0.38
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.58,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Oil receiver left wall",
+            "object_id": "OIL_COLLECTION_SECTION",
+            "primitive": "cube",
+            "location": [
+              1.18,
+              -0.38,
+              2.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.08,
+              0.58,
+              0.32
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.58,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Oil receiver right wall",
+            "object_id": "OIL_COLLECTION_SECTION",
+            "primitive": "cube",
+            "location": [
+              1.92,
+              -0.38,
+              2.49
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.08,
+              0.58,
+              0.32
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.58,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Sludge hopper front slope",
+            "object_id": "SLUDGE_DRAIN",
+            "primitive": "cube",
+            "location": [
+              0.0,
+              -0.5,
+              -0.54
+            ],
+            "rotation_euler": [
+              0.72,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              1.75,
+              0.12,
+              0.82
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.34,
+            "roughness": 0.52,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Sludge hopper rear slope",
+            "object_id": "SLUDGE_DRAIN",
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.5,
+              -0.54
+            ],
+            "rotation_euler": [
+              -0.72,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              1.75,
+              0.12,
+              0.82
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.34,
+            "roughness": 0.52,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Sludge hopper left slope",
+            "object_id": "SLUDGE_DRAIN",
+            "primitive": "cube",
+            "location": [
+              -0.64,
+              0.0,
+              -0.54
+            ],
+            "rotation_euler": [
+              0.0,
+              -0.72,
+              0.0
+            ],
+            "dimensions": [
+              0.12,
+              1.1,
+              0.82
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.34,
+            "roughness": 0.52,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Sludge hopper right slope",
+            "object_id": "SLUDGE_DRAIN",
+            "primitive": "cube",
+            "location": [
+              0.64,
+              0.0,
+              -0.54
+            ],
+            "rotation_euler": [
+              0.0,
+              0.72,
+              0.0
+            ],
+            "dimensions": [
+              0.12,
+              1.1,
+              0.82
+            ],
+            "color": [
+              0.29,
+              0.34,
+              0.36,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.34,
+            "roughness": 0.52,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.025,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Sludge drain auger shaft",
+            "object_id": "SLUDGE_DRAIN",
+            "primitive": "cylinder",
+            "location": [
+              0.0,
+              -0.6,
+              -0.98
+            ],
+            "rotation_euler": [
+              0.0,
+              1.5707963267948966,
+              0.0
+            ],
+            "dimensions": [
+              1.35,
+              0.12,
+              0.12
+            ],
+            "color": [
+              0.2,
+              0.28,
+              0.32,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [],
+            "description": "",
+            "metallic": 0.82,
+            "roughness": 0.36,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 36.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer scraper flight 1",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              -0.62,
+              -0.63,
+              2.66
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.12,
+              0.34
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  -0.62,
+                  -0.63,
+                  2.66
+                ]
+              },
+              {
+                "frame": 96,
+                "location": [
+                  -0.62,
+                  -0.63,
+                  2.66
+                ]
+              }
+            ],
+            "description": "",
+            "metallic": 0.76,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer scraper flight 2",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              -0.38,
+              -0.63,
+              2.66
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.12,
+              0.34
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  -0.38,
+                  -0.63,
+                  2.66
+                ]
+              },
+              {
+                "frame": 96,
+                "location": [
+                  -0.38,
+                  -0.63,
+                  2.66
+                ]
+              }
+            ],
+            "description": "",
+            "metallic": 0.76,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer scraper flight 3",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              -0.14,
+              -0.63,
+              2.66
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.12,
+              0.34
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  -0.14,
+                  -0.63,
+                  2.66
+                ]
+              },
+              {
+                "frame": 96,
+                "location": [
+                  -0.14,
+                  -0.63,
+                  2.66
+                ]
+              }
+            ],
+            "description": "",
+            "metallic": 0.76,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Skimmer scraper flight 4",
+            "object_id": "SKIMMER_BELT",
+            "primitive": "cube",
+            "location": [
+              0.09999999999999998,
+              -0.63,
+              2.66
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.12,
+              0.34
+            ],
+            "color": [
+              0.62,
+              0.69,
+              0.73,
+              1.0
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  0.09999999999999998,
+                  -0.63,
+                  2.66
+                ]
+              },
+              {
+                "frame": 96,
+                "location": [
+                  0.09999999999999998,
+                  -0.63,
+                  2.66
+                ]
+              }
+            ],
+            "description": "",
+            "metallic": 0.76,
+            "roughness": 0.28,
+            "material_alpha": 1.0,
+            "transmission": 0.0,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.02,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Wastewater chamber one",
+            "object_id": "WASTEWATER_CHAMBER_ONE",
+            "primitive": "cube",
+            "location": [
+              -3.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.82,
+              1.48,
+              2.2
+            ],
+            "color": [
+              0.12,
+              0.39,
+              0.52,
+              0.3
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  -3.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  -3.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.22,
+            "material_alpha": 0.3,
+            "transmission": 0.12,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.1,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Wastewater chamber two",
+            "object_id": "WASTEWATER_CHAMBER_TWO",
+            "primitive": "cube",
+            "location": [
+              0.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.82,
+              1.48,
+              2.2
+            ],
+            "color": [
+              0.12,
+              0.39,
+              0.52,
+              0.3
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.22,
+            "material_alpha": 0.3,
+            "transmission": 0.12,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.1,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Clarified chamber three",
+            "object_id": "CLARIFIED_CHAMBER_THREE",
+            "primitive": "cube",
+            "location": [
+              3.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.82,
+              1.48,
+              2.2
+            ],
+            "color": [
+              0.08,
+              0.48,
+              0.67,
+              0.22
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  3.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  3.0,
+                  0.0,
+                  0.16
+                ],
+                "scale": [
+                  1.0,
+                  1.0,
+                  0.0
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.22,
+            "material_alpha": 0.22,
+            "transmission": 0.12,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.1,
+            "wave_amplitude": 0.0,
+            "wave_frequency": 1.0,
+            "smooth_shading": false,
+            "hide_render": false
+          },
+          {
+            "name": "Water surface chamber 1",
+            "object_id": "WATER_SURFACE_CHAMBER_1",
+            "primitive": "wave_surface",
+            "location": [
+              -3.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.76,
+              1.42,
+              0.08
+            ],
+            "color": [
+              0.08,
+              0.42,
+              0.62,
+              0.78
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  -3.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  -3.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.2,
+            "material_alpha": 0.78,
+            "transmission": 0.04,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.026,
+            "wave_frequency": 0.72,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Water surface chamber 2",
+            "object_id": "WATER_SURFACE_CHAMBER_2",
+            "primitive": "wave_surface",
+            "location": [
+              0.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.76,
+              1.42,
+              0.08
+            ],
+            "color": [
+              0.08,
+              0.42,
+              0.62,
+              0.78
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  0.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.2,
+            "material_alpha": 0.78,
+            "transmission": 0.04,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.026,
+            "wave_frequency": 0.72,
+            "smooth_shading": true,
+            "hide_render": false
+          },
+          {
+            "name": "Water surface chamber 3",
+            "object_id": "WATER_SURFACE_CHAMBER_3",
+            "primitive": "wave_surface",
+            "location": [
+              3.0,
+              0.0,
+              0.16
+            ],
+            "rotation_euler": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              2.76,
+              1.42,
+              0.08
+            ],
+            "color": [
+              0.12,
+              0.58,
+              0.76,
+              0.66
+            ],
+            "asset_path": null,
+            "keyframes": [
+              {
+                "frame": 1,
+                "location": [
+                  3.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              },
+              {
+                "frame": 96,
+                "location": [
+                  3.0,
+                  0.0,
+                  0.16
+                ],
+                "hide_render": true
+              }
+            ],
+            "description": "",
+            "metallic": 0.0,
+            "roughness": 0.2,
+            "material_alpha": 0.66,
+            "transmission": 0.04,
+            "ior": 1.45,
+            "surface_noise": 0.0,
+            "noise_scale": 12.0,
+            "emission_strength": 0.0,
+            "bevel_width": 0.0,
+            "wave_amplitude": 0.026,
+            "wave_frequency": 0.72,
+            "smooth_shading": true,
+            "hide_render": false
+          }
+        ],
+        "camera_location": [
+          6.2,
+          -14.5,
+          7.0
+        ],
+        "camera_target": [
+          0.0,
+          -0.02,
+          1.0
+        ],
+        "camera_lens_mm": 48.0,
+        "camera_keyframes": [],
+        "resolution": [
+          960,
+          540
+        ],
+        "frame_rate": 24,
+        "frame_start": 1,
+        "frame_end": 96,
+        "still_frame": 1,
+        "render_samples": 32,
+        "ambient_occlusion": true,
+        "transparent_background": false,
+        "world_color": [
+          0.12,
+          0.15,
+          0.18
+        ],
+        "lights": [
+          {
+            "light_type": "AREA",
+            "location": [
+              -5.0,
+              -7.0,
+              8.5
+            ],
+            "color": [
+              1.0,
+              0.86,
+              0.7
+            ],
+            "energy": 2400.0,
+            "size": 6.5
+          },
+          {
+            "light_type": "AREA",
+            "location": [
+              4.0,
+              -5.0,
+              5.0
+            ],
+            "color": [
+              0.68,
+              0.82,
+              1.0
+            ],
+            "energy": 1550.0,
+            "size": 4.5
+          },
+          {
+            "light_type": "AREA",
+            "location": [
+              1.0,
+              4.0,
+              7.5
+            ],
+            "color": [
+              0.78,
+              0.88,
+              1.0
+            ],
+            "energy": 2600.0,
+            "size": 5.0
+          }
+        ],
+        "relationship_keyframes": [],
+        "action_events": []
+      },
+      "stdout": "00:02.281  render           | Saved: 'D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001.png'\nBlender 5.2.4 LTS (hash cd5dc428cce1 built 2026-11-10 01:34:34)\n\nBlender quit\n",
+      "stderr": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\app\\video\\blender_scene_builder.py:135: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  material.use_nodes = True\n",
+      "ffmpeg_stdout": "",
+      "ffmpeg_stderr": ""
+    }
+  },
+  "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\first_production\\run_20261117T050028Z_44a1b41b\\scene_001_first_frame.png",
+  "video_reference_images_submitted": [],
+  "error": "Image review declined before video generation."
+}

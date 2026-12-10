@@ -1,0 +1,617 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_f0ef6e947add4b56afa464c974f1d818",
+  "run_id": "run_20261116T145140Z_f0ef6e94",
+  "status": "FAILED",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\workflows\\workflow_f0ef6e947add4b56afa464c974f1d818\\storyboard.json",
+  "storyboard_sha256": "d32a447f2f1b73538c58ed8ff4e6fdbdc6f9a828da45eb72f40829a29478bac5",
+  "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs",
+  "run_directory": null,
+  "state_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\workflows\\workflow_f0ef6e947add4b56afa464c974f1d818\\workflow.json",
+  "plan": {
+    "created_at": "2026-11-16T14:51:41.879481Z",
+    "storyboard_sha256": "d32a447f2f1b73538c58ed8ff4e6fdbdc6f9a828da45eb72f40829a29478bac5",
+    "storyboard_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\storyboards\\wastewater_treatment_machine_animation_final.json",
+    "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94",
+    "video_provider": "runway",
+    "image_provider": "stable_diffusion",
+    "backend_catalog": [
+      {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "features": [
+          "animation.keyframes",
+          "geometry.3d",
+          "geometry.deterministic",
+          "geometry.precise",
+          "render.animation",
+          "render.still",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4",
+          ".mkv"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "ffmpeg",
+        "backend_type": "video",
+        "features": [
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.local_fallback",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "image:blender",
+        "backend_type": "image",
+        "features": [
+          "geometry.3d",
+          "geometry.deterministic",
+          "image.render",
+          "render.still"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png",
+          ".jpg",
+          ".jpeg"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "image:grok",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "image:stable_diffusion",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.reference_conditioning",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "features": [
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 15,
+        "maximum_reference_images": null
+      },
+      {
+        "backend_id": "veo",
+        "backend_type": "video",
+        "features": [
+          "reference.first_frame",
+          "reference.last_frame",
+          "reference.multiple_images",
+          "video.extension",
+          "video.image_to_video",
+          "video.render",
+          "video.text_to_video"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 148,
+        "maximum_reference_images": 3
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene_001",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank",
+          "sludge_drain_screw_pump"
+        ],
+        "dependencies": [],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_001.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_001_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval",
+          "Initial-frame human approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_002",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "inlet_tee"
+        ],
+        "dependencies": [
+          "scene_001"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_002.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_002_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_003",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_002"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_003.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_003_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_004",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "first_transfer_tee"
+        ],
+        "dependencies": [
+          "scene_003"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_004.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_004_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_005",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_004"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_005.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_005_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_006",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_005"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_006.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_006_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_007",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "oil_collection_section",
+          "skimmer_belt"
+        ],
+        "dependencies": [
+          "scene_006"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_007.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_007_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      },
+      {
+        "scene_id": "scene_008",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "second_transfer_tee",
+          "separator_tank"
+        ],
+        "dependencies": [
+          "scene_007"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_008.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_008_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": [
+          {
+            "severity": "error",
+            "code": "prompt_invalid",
+            "message": "scene_008 genre image prompt: machine_animation image prompt for scene_008 essential composition details exceed the Stable Diffusion prompt limit; shorten the storyboard fields. Essential genre instructions were not omitted or truncated. Actual prompt length: 91 tokens; limit: 75. Required fields contributing to overflow: Composition.",
+            "scene_id": "scene_008"
+          }
+        ]
+      },
+      {
+        "scene_id": "scene_009",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "reference_assets": [],
+        "object_ids": [
+          "outlet_tee"
+        ],
+        "dependencies": [
+          "scene_008"
+        ],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_009.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\scene_009_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\run_20261116T145140Z_f0ef6e94\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile prompts",
+          "Resolve approved scene/object context",
+          "Extract and select predecessor ending frame",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "issues": []
+      }
+    ],
+    "preflight_issues": [
+      {
+        "severity": "error",
+        "code": "prompt_invalid",
+        "message": "scene_008 genre image prompt: machine_animation image prompt for scene_008 essential composition details exceed the Stable Diffusion prompt limit; shorten the storyboard fields. Essential genre instructions were not omitted or truncated. Actual prompt length: 91 tokens; limit: 75. Required fields contributing to overflow: Composition.",
+        "scene_id": "scene_008"
+      }
+    ],
+    "approval_requirements": [
+      "Execution plan approval",
+      "Initial-frame human approval",
+      "Final composition approval"
+    ],
+    "connectivity_checks": {
+      "provider_connectivity": "not_performed",
+      "paid_provider_requests": "not_performed",
+      "reason": "Ordinary workflow planning is offline and checks configuration only."
+    },
+    "can_execute": false
+  },
+  "plan_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "final_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "scene_states": {
+    "scene_001": "PENDING",
+    "scene_002": "PENDING",
+    "scene_003": "PENDING",
+    "scene_004": "PENDING",
+    "scene_005": "PENDING",
+    "scene_006": "PENDING",
+    "scene_007": "PENDING",
+    "scene_008": "PENDING",
+    "scene_009": "PENDING"
+  },
+  "scene_history": {
+    "scene_001": [],
+    "scene_002": [],
+    "scene_003": [],
+    "scene_004": [],
+    "scene_005": [],
+    "scene_006": [],
+    "scene_007": [],
+    "scene_008": [],
+    "scene_009": []
+  },
+  "history": [
+    {
+      "status": "CREATED",
+      "timestamp": "2026-11-16T14:51:41.879514Z",
+      "actor": "system",
+      "reason": "Workflow plan created."
+    },
+    {
+      "status": "PLANNING",
+      "timestamp": "2026-11-16T14:51:41.879553Z",
+      "actor": "system",
+      "reason": "Dry-run planning and configuration preflight started."
+    },
+    {
+      "status": "FAILED",
+      "timestamp": "2026-11-16T14:51:41.879559Z",
+      "actor": "system",
+      "reason": "Dry-run found blocking configuration issues."
+    }
+  ],
+  "policy": {
+    "require_plan_approval": true,
+    "require_approved_references": false,
+    "require_approved_annotations": false,
+    "require_validation_review_before_composition": true,
+    "require_final_approval": true,
+    "validation_mode": "deterministic",
+    "backend_overrides": {}
+  },
+  "error": null,
+  "cancellation_requested": false,
+  "report_path": null
+}

@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); AERATION_TANK is Aeration tank (Grey concrete tank matching the settling tank); AIR_DIFFUSERS is Air diffusers (Grid of disc diffusers on the aeration tank floor releasing fine bubbles)

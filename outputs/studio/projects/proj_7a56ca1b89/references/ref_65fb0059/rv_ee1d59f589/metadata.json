@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Stylised 3D animated cartoon character, Pixar-style animated feature film render, not photorealistic, smooth clean shading, expressive eyes, crisp sharp focus, soft studio lighting. A single full-body portrait of ONE man standing alone, front view, whole body from head to shoes visible, plain light grey background, no text, no letters, no extra views or panels. Security guard: Indian man about 50 years old, lean and fit with an upright posture, slim arms, darker brown skin, lean face, clean-shaven chin with NO beard, only a neat grey moustache, short grey hair, kind alert expression. He wears a navy-blue peaked security cap, a light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped at the shoulder, black shoes. Natural healthy proportions. Avoid: multiple views, turnaround sheet, model sheet, duplicate person, second figure, close-up inset, text, letters, logo.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:47:06.157905+00:00",
+  "status": "completed",
+  "task_id": "581ac109-782c-4a22-aeca-e6f8d00761d6",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_65fb0059\\rv_ee1d59f589\\image.png",
+  "completed_at_utc": "2026-12-03T06:47:37.342300+00:00"
+}

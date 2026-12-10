@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261123T111151Z_5d0f7f0a",
+  "created_at": "2026-11-23T11:11:54.482282+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\storyboard.json",
+  "storyboard_sha256": "e83dac8d33857cbebeb71e9f6eeee8c063af873a19f994b0f56f08ec245e16b8",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_001",
+      "genre": "process_explainer",
+      "objective": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+      "visual_content": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+      "object_relationships": [
+        "Inlet channel: Grey concrete channel with brown water",
+        "Bar screen: Six evenly spaced steel bars",
+        "Screened debris: Plastic bottle, rag and twig caught on the bar screen"
+      ],
+      "object_ids": [
+        "BAR_SCREEN",
+        "INLET_CHANNEL",
+        "SCREENINGS"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide three-quarter cutaway",
+        "angle": "Elevated oblique from the front-left",
+        "movement": "Slow push-in toward the bar screen",
+        "lens": "32 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole bar screen and the channel in frame.",
+        "people, text, labels, logos, debris passing through the screen"
+      ],
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+        "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "camera.prompted_motion",
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_001",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+        "narrative_action": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+        "visual_constraints": [
+          "Keep the whole bar screen and the channel in frame.",
+          "people, text, labels, logos, debris passing through the screen"
+        ],
+        "shot_intent": "Show large debris being separated from the water.",
+        "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+        "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+        "genre": "process_explainer",
+        "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+        "environment": {
+          "entity_id": "PLANT",
+          "name": "Wastewater treatment plant process line",
+          "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+          "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "lighting": "Soft overcast daylight"
+        },
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": "32 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Soft overcast daylight"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+              "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+              "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "INLET_CHANNEL",
+            "name": "Inlet channel",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Open concrete channel carrying incoming wastewater",
+              "continuity_anchor": "Grey concrete channel with brown water"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "BAR_SCREEN",
+            "name": "Bar screen",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Row of vertical galvanised steel bars across the channel",
+              "continuity_anchor": "Six evenly spaced steel bars"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREENINGS",
+            "name": "Screened debris",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Plastic bottle, rag and twig caught on the bar screen",
+              "continuity_anchor": ""
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_001.action-1",
+            "operation": "flow",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "INLET_CHANNEL",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "scene_001.action-2",
+            "operation": "move",
+            "sequence_order": 1,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": "BAR_SCREEN",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'flow' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_001.action-1",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_001.action-2",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\reference\\run_20261123T111151Z_38435101",
+  "asset_registry_project_id": "proj_e01ed98522",
+  "registered_scene_contexts": {
+    "scene_001": "Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)"
+  },
+  "scenes": {
+    "scene_001": {
+      "scene_id": "scene_001",
+      "status": "completed",
+      "provider": "runway",
+      "model": "grok_imagine_1_5",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "Subject lock: same Inlet channel, Bar screen, Screened debris; preserve its shape and appearance throughout the shot. Starting state: Wastewater carrying drifting debris enters the upstream end of the inlet channel.. Action: Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.. Ending state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left, Slow push-in toward the bar screen. Props: Inlet channel; Bar screen; Screened debris. No extra or duplicate props. Blocking: Keep the whole bar screen and the channel in frame. Lens: 32 mm. Avoid: No people; No text; No labels; No logos; No debris passing through the screen Visual: Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.. Relevant props: Open concrete channel carrying incoming wastewater, Grey concrete channel with brown water, Row of vertical galvanised steel bars across the channel, Six evenly spaced steel bars, Plastic bottle, rag and twig caught on the bar screen. Subject state: No characters are present.. Environment: Plant yard in soft overcast daylight; inlet channel and screening chamber visible.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show large debris being separated from the water.. Visual continuity: Grey concrete, galvanised steel and overcast daylight shared by all three scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally. Registered scene objects: Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001.mp4",
+          "sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+          "provider": "runway",
+          "provider_task_id": "023569ae-e66f-4f6d-98e0-d8a263ac7544",
+          "created_at_utc": "2026-11-23T11:12:41.239271+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001.mp4",
+      "active_video_sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "grok_imagine_1_5",
+        "promptText": "Subject lock: same Inlet channel, Bar screen, Screened debris; preserve its shape and appearance throughout the shot. Starting state: Wastewater carrying drifting debris enters the upstream end of the inlet channel.. Action: Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.. Ending state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left, Slow push-in toward the bar screen. Props: Inlet channel; Bar screen; Screened debris. No extra or duplicate props. Blocking: Keep the whole bar screen and the channel in frame. Lens: 32 mm. Avoid: No people; No text; No labels; No logos; No debris passing through the screen Visual: Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.. Relevant props: Open concrete channel carrying incoming wastewater, Grey concrete channel with brown water, Row of vertical galvanised steel bars across the channel, Six evenly spaced steel bars, Plastic bottle, rag and twig caught on the bar screen. Subject state: No characters are present.. Environment: Plant yard in soft overcast daylight; inlet channel and screening chamber visible.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show large debris being separated from the water.. Visual continuity: Grey concrete, galvanised steel and overcast daylight shared by all three scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally. Registered scene objects: Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)",
+        "duration": 6,
+        "resolution": "720p",
+        "promptImage": {
+          "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+          "mime_type": "image/png",
+          "size_bytes": 1156767,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "023569ae-e66f-4f6d-98e0-d8a263ac7544",
+      "video_estimated_cost_credits": 97,
+      "video_final_cost_credits": 97,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\reference\\run_20261123T111151Z_38435101",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\reference\\run_20261123T111151Z_38435101\\scene_001_reference.png",
+        "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+      "asset_ids": {
+        "first_frame": "asset_a5fd89af172640fa8ec20ab2ac46d343",
+        "video": "asset_ee3966d20c864619aa4164f8ae982415"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\final_video.mp4",
+    "sha256": "2e7a37a9318ec0ca7beead50a13fa1a7403ba4e86e8f5d112e095644cff95ba5",
+    "size_bytes": 8112473
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_ff2a9bbc447c40b6a9592b104d088049",
+        "run_id": "run_20261123T111151Z_5d0f7f0a",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-23T11:12:42.165337+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_001": {
+            "scene_id": "scene_001",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-23T11:12:43.162143+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_ff2a9bbc447c40b6a9592b104d088049",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_5d0f7f0a17a84ad1b50d19ccb3d7d819",
+    "run_id": "run_20261123T111151Z_5d0f7f0a",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_9812c02b\\generations\\gen_0e01fb3ced\\run_20261123T111151Z_5d0f7f0a",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-23T11:11:52.032034Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-23T11:11:52.032078Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-23T11:11:52.032089Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-23T11:11:52.053032Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-23T11:11:52.061219Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-23T11:12:42.137085Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-23T11:12:43.182011Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-23T11:12:45.104534Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_001": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_001": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-23T11:11:54.495769Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-23T11:12:42.110961Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-23T11:11:52.053016Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

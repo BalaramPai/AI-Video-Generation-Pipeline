@@ -1,0 +1,363 @@
+{
+  "run_id": "run_20261202T053256Z_1afa0dc1",
+  "scene_id": "scene_003",
+  "video_type": "process_explainer",
+  "requested_duration_seconds": 6,
+  "aspect_ratio": "16:9",
+  "provider": "runway",
+  "model": "kling3.0_standard",
+  "execution_plan": {
+    "scene_id": "scene_003",
+    "genre": "process_explainer",
+    "objective": "In the full, still second compartment, dark brown solids slowly sink and settle into a thick sludge layer in its sloped bottom and in the hopper below it, while at the same time yellow oil and grease slowly rise and gather into a thick yellow layer on the surface across the whole width of the compartment, on both sides of the transfer tee, and the brown water between them becomes lighter",
+    "visual_content": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 3: Sedimentation and oil separation.",
+    "object_relationships": [
+      "Second compartment: Yellow FOG layer over blue water above brown sludge",
+      "Sludge hopper and screw pump: Brown hopper with a blue screw pump below the tank"
+    ],
+    "object_ids": [
+      "COMP2",
+      "SLUDGE_PUMP"
+    ],
+    "character_requirements": [],
+    "camera_requirements": {
+      "shot_type": "Wide, the whole cutaway in frame",
+      "angle": "Straight-on side elevation",
+      "movement": "Locked-off camera",
+      "lens": "50 mm"
+    },
+    "motion_requirements": [],
+    "geometry_requirements": [],
+    "physical_constraints": [
+      "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "people, camera movement, extra pipes, rearranged labels, changed text"
+    ],
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+    "continuity_requirements": {
+      "previous_scene_id": null,
+      "starting_state": "The second compartment is full of murky brown wastewater; the first and third compartments are empty.",
+      "ending_state": "The second compartment has a yellow FOG layer across its full width on top, lighter brown water in the middle and dark brown sludge in its sloped bottom and in the hopper below. The first and third compartments are still empty."
+    },
+    "reference_requirements": [],
+    "required_reference_capabilities": [],
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "required_capabilities": [
+      "video.render"
+    ],
+    "backend_configuration": {},
+    "preferred_reference_backend": null,
+    "backend_route": {
+      "backend_id": "runway",
+      "backend_type": "video",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "capabilities_used": [
+        "video.render"
+      ],
+      "reason": "Selected by explicit scene backend override.",
+      "alternatives": [
+        "veo",
+        "ffmpeg",
+        "blender"
+      ]
+    },
+    "auxiliary_routes": {},
+    "layer_routes": {},
+    "registered_visual_context": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge); SLUDGE_PUMP is Sludge hopper and screw pump (Brown hopper with a blue screw pump below the tank)",
+    "scene_specification": {
+      "schema_version": 1,
+      "scene_id": "scene_003",
+      "duration_seconds": 6.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "frame_rate": 24,
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 3: Sedimentation and oil separation.",
+      "narrative_action": "In the full, still second compartment, dark brown solids slowly sink and settle into a thick sludge layer in its sloped bottom and in the hopper below it, while at the same time yellow oil and grease slowly rise and gather into a thick yellow layer on the surface across the whole width of the compartment, on both sides of the transfer tee, and the brown water between them becomes lighter",
+      "visual_constraints": [
+        "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "people, camera movement, extra pipes, rearranged labels, changed text"
+      ],
+      "shot_intent": "Show the solids settling and the oil rising at the same time.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+      "genre": "process_explainer",
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+      "environment": {
+        "entity_id": "INTERCEPTOR",
+        "name": "Grease interceptor cutaway",
+        "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+        "visual_style": "Photorealistic 3D technical cutaway illustration",
+        "lighting": "Even, soft studio lighting on a white background"
+      },
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm",
+        "position": null,
+        "target": null,
+        "lens_mm": null
+      },
+      "lighting": {
+        "description": "Even, soft studio lighting on a white background"
+      },
+      "dependencies": [],
+      "entry_state": {
+        "summary": "The second compartment is full of murky brown wastewater; the first and third compartments are empty.",
+        "entity_states": {}
+      },
+      "exit_state": {
+        "summary": "The second compartment has a yellow FOG layer across its full width on top, lighter brown water in the middle and dark brown sludge in its sloped bottom and in the hopper below. The first and third compartments are still empty.",
+        "entity_states": {}
+      },
+      "entities": [
+        {
+          "entity_id": "INTERCEPTOR",
+          "name": "Grease interceptor cutaway",
+          "entity_type": "environment",
+          "visual_properties": {
+            "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+            "visual_style": "Photorealistic 3D technical cutaway illustration",
+            "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "COMP2",
+          "name": "Second compartment",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+            "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "SLUDGE_PUMP",
+          "name": "Sludge hopper and screw pump",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "Hopper under the middle compartment draining to a blue screw pump",
+            "continuity_anchor": "Brown hopper with a blue screw pump below the tank"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "scene_003.action-1",
+          "operation": "settle",
+          "sequence_order": 0,
+          "start_time_seconds": null,
+          "end_time_seconds": null,
+          "duration_seconds": null,
+          "target_entity_id": "COMP2",
+          "source_entity_id": null,
+          "destination_entity_id": null,
+          "parameters": {},
+          "easing": null,
+          "execution_mode": "sequential",
+          "parallel_group": null,
+          "dependencies": [],
+          "preconditions": [],
+          "postconditions": [],
+          "expected_result": {}
+        },
+        {
+          "action_id": "scene_003.action-2",
+          "operation": "rise",
+          "sequence_order": 1,
+          "start_time_seconds": null,
+          "end_time_seconds": null,
+          "duration_seconds": null,
+          "target_entity_id": "COMP2",
+          "source_entity_id": null,
+          "destination_entity_id": null,
+          "parameters": {},
+          "easing": null,
+          "execution_mode": "sequential",
+          "parallel_group": null,
+          "dependencies": [],
+          "preconditions": [],
+          "postconditions": [],
+          "expected_result": {}
+        },
+        {
+          "action_id": "scene_003.action-3",
+          "operation": "transfer",
+          "sequence_order": 2,
+          "start_time_seconds": null,
+          "end_time_seconds": null,
+          "duration_seconds": null,
+          "target_entity_id": "COMP2",
+          "source_entity_id": null,
+          "destination_entity_id": null,
+          "parameters": {},
+          "easing": null,
+          "execution_mode": "sequential",
+          "parallel_group": null,
+          "dependencies": [],
+          "preconditions": [],
+          "postconditions": [],
+          "expected_result": {}
+        }
+      ],
+      "layers": [],
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "action_timing_unspecified",
+          "message": "Operation 'settle' has no explicit timing; the compiler did not invent keyframe times.",
+          "action_id": "scene_003.action-1",
+          "entity_id": null
+        },
+        {
+          "severity": "warning",
+          "code": "action_timing_unspecified",
+          "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+          "action_id": "scene_003.action-2",
+          "entity_id": null
+        },
+        {
+          "severity": "warning",
+          "code": "action_source_ambiguous",
+          "message": "Could not reliably identify the source entity for operation 'transfer'.",
+          "action_id": "scene_003.action-3",
+          "entity_id": null
+        },
+        {
+          "severity": "warning",
+          "code": "action_destination_ambiguous",
+          "message": "Could not reliably identify the destination entity for operation 'transfer'.",
+          "action_id": "scene_003.action-3",
+          "entity_id": null
+        },
+        {
+          "severity": "warning",
+          "code": "action_timing_unspecified",
+          "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+          "action_id": "scene_003.action-3",
+          "entity_id": null
+        }
+      ],
+      "execution_status": "review_required"
+    }
+  },
+  "image_provider": "scene_reference",
+  "image_model": null,
+  "image_generation_parameters": null,
+  "video_generation_parameters": {
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "target_frame_rate": "measured from first generated clip",
+    "target_frame_count": "calculated from measured frame rate"
+  },
+  "image_prompt": null,
+  "image_prompt_diagnostics": null,
+  "image_prompt_applied": false,
+  "negative_prompt": "low quality, blurry, watermark, logo, people, camera movement, extra pipes, rearranged labels, changed text",
+  "dialogue": null,
+  "audio_generation": "not supported by this video pipeline",
+  "image_prompt_path": null,
+  "image_generation_metadata_path": null,
+  "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\run_20261202T053256Z_1afa0dc1\\scene_001.png",
+  "reference_frame_paths": [],
+  "continuity_image_generation_mode": "scene_reference",
+  "continuity_reference_sha256": null,
+  "first_frame_image_sha256": "c40d645629ac4a887287dc93f77ac830d4693681e6c8b5f8d3ecbdd403aa4242",
+  "first_frame_image_format": "PNG",
+  "first_frame_image_dimensions": [
+    1280,
+    720
+  ],
+  "provider_generation_id": "8763f6be-04ea-47c5-82dd-30046d17dea4",
+  "provider_generation_metadata": {
+    "model": "kling3.0_standard",
+    "aspect_ratio": "16:9",
+    "requested_duration_seconds": 6,
+    "provider_task_status": "SUCCEEDED",
+    "estimated_cost_credits": 54,
+    "final_cost_credits": 54,
+    "request_parameters": {
+      "model": "kling3.0_standard",
+      "promptText": "The locked-off camera remains perfectly still as in the full, still second compartment, dark brown solids slowly sink and settle into a thick sludge layer in its sloped bottom and in the hopper below it, while at the same time yellow oil and grease slowly rise and gather into a thick yellow layer on the surface across the whole width of the compartment, on both sides of the transfer tee, and the brown water between them becomes lighter. By the end of the shot, the second compartment has a yellow FOG layer across its full width on top, lighter brown water in the middle and dark brown sludge in its sloped bottom and in the hopper below. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+      "duration": 6,
+      "ratio": "1280:720",
+      "audio": false,
+      "promptImage": {
+        "sha256": "c40d645629ac4a887287dc93f77ac830d4693681e6c8b5f8d3ecbdd403aa4242",
+        "mime_type": "image/png",
+        "size_bytes": 598118,
+        "position": "first",
+        "last_frame_sha256": "5abb5257a749e487f53aaecd7c474ff04ef8ff19f6424f893bfc3d12bf027b35"
+      }
+    }
+  },
+  "provider_request_parameters": {
+    "model": "kling3.0_standard",
+    "promptText": "The locked-off camera remains perfectly still as in the full, still second compartment, dark brown solids slowly sink and settle into a thick sludge layer in its sloped bottom and in the hopper below it, while at the same time yellow oil and grease slowly rise and gather into a thick yellow layer on the surface across the whole width of the compartment, on both sides of the transfer tee, and the brown water between them becomes lighter. By the end of the shot, the second compartment has a yellow FOG layer across its full width on top, lighter brown water in the middle and dark brown sludge in its sloped bottom and in the hopper below. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+    "duration": 6,
+    "ratio": "1280:720",
+    "audio": false,
+    "promptImage": {
+      "sha256": "c40d645629ac4a887287dc93f77ac830d4693681e6c8b5f8d3ecbdd403aa4242",
+      "mime_type": "image/png",
+      "size_bytes": 598118,
+      "position": "first",
+      "last_frame_sha256": "5abb5257a749e487f53aaecd7c474ff04ef8ff19f6424f893bfc3d12bf027b35"
+    }
+  },
+  "image_review_status": "approved",
+  "video_prompt": "The locked-off camera remains perfectly still as in the full, still second compartment, dark brown solids slowly sink and settle into a thick sludge layer in its sloped bottom and in the hopper below it, while at the same time yellow oil and grease slowly rise and gather into a thick yellow layer on the surface across the whole width of the compartment, on both sides of the transfer tee, and the brown water between them becomes lighter. By the end of the shot, the second compartment has a yellow FOG layer across its full width on top, lighter brown water in the middle and dark brown sludge in its sloped bottom and in the hopper below. The first and third compartments are still empty. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+  "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\run_20261202T053256Z_1afa0dc1\\scene_001_video_prompt.txt",
+  "video_prompt_character_count": 870,
+  "video_prompt_character_limit": 2500,
+  "video_prompt_character_count_unit": "UTF-16 code units",
+  "video_prompt_omitted_context": [],
+  "video_prompt_omitted_negative_constraints": [],
+  "video_reference_images_requested": [],
+  "scene_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\run_20261202T053256Z_1afa0dc1\\scene_001.mp4",
+  "generated_frame_count": 144,
+  "generated_frame_rate": "24",
+  "generated_duration_seconds": "6",
+  "generated_audio_codec": null,
+  "transition_strategy": "hard_cut",
+  "video_prompt_source": "authored",
+  "video_prompt_optimization_required": false,
+  "image_approval_status": "approved",
+  "scene_reference": {
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\reference\\run_20261202T053255Z_1350158b",
+    "version": 1,
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\reference\\run_20261202T053255Z_1350158b\\scene_001_reference.png",
+    "sha256": "c40d645629ac4a887287dc93f77ac830d4693681e6c8b5f8d3ecbdd403aa4242",
+    "approval_status": "approved"
+  },
+  "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_973836b0\\generations\\gen_5a5d21c8d1\\run_20261202T053256Z_1afa0dc1\\scene_001_first_frame.png",
+  "video_reference_images_submitted": [],
+  "video_registered_reference_images_requested": []
+}

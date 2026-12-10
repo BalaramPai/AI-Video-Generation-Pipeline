@@ -1,0 +1,1 @@
+, Approved visual context: Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); SETTLING_TANK is Rectangular settling tank (Long grey concrete tank, weir at the far end); SLUDGE is Sludge layer (Dark brown settled solids on the tank floor)

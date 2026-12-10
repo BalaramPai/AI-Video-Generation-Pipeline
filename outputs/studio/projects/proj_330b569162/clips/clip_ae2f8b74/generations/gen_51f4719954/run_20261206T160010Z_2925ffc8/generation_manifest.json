@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261206T160010Z_2925ffc8",
+  "created_at": "2026-12-06T16:00:14.136764+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\storyboard.json",
+  "storyboard_sha256": "bdbae1be49b1d0b90d9fbf30da2de90a9f877093bc7030e36645d02d6c4a3825",
+  "scene_execution_plans": [
+    {
+      "scene_id": "a1_s1",
+      "genre": "multi_character_interaction",
+      "objective": "Rahul walks at a normal pace up to the open window of the security cabin, stops at the counter, greets the guard with a small nod and smile, takes his ID card out of his shirt pocket and holds it out to the guard",
+      "visual_content": "Animated scenario 1, shot 1: Rahul arrives at the security office of the plant.",
+      "object_relationships": [
+        "Rahul's ID card: Small white card"
+      ],
+      "object_ids": [
+        "GUARD",
+        "ID_CARD",
+        "RAHUL"
+      ],
+      "character_requirements": [
+        "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "Security guard: Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin"
+      ],
+      "camera_requirements": {
+        "shot_type": "Medium-wide, Rahul full figure on the left, the guard in the cabin window on the right",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Rahul on the left walking right; the cabin window on the right with the guard inside.",
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+      ],
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Rahul is a few steps from the security cabin, walking towards its open window; the security guard stands behind the counter inside the cabin, looking out.",
+        "ending_state": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: RAHUL is Rahul (Visitor, first-time visitor to the plant); GUARD is Security guard (Gate security officer); ID_CARD is Rahul's ID card (Small white card); GATE is Plant security gate (Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "a1_s1",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Animated scenario 1, shot 1: Rahul arrives at the security office of the plant.",
+        "narrative_action": "Rahul walks at a normal pace up to the open window of the security cabin, stops at the counter, greets the guard with a small nod and smile, takes his ID card out of his shirt pocket and holds it out to the guard",
+        "visual_constraints": [
+          "Rahul on the left walking right; the cabin window on the right with the guard inside.",
+          "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+        ],
+        "shot_intent": "Show the visitor arriving at the security office and presenting his ID.",
+        "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+        "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion",
+        "genre": "multi_character_interaction",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "environment": {
+          "entity_id": "GATE",
+          "name": "Plant security gate",
+          "description": "Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings",
+          "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+          "lighting": "Bright clear morning daylight"
+        },
+        "camera": {
+          "shot_type": "Medium-wide, Rahul full figure on the left, the guard in the cabin window on the right",
+          "angle": "Eye level, three-quarter view",
+          "movement": "Locked-off camera",
+          "lens": "35 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Bright clear morning daylight"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Rahul is a few steps from the security cabin, walking towards its open window; the security guard stands behind the counter inside the cabin, looking out.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "GATE",
+            "name": "Plant security gate",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings",
+              "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+              "continuity_anchor": "Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "RAHUL",
+            "name": "Rahul",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Visitor, first-time visitor to the plant",
+              "appearance": {
+                "age": 35,
+                "hair": "short black hair with soft waves, swept up and to the side with volume on top",
+                "clothing": "light-blue long-sleeve formal shirt tucked in, navy-blue formal trousers, black belt with a silver buckle, black formal shoes, black leather laptop bag on a shoulder strap over his right shoulder",
+                "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+                "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "clean-shaven youthful face",
+                "wardrobe_anchor": "light-blue formal shirt and navy trousers"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "GUARD",
+            "name": "Security guard",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Gate security officer",
+              "appearance": {
+                "age": 50,
+                "hair": "short grey hair under the cap",
+                "clothing": "navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder",
+                "facial_features": "lean face with a square jaw, neat grey moustache, smile lines, kind expression",
+                "physical_description": "Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "neat grey moustache, peaked cap, uniform with epaulettes",
+                "wardrobe_anchor": "navy cap and light-blue security uniform"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "ID_CARD",
+            "name": "Rahul's ID card",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "A plastic photo identity card",
+              "continuity_anchor": "Small white card"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "action_id": null,
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\reference\\run_20261206T160009Z_ce4eeb11",
+  "asset_registry_project_id": "proj_330b569162",
+  "registered_scene_contexts": {
+    "a1_s1": "Registered scene objects: RAHUL is Rahul (Visitor, first-time visitor to the plant); GUARD is Security guard (Gate security officer); ID_CARD is Rahul's ID card (Small white card); GATE is Plant security gate (Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background)"
+  },
+  "scenes": {
+    "a1_s1": {
+      "scene_id": "a1_s1",
+      "status": "completed",
+      "provider": "runway",
+      "model": "grok_imagine_1_5",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as Rahul walks at a normal pace up to the open window of the security cabin, stops at the counter, greets the guard with a small nod and smile, takes his ID card out of his shirt pocket and holds it out to the guard. By the end of the shot, Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "10933d9b186e402dd58272b24ce137b7f5a1885ab7c020d2841dca5618cf8c53",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001.mp4",
+          "sha256": "7ac945be27a26c45b21f2b2f9f51faeda03f3e21848e8ae3f027d6753444330c",
+          "provider": "runway",
+          "provider_task_id": "9d78d22c-11b8-4c7c-9418-2453501e24d2",
+          "created_at_utc": "2026-12-06T16:00:57.673626+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001.mp4",
+      "active_video_sha256": "7ac945be27a26c45b21f2b2f9f51faeda03f3e21848e8ae3f027d6753444330c",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "grok_imagine_1_5",
+        "promptText": "The locked-off camera remains perfectly still as Rahul walks at a normal pace up to the open window of the security cabin, stops at the counter, greets the guard with a small nod and smile, takes his ID card out of his shirt pocket and holds it out to the guard. By the end of the shot, Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+        "duration": 6,
+        "resolution": "720p",
+        "promptImage": {
+          "sha256": "10933d9b186e402dd58272b24ce137b7f5a1885ab7c020d2841dca5618cf8c53",
+          "mime_type": "image/png",
+          "size_bytes": 1275359,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "9d78d22c-11b8-4c7c-9418-2453501e24d2",
+      "video_estimated_cost_credits": 97,
+      "video_final_cost_credits": 97,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\reference\\run_20261206T160009Z_ce4eeb11",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\reference\\run_20261206T160009Z_ce4eeb11\\scene_001_reference.png",
+        "sha256": "10933d9b186e402dd58272b24ce137b7f5a1885ab7c020d2841dca5618cf8c53",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1920,
+        1088
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "7ac945be27a26c45b21f2b2f9f51faeda03f3e21848e8ae3f027d6753444330c",
+      "asset_ids": {
+        "first_frame": "asset_8143891690ac45b48ce44396ba295f7b",
+        "video": "asset_f0b64c4cf7b445289812c5e7f1ae0c20"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\final_video.mp4",
+    "sha256": "aefda984c99bb8f44cd38eaa334f4fc0062589b9944d8e3797f9bc4b13c042da",
+    "size_bytes": 1824103
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_b96d178a49cf4fffa8d08ef6ed437db7",
+        "run_id": "run_20261206T160010Z_2925ffc8",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-12-06T16:00:58.915650+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "a1_s1": {
+            "scene_id": "a1_s1",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-12-06T16:00:59.414556+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_b96d178a49cf4fffa8d08ef6ed437db7",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_2925ffc82a9d478a9193407e23367c29",
+    "run_id": "run_20261206T160010Z_2925ffc8",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_ae2f8b74\\generations\\gen_51f4719954\\run_20261206T160010Z_2925ffc8",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-12-06T16:00:10.270248Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-12-06T16:00:10.270287Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-12-06T16:00:10.270295Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-12-06T16:00:10.290458Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-06T16:00:10.296354Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-12-06T16:00:58.888806Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-12-06T16:00:59.429660Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-06T16:01:00.425516Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "a1_s1": "COMPLETED"
+    },
+    "scene_history": {
+      "a1_s1": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-12-06T16:00:14.144152Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-06T16:00:58.867446Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-12-06T16:00:10.290425Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Character reference of Mohan, one person, full figure from head to shoes, front view, standing and facing the camera, plain light grey studio background. Indian man about 40 years old, broad and solidly built, medium height, medium-brown skin. navy-blue long-sleeve formal shirt with a pen in the chest pocket, charcoal-grey formal trousers, black belt, black formal shoes, silver wristwatch. short neat black hair, greying at the temples. navy-blue formal shirt and grey trousers. glasses and moustache, greying temples. eyes dark brown. round, fuller face, thick neat black moustache, dark rectangular-frame glasses, calm confident expression. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:30:42.912641+00:00",
+  "status": "completed",
+  "task_id": "80dad1bf-d579-448a-a090-ea0f09261db2",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3070a5b3\\rv_bd4e198738\\image.png",
+  "completed_at_utc": "2026-12-03T06:31:14.712921+00:00"
+}

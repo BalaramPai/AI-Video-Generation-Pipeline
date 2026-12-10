@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan; @walkway is the setting. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Animated scenario 4, shot 1: Rahul spots a spill on the pedestrian walkway and reports it. Opening moment: Rahul and Mohan walk along the walkway towards a small shiny puddle on the floor in the foreground. Camera: Medium-wide, both full figure, the puddle in the foreground, Eye level, slightly low. People in frame: Rahul, Mohan. Setting: Plant interior walkway. Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. Bright even industrial LED lighting. Avoid: photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_1be8a66a\\rv_0ec9be5a7e\\image.png",
+        "tag": "walkway",
+        "sha256": "40a14c84603af4af5535a520806b0d85931872942a09c5ce197316e71046ae72"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:01:57.572089+00:00",
+  "status": "completed",
+  "task_id": "5b9d7a73-92a9-4ec8-9171-0f0a2fe1e601",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_d2ba3db2\\rv_68023c0600\\image.png",
+  "completed_at_utc": "2026-12-03T07:02:36.668931+00:00"
+}

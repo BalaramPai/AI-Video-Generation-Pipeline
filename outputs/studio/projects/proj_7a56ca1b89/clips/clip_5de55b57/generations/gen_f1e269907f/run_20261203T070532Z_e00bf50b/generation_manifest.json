@@ -1,0 +1,450 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261203T070532Z_e00bf50b",
+  "created_at": "2026-12-03T07:05:36.970009+00:00",
+  "provider": "runway",
+  "model": "kling3.0_pro",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\storyboard.json",
+  "storyboard_sha256": "cd0fd15b249478c93b25d584c560a1ce3d9e47b95f6b860b60110f593c3ae1e7",
+  "scene_execution_plans": [
+    {
+      "scene_id": "a5_s1",
+      "genre": "multi_character_interaction",
+      "objective": "Rahul and Mohan stand near the production area talking; suddenly the red-and-amber beacon lights on the columns start flashing, Rahul jumps slightly and looks around in surprise, and Mohan stays calm and raises a reassuring hand",
+      "visual_content": "Animated scenario 5: the emergency alarm sounds.",
+      "object_relationships": [],
+      "object_ids": [
+        "MOHAN_SITE",
+        "RAHUL_SITE"
+      ],
+      "character_requirements": [
+        "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "Mohan: Indian man about 40 years old, fit and of average build, medium height, medium-brown skin"
+      ],
+      "camera_requirements": {
+        "shot_type": "Medium-wide, both full figure with a beacon visible",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands"
+      ],
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Rahul and Mohan stand facing each other near the production area, talking; the beacon lights are off.",
+        "ending_state": "The beacon lights flash red and amber; Rahul looks around surprised; Mohan stands calm with a reassuring raised hand."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); PRODUCTION is Production area (Steel columns with round beacon lights, stainless tanks behind)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "a5_s1",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Animated scenario 5: the emergency alarm sounds.",
+        "narrative_action": "Rahul and Mohan stand near the production area talking; suddenly the red-and-amber beacon lights on the columns start flashing, Rahul jumps slightly and looks around in surprise, and Mohan stays calm and raises a reassuring hand",
+        "visual_constraints": [
+          "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands"
+        ],
+        "shot_intent": "Show the alarm starting and the host staying calm.",
+        "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+        "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands",
+        "genre": "multi_character_interaction",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "environment": {
+          "entity_id": "PRODUCTION",
+          "name": "Production area",
+          "description": "Edge of a production area with stainless-steel tanks and pipework, a pedestrian walkway with yellow lines, and round red-and-amber emergency beacon lights mounted on the steel columns",
+          "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+          "lighting": "Bright even industrial LED lighting"
+        },
+        "camera": {
+          "shot_type": "Medium-wide, both full figure with a beacon visible",
+          "angle": "Eye level, three-quarter view",
+          "movement": "Locked-off camera",
+          "lens": "35 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Bright even industrial LED lighting"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Rahul and Mohan stand facing each other near the production area, talking; the beacon lights are off.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "The beacon lights flash red and amber; Rahul looks around surprised; Mohan stands calm with a reassuring raised hand.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "PRODUCTION",
+            "name": "Production area",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Edge of a production area with stainless-steel tanks and pipework, a pedestrian walkway with yellow lines, and round red-and-amber emergency beacon lights mounted on the steel columns",
+              "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+              "continuity_anchor": "Steel columns with round beacon lights, stainless tanks behind"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "RAHUL_SITE",
+            "name": "Rahul",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Visitor inside the premises",
+              "appearance": {
+                "age": 35,
+                "hair": "short black hair with soft waves, mostly covered by the helmet",
+                "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+                "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+                "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+                "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "MOHAN_SITE",
+            "name": "Mohan",
+            "entity_type": "character",
+            "visual_properties": {
+              "role": "Host inside the premises",
+              "appearance": {
+                "age": 40,
+                "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+                "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+                "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+                "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+                "eye_color": "dark brown",
+                "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+                "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+              }
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "action_id": null,
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\reference\\run_20261203T070531Z_51a894f4",
+  "asset_registry_project_id": "proj_7a56ca1b89",
+  "registered_scene_contexts": {
+    "a5_s1": "Registered scene objects: RAHUL_SITE is Rahul (Visitor inside the premises); MOHAN_SITE is Mohan (Host inside the premises); PRODUCTION is Production area (Steel columns with round beacon lights, stainless tanks behind)"
+  },
+  "scenes": {
+    "a5_s1": {
+      "scene_id": "a5_s1",
+      "status": "completed",
+      "provider": "runway",
+      "model": "kling3.0_pro",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as Rahul and Mohan stand near the production area talking. Then suddenly the red-and-amber beacon lights on the columns start flashing, Rahul jumps slightly and looks around in surprise, and Mohan stays calm and raises a reassuring hand. By the end of the shot, the beacon lights flash red and amber; Rahul looks around surprised; Mohan stands calm with a reassuring raised hand. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "546fc5e966819c310aa63d47526f087ecdb4e7f687f06239f23bcfe3d773506d",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001.mp4",
+          "sha256": "c9e19b3ad278c96570b5f60874d24b1cf6992e2d51b0f83ac55b3a7dfec4587f",
+          "provider": "runway",
+          "provider_task_id": "3e29c7d1-f18d-4269-bf85-cae7114d3d11",
+          "created_at_utc": "2026-12-03T07:07:39.518203+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001.mp4",
+      "active_video_sha256": "c9e19b3ad278c96570b5f60874d24b1cf6992e2d51b0f83ac55b3a7dfec4587f",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "kling3.0_pro",
+        "promptText": "The locked-off camera remains perfectly still as Rahul and Mohan stand near the production area talking. Then suddenly the red-and-amber beacon lights on the columns start flashing, Rahul jumps slightly and looks around in surprise, and Mohan stays calm and raises a reassuring hand. By the end of the shot, the beacon lights flash red and amber; Rahul looks around surprised; Mohan stands calm with a reassuring raised hand. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+        "duration": 6,
+        "ratio": "1920:1080",
+        "audio": false,
+        "promptImage": {
+          "sha256": "546fc5e966819c310aa63d47526f087ecdb4e7f687f06239f23bcfe3d773506d",
+          "mime_type": "image/png",
+          "size_bytes": 1887722,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "3e29c7d1-f18d-4269-bf85-cae7114d3d11",
+      "video_estimated_cost_credits": 72,
+      "video_final_cost_credits": 72,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\reference\\run_20261203T070531Z_51a894f4",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\reference\\run_20261203T070531Z_51a894f4\\scene_001_reference.png",
+        "sha256": "546fc5e966819c310aa63d47526f087ecdb4e7f687f06239f23bcfe3d773506d",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1920,
+        1088
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "c9e19b3ad278c96570b5f60874d24b1cf6992e2d51b0f83ac55b3a7dfec4587f",
+      "asset_ids": {
+        "first_frame": "asset_30be95442380401fb71cbd8397dec6a9",
+        "video": "asset_a942974f147945a2a9a89b86854176ef"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\final_video.mp4",
+    "sha256": "bd41a1f256287b5db4bbb2106eaca27ff94d83ddb1d3644d8e8b83239fa90775",
+    "size_bytes": 2382825
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_5ecf06b527d24269a55180b6db718470",
+        "run_id": "run_20261203T070532Z_e00bf50b",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-12-03T07:07:40.516593+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "a5_s1": {
+            "scene_id": "a5_s1",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-12-03T07:07:41.125000+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_5ecf06b527d24269a55180b6db718470",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_e00bf50b0d1c4d8b88769b344bf250b4",
+    "run_id": "run_20261203T070532Z_e00bf50b",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\clips\\clip_5de55b57\\generations\\gen_f1e269907f\\run_20261203T070532Z_e00bf50b",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-12-03T07:05:32.442394Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-12-03T07:05:32.442418Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-12-03T07:05:32.442423Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-12-03T07:05:32.462931Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-03T07:05:32.468467Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-12-03T07:07:40.493637Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-12-03T07:07:41.142889Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-03T07:07:42.346176Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "a5_s1": "COMPLETED"
+    },
+    "scene_history": {
+      "a5_s1": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-12-03T07:05:36.978555Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-12-03T07:07:40.472029Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-12-03T07:05:32.462899Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

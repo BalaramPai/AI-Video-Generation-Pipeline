@@ -1,0 +1,500 @@
+{
+  "video_type": "multi_character_interaction",
+  "genre_config": {
+    "color_palette": [
+      "light blue",
+      "navy",
+      "fluorescent yellow-green",
+      "safety orange",
+      "safety yellow",
+      "grey epoxy floor",
+      "green trees"
+    ]
+  },
+  "project": {
+    "title": "Cargill EHS visitor induction: animated scenarios v2",
+    "description": "The animated scenarios of the visitor safety induction, delivered as separate clips with one consistent cast: (1) security check-in at the gate, (2) phone use while walking, (3) leaning over a barricade, (4) reporting a spill, (5) emergency alarm.",
+    "duration_seconds": 56,
+    "aspect_ratio": "16:9",
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus"
+  },
+  "characters": [
+    {
+      "id": "RAHUL",
+      "name": "Rahul",
+      "role": "Visitor, first-time visitor to the plant",
+      "appearance": {
+        "age": 35,
+        "hair": "short black hair with soft waves, swept up and to the side with volume on top",
+        "clothing": "light-blue long-sleeve formal shirt tucked in, navy-blue formal trousers, black belt with a silver buckle, black formal shoes, black leather laptop bag on a shoulder strap over his right shoulder",
+        "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+        "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "clean-shaven youthful face",
+        "wardrobe_anchor": "light-blue formal shirt and navy trousers"
+      }
+    },
+    {
+      "id": "RAHUL_SITE",
+      "name": "Rahul",
+      "role": "Visitor inside the premises",
+      "reference_character_id": "RAHUL",
+      "appearance": {
+        "age": 35,
+        "hair": "short black hair with soft waves, mostly covered by the helmet",
+        "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+        "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+        "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+        "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+      }
+    },
+    {
+      "id": "MOHAN",
+      "name": "Mohan",
+      "role": "Host, plant employee who escorts the visitor",
+      "appearance": {
+        "age": 40,
+        "hair": "short neat black hair, greying at the temples",
+        "clothing": "navy-blue long-sleeve formal shirt with a pen in the chest pocket, charcoal-grey formal trousers, black belt, black formal shoes, silver wristwatch",
+        "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+        "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "glasses and moustache, greying temples",
+        "wardrobe_anchor": "navy-blue formal shirt and grey trousers"
+      }
+    },
+    {
+      "id": "MOHAN_SITE",
+      "name": "Mohan",
+      "role": "Host inside the premises",
+      "reference_character_id": "MOHAN",
+      "appearance": {
+        "age": 40,
+        "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+        "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+        "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+        "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+        "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+      }
+    },
+    {
+      "id": "GUARD",
+      "name": "Security guard",
+      "role": "Gate security officer",
+      "appearance": {
+        "age": 50,
+        "hair": "short grey hair under the cap",
+        "clothing": "navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder",
+        "facial_features": "lean face with a square jaw, neat grey moustache, smile lines, kind expression",
+        "physical_description": "Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "neat grey moustache, peaked cap, uniform with epaulettes",
+        "wardrobe_anchor": "navy cap and light-blue security uniform"
+      }
+    },
+    {
+      "id": "WORKER",
+      "name": "Worker",
+      "role": "Plant worker",
+      "appearance": {
+        "age": 27,
+        "hair": "short black hair under the helmet",
+        "clothing": "dark-blue work coverall with silver reflective stripes, blue safety helmet, clear safety glasses, grey work gloves, black safety boots",
+        "facial_features": "young lean face, short trimmed black beard, focused expression",
+        "physical_description": "Indian man about 27 years old, slim and fit, medium height, medium-dark brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "blue helmet and dark-blue coverall, short beard",
+        "wardrobe_anchor": "blue helmet and dark-blue coverall"
+      }
+    }
+  ],
+  "locations": [
+    {
+      "id": "GATE",
+      "name": "Plant security gate",
+      "description": "Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings",
+      "lighting": "Bright clear morning daylight",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background"
+    },
+    {
+      "id": "WALKWAY",
+      "name": "Plant interior walkway",
+      "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. No signs or lettering anywhere",
+      "lighting": "Bright even industrial LED lighting",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Yellow-marked pedestrian walkway down the middle, racks on both sides"
+    },
+    {
+      "id": "MACHINE_AREA",
+      "name": "Machine area with safety barricade",
+      "description": "Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor. No signs or lettering anywhere",
+      "lighting": "Bright even industrial LED lighting",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Yellow-black barricade rail between the walkway and the moving machine"
+    },
+    {
+      "id": "PRODUCTION",
+      "name": "Production area",
+      "description": "Edge of a production area with stainless-steel tanks and pipework, a pedestrian walkway with yellow lines, and round red-and-amber emergency beacon lights mounted on the steel columns. No signs or lettering anywhere",
+      "lighting": "Bright even industrial LED lighting",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Steel columns with round beacon lights, stainless tanks behind"
+    }
+  ],
+  "props": [
+    {
+      "id": "ID_CARD",
+      "name": "Rahul's ID card",
+      "description": "A plastic photo identity card",
+      "continuity_anchor": "Small white card"
+    },
+    {
+      "id": "VISITOR_PASS",
+      "name": "Visitor pass",
+      "description": "Visitor pass card in a clear holder on a green lanyard",
+      "continuity_anchor": "Green lanyard, clear card holder"
+    },
+    {
+      "id": "PHONE",
+      "name": "Rahul's phone",
+      "description": "A black smartphone",
+      "continuity_anchor": "Black smartphone"
+    },
+    {
+      "id": "SPILL",
+      "name": "Liquid spill",
+      "description": "A small clear pool of water on the walkway floor",
+      "continuity_anchor": "Shiny puddle on the grey floor inside the yellow walkway lines"
+    },
+    {
+      "id": "CONE",
+      "name": "Warning cone",
+      "description": "A yellow wet-floor warning cone",
+      "continuity_anchor": "Yellow A-frame wet floor cone"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "a1_s1",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "GATE",
+      "character_ids": [
+        "RAHUL",
+        "GUARD"
+      ],
+      "prop_ids": [
+        "ID_CARD"
+      ],
+      "action": "Rahul walks at a normal pace up to the open window of the security cabin, stops at the counter, greets the guard with a small nod and smile, takes his ID card out of his shirt pocket and holds it out to the guard",
+      "dialogue": null,
+      "visual_description": "Animated scenario 1, shot 1: Rahul arrives at the security office of the plant.",
+      "camera": {
+        "shot_type": "Medium-wide, Rahul full figure on the left, the guard in the cabin window on the right",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul is a few steps from the security cabin, walking towards its open window; the security guard stands behind the counter inside the cabin, looking out.",
+        "ending_state": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it."
+      },
+      "blocking": "Rahul on the left walking right; the cabin window on the right with the guard inside.",
+      "shot_intent": "Show the visitor arriving at the security office and presenting his ID.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a1_s2",
+      "previous_scene_id": "a1_s1",
+      "duration_seconds": 6,
+      "location_id": "GATE",
+      "character_ids": [
+        "RAHUL",
+        "GUARD"
+      ],
+      "prop_ids": [
+        "ID_CARD",
+        "VISITOR_PASS"
+      ],
+      "action": "The guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard; Rahul takes them, smiles and puts the lanyard over his head",
+      "dialogue": null,
+      "visual_description": "Animated scenario 1, shot 2: the guard checks the ID and gives Rahul his visitor pass.",
+      "camera": {
+        "shot_type": "Medium shot, both from the waist up",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it.",
+        "ending_state": "Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window."
+      },
+      "blocking": "",
+      "shot_intent": "Show the ID check and the visitor pass being issued.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a2_s1",
+      "previous_scene_id": "a1_s2",
+      "duration_seconds": 5,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "PHONE"
+      ],
+      "action": "Rahul and Mohan walk side by side at a normal pace along the yellow-marked walkway towards the camera, talking; Rahul's phone buzzes, and without stopping he takes it out of his trouser pocket and looks down at the screen while still walking",
+      "dialogue": null,
+      "visual_description": "Animated scenario 2, shot 1: walking through the facility when Rahul's phone rings.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure",
+        "angle": "Eye level, facing them",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul (left) and Mohan (right) walk side by side towards the camera along the walkway, talking; Rahul's hands are empty.",
+        "ending_state": "Rahul is still walking, looking down at the phone in his hand; Mohan glances at him."
+      },
+      "blocking": "",
+      "shot_intent": "Show the visitor reaching for his phone while walking.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a2_s2",
+      "previous_scene_id": "a2_s1",
+      "duration_seconds": 5,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "PHONE"
+      ],
+      "action": "Mohan stops, lightly touches Rahul's arm and raises an open palm, calmly telling him to stop; Rahul stops walking, looks up from the phone and nods",
+      "dialogue": "Mohan: Rahul, please stop and then talk on the phone. Do not use your phone while walking.",
+      "visual_description": "Animated scenario 2, shot 2: Mohan signals Rahul to stop before using the phone.",
+      "camera": {
+        "shot_type": "Medium shot, both from the knees up",
+        "angle": "Eye level, side-on",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul is still walking, looking down at the phone in his hand; Mohan glances at him.",
+        "ending_state": "Both stand still on the walkway facing each other; Mohan has an open palm raised, Rahul nods with the phone in his hand."
+      },
+      "blocking": "",
+      "shot_intent": "Show the host stopping the visitor from using the phone while walking.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a2_s3",
+      "previous_scene_id": "a2_s2",
+      "duration_seconds": 6,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "PHONE"
+      ],
+      "action": "Standing still, Rahul lifts the phone to his ear and talks briefly, ends the call, puts the phone into his trouser pocket, and then the two continue walking along the walkway at a normal pace",
+      "dialogue": null,
+      "visual_description": "Animated scenario 2, shot 3: Rahul stops, takes the call, pockets the phone and they continue.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Both stand still on the walkway facing each other; Rahul holds the phone, Mohan beside him.",
+        "ending_state": "Rahul and Mohan walk side by side along the walkway again; the phone is in Rahul's pocket and his hands are free."
+      },
+      "blocking": "",
+      "shot_intent": "Show the correct behaviour: stop, take the call, then continue walking.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a3_s1",
+      "previous_scene_id": "a2_s3",
+      "duration_seconds": 5,
+      "location_id": "MACHINE_AREA",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [],
+      "action": "Rahul and Mohan walk along the walkway beside the barricaded machine; Rahul slows down, turns towards the turning rollers with curiosity and steps up to the yellow-and-black barricade rail, resting his hands on it; Mohan stops a step behind him. Both stay on the walkway side of the barricade; the machine is on the far side of it",
+      "dialogue": null,
+      "visual_description": "Animated scenario 3, shot 1: Rahul is drawn to an interesting machine.",
+      "camera": {
+        "shot_type": "Wide, both full figure with the machine and barricade",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "28 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul and Mohan walk along the walkway; the yellow-and-black barricade and the machine behind it are on their right.",
+        "ending_state": "Rahul stands at the barricade rail with his hands on it, looking at the moving machine on the far side; Mohan is a step behind him on the walkway."
+      },
+      "blocking": "",
+      "shot_intent": "Show the visitor being drawn towards moving machinery.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a3_s2",
+      "previous_scene_id": "a3_s1",
+      "duration_seconds": 6,
+      "location_id": "MACHINE_AREA",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [],
+      "action": "Rahul bends forward at the waist so his head and shoulders go over the barricade rail towards the turning rollers, his feet staying on the walkway; Mohan steps up beside him on the walkway, puts a hand on his shoulder and calmly raises his other hand; Rahul straightens up, steps one pace back from the rail and nods. Nobody crosses the barricade",
+      "dialogue": "Mohan: Rahul, please stay behind the barricade. Don't lean over it. There's a safety hazard here, you could get caught or entangled in the equipment.",
+      "visual_description": "Animated scenario 3, shot 2: Mohan asks Rahul not to lean over the barricade.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure with the barricade",
+        "angle": "Eye level, from behind the two men at a three-quarter angle, so the barricade is between them and the machine",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul stands at the barricade rail with his hands on it, looking at the moving machine on the far side; Mohan is a step behind him on the walkway.",
+        "ending_state": "Rahul stands one step back from the barricade on the walkway, nodding; Mohan beside him points at the barricade."
+      },
+      "blocking": "",
+      "shot_intent": "Show the host stopping the visitor from leaning over the barricade.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a4_s1",
+      "previous_scene_id": "a3_s2",
+      "duration_seconds": 5,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "SPILL"
+      ],
+      "action": "Rahul and Mohan walk along the walkway at a normal pace; Rahul notices a small puddle of water on the floor ahead, stops a few steps before it and points down at it while speaking; Mohan stops beside him, looks at it and nods",
+      "dialogue": "Rahul: Look, there is some water spilled on the floor. Mohan: Thank you Rahul for reporting an unsafe condition.",
+      "visual_description": "Animated scenario 4, shot 1: Rahul spots a spill on the pedestrian walkway and reports it.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure, the puddle in the foreground",
+        "angle": "Eye level, slightly low",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul and Mohan walk along the walkway towards a small shiny puddle on the floor in the foreground.",
+        "ending_state": "Both have stopped a few steps before the puddle; Rahul points down at it, Mohan nods."
+      },
+      "blocking": "",
+      "shot_intent": "Show the visitor noticing and reporting an unsafe condition.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a4_s2",
+      "previous_scene_id": "a4_s1",
+      "duration_seconds": 6,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "WORKER",
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "SPILL",
+        "CONE"
+      ],
+      "action": "A worker walks in carrying a yellow wet-floor cone and a roll of red-and-white barrier tape, sets the cone down beside the puddle and stretches the tape across the walkway in front of it, while Rahul and Mohan step back and watch",
+      "dialogue": null,
+      "visual_description": "Animated scenario 4, shot 2: a worker places a warning cone and tapes off the spill.",
+      "camera": {
+        "shot_type": "Medium-wide, the worker and puddle in front, Rahul and Mohan behind",
+        "angle": "Eye level",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul and Mohan stand a few steps behind the puddle; the worker walks in from the background carrying a yellow wet-floor cone and a roll of red-and-white tape.",
+        "ending_state": "A yellow cone stands next to the puddle with red-and-white tape across the walkway; the worker steps back; Rahul and Mohan watch."
+      },
+      "blocking": "",
+      "shot_intent": "Show the spill being made safe immediately.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    },
+    {
+      "id": "a5_s1",
+      "previous_scene_id": "a4_s2",
+      "duration_seconds": 6,
+      "location_id": "PRODUCTION",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [],
+      "action": "Rahul and Mohan stand on the walkway talking; the red-and-amber beacon lights on the columns start flashing; Rahul stops talking and turns his head towards the light, his feet staying firmly on the ground; Mohan calmly points along the walkway towards the exit and both turn and start walking that way at a steady, unhurried pace",
+      "dialogue": null,
+      "visual_description": "Animated scenario 5: the emergency alarm sounds.",
+      "camera": {
+        "shot_type": "Medium-wide, both full figure with a beacon visible",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul and Mohan stand facing each other on the walkway near the production area, talking; the beacon lights are off.",
+        "ending_state": "The beacon lights flash red and amber; Rahul and Mohan walk calmly together along the walkway towards the exit."
+      },
+      "blocking": "",
+      "shot_intent": "Show the alarm starting and the host staying calm.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    }
+  ]
+}

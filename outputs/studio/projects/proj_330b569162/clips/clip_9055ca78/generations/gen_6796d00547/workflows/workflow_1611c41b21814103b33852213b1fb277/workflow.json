@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_1611c41b21814103b33852213b1fb277",
+  "run_id": "run_20261206T154525Z_1611c41b",
+  "status": "COMPLETED",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\workflows\\workflow_1611c41b21814103b33852213b1fb277\\storyboard.json",
+  "storyboard_sha256": "00447b0f9f7602133ad6027e59b6c227899abc4facfb6cd74333fd460ecb4e47",
+  "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547",
+  "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b",
+  "state_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\workflows\\workflow_1611c41b21814103b33852213b1fb277\\workflow.json",
+  "plan": {
+    "created_at": "2026-12-06T15:45:26.101027Z",
+    "storyboard_sha256": "00447b0f9f7602133ad6027e59b6c227899abc4facfb6cd74333fd460ecb4e47",
+    "storyboard_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\workflows\\workflow_1611c41b21814103b33852213b1fb277\\storyboard.json",
+    "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b",
+    "video_provider": "runway",
+    "image_provider": "gen4_image",
+    "backend_catalog": [
+      {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "features": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "geometry.precise",
+          "render.alpha_video",
+          "render.animation",
+          "render.still",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4",
+          ".mkv",
+          ".mov"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "ffmpeg",
+        "backend_type": "video",
+        "features": [
+          "media.local_input",
+          "reference.first_frame",
+          "video.alpha_composite",
+          "video.image_to_video",
+          "video.local_fallback",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:blender",
+        "backend_type": "image",
+        "features": [
+          "geometry.3d",
+          "geometry.deterministic",
+          "image.render",
+          "render.still"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png",
+          ".jpg",
+          ".jpeg"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:grok",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:stable_diffusion",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.reference_conditioning",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "1:1",
+          "16:9",
+          "9:16",
+          "4:3",
+          "3:4",
+          "3:2",
+          "2:3"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 15,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "veo",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "reference.last_frame",
+          "reference.multiple_images",
+          "video.extension",
+          "video.image_to_video",
+          "video.render",
+          "video.text_to_video"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 148,
+        "maximum_reference_images": 3,
+        "maximum_resolution": null
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "a2_s3",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ],
+        "auxiliary_routes": {},
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "not_available_preflight",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "The provider capability catalog does not expose a pre-execution estimate."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "approved_scene_reference",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "runway",
+            "duration_seconds": 6,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "runway"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": null,
+            "input": null,
+            "image_mode": null
+          },
+          "asset_dependencies": [
+            "MOHAN_SITE",
+            "PHONE",
+            "RAHUL_SITE"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "not_available_preflight",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "The provider capability catalog does not expose a pre-execution estimate."
+          }
+        },
+        "reference_assets": [
+          {
+            "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\reference\\run_20261206T154524Z_999c92d5\\scene_001_reference.png",
+            "sha256": "49f034d9dc820291cc02e25b5a8bf0f5bd86fb26ef13f17d52831336545cf461",
+            "version": 1,
+            "approval_status": "approved"
+          }
+        ],
+        "object_ids": [
+          "MOHAN_SITE",
+          "PHONE",
+          "RAHUL_SITE"
+        ],
+        "dependencies": [],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b\\scene_001.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b\\scene_001_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "a2_s3",
+          "duration_seconds": 6.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Animated scenario 2, shot 3: Rahul stops, takes the call, pockets the phone and they continue.",
+          "narrative_action": "Standing still, Rahul lifts the phone to his ear and talks briefly, ends the call, puts the phone into his trouser pocket, and then the two continue walking along the walkway at a normal pace",
+          "visual_constraints": [
+            "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+          ],
+          "shot_intent": "Show the correct behaviour: stop, take the call, then continue walking.",
+          "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+          "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion",
+          "genre": "multi_character_interaction",
+          "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+          "environment": {
+            "entity_id": "WALKWAY",
+            "name": "Plant interior walkway",
+            "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. No signs or lettering anywhere",
+            "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+            "lighting": "Bright even industrial LED lighting"
+          },
+          "camera": {
+            "shot_type": "Medium-wide, both full figure",
+            "angle": "Eye level, three-quarter view",
+            "movement": "Locked-off camera",
+            "lens": "35 mm",
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Bright even industrial LED lighting"
+          },
+          "dependencies": [],
+          "entry_state": {
+            "summary": "Both stand still on the walkway facing each other; Rahul holds the phone, Mohan beside him.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "Rahul and Mohan walk side by side along the walkway again; the phone is in Rahul's pocket and his hands are free.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "WALKWAY",
+              "name": "Plant interior walkway",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights. No signs or lettering anywhere",
+                "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+                "continuity_anchor": "Yellow-marked pedestrian walkway down the middle, racks on both sides"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "RAHUL_SITE",
+              "name": "Rahul",
+              "entity_type": "character",
+              "visual_properties": {
+                "role": "Visitor inside the premises",
+                "appearance": {
+                  "age": 35,
+                  "hair": "short black hair with soft waves, mostly covered by the helmet",
+                  "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+                  "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+                  "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+                  "eye_color": "dark brown",
+                  "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+                  "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+                }
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "MOHAN_SITE",
+              "name": "Mohan",
+              "entity_type": "character",
+              "visual_properties": {
+                "role": "Host inside the premises",
+                "appearance": {
+                  "age": 40,
+                  "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+                  "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+                  "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+                  "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+                  "eye_color": "dark brown",
+                  "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+                  "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+                }
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "PHONE",
+              "name": "Rahul's phone",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "A black smartphone",
+                "continuity_anchor": "Black smartphone"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_not_recognized",
+              "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+              "action_id": null,
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "scene_id": "a2_s3",
+            "action_id": null,
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      }
+    ],
+    "preflight_issues": [
+      {
+        "severity": "warning",
+        "code": "action_not_recognized",
+        "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+        "scene_id": "a2_s3",
+        "action_id": null,
+        "entity_id": null,
+        "unsupported_requirements": []
+      }
+    ],
+    "approval_requirements": [
+      "Execution plan approval"
+    ],
+    "connectivity_checks": {
+      "provider_connectivity": "not_performed",
+      "paid_provider_requests": "not_performed",
+      "reason": "Ordinary workflow planning is offline and checks configuration only."
+    },
+    "can_execute": true
+  },
+  "plan_approval": {
+    "status": "approved",
+    "reviewer": "studio-user",
+    "reason": "Explicit Generate action in the studio UI.",
+    "decided_at": "2026-12-06T15:45:26.125731Z"
+  },
+  "final_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "scene_states": {
+    "a2_s3": "COMPLETED"
+  },
+  "scene_history": {
+    "a2_s3": [
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-06T15:45:30.704963Z",
+        "reason": "Existing pipeline started this scene.",
+        "attempt": 1
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-06T15:46:14.829538Z",
+        "reason": "Existing pipeline recorded the output as completed.",
+        "attempt": 1
+      }
+    ]
+  },
+  "history": [
+    {
+      "status": "CREATED",
+      "timestamp": "2026-12-06T15:45:26.101097Z",
+      "actor": "system",
+      "reason": "Workflow plan created."
+    },
+    {
+      "status": "PLANNING",
+      "timestamp": "2026-12-06T15:45:26.101170Z",
+      "actor": "system",
+      "reason": "Dry-run planning and configuration preflight started."
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-06T15:45:26.101183Z",
+      "actor": "system",
+      "reason": "Execution plan requires human approval."
+    },
+    {
+      "status": "READY",
+      "timestamp": "2026-12-06T15:45:26.125764Z",
+      "actor": "studio-user",
+      "reason": "Explicit Generate action in the studio UI."
+    },
+    {
+      "status": "EXECUTING",
+      "timestamp": "2026-12-06T15:45:26.135788Z",
+      "actor": "system",
+      "reason": "User explicitly started workflow execution."
+    },
+    {
+      "status": "VALIDATING",
+      "timestamp": "2026-12-06T15:46:14.845792Z",
+      "actor": "system",
+      "reason": "Scene outputs are entering validation."
+    },
+    {
+      "status": "COMPOSING",
+      "timestamp": "2026-12-06T15:46:15.295700Z",
+      "actor": "system",
+      "reason": "All required validations passed approval."
+    },
+    {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-06T15:46:16.160842Z",
+      "actor": "system",
+      "reason": "Final composition completed."
+    }
+  ],
+  "policy": {
+    "require_plan_approval": true,
+    "require_approved_references": false,
+    "require_approved_annotations": false,
+    "require_validation_review_before_composition": true,
+    "require_final_approval": false,
+    "validation_mode": "deterministic",
+    "image_prompts_required": false,
+    "backend_overrides": {
+      "a2_s3": "runway"
+    },
+    "reference_run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\reference\\run_20261206T154524Z_999c92d5"
+  },
+  "error": null,
+  "cancellation_requested": false,
+  "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_9055ca78\\generations\\gen_6796d00547\\run_20261206T154525Z_1611c41b\\workflow_report_v001.md"
+}

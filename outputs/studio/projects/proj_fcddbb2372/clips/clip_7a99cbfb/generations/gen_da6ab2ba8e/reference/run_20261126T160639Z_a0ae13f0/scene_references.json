@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "scene_001": {
+      "active_version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_7a99cbfb\\generations\\gen_da6ab2ba8e\\reference\\run_20261126T160639Z_a0ae13f0\\scene_001_reference.png",
+          "sha256": "e440795e9d1594703d0c00ec8f3c3f90c869bf530325172a2246775a47c86de0",
+          "format": "PNG",
+          "dimensions": [
+            1280,
+            720
+          ],
+          "source": "user_import",
+          "approval_status": "approved",
+          "depends_on_scene_ids": [],
+          "created_at_utc": "2026-11-26T16:06:40.003791+00:00",
+          "metadata": {
+            "prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_7a99cbfb\\generations\\gen_da6ab2ba8e\\reference\\run_20261126T160639Z_a0ae13f0\\scene_001_reference_prompt.txt",
+            "request_parameters": null,
+            "backend_metadata": {
+              "source_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\references\\ref_209a2d96\\rv_f0a7270a2f\\upload.png"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

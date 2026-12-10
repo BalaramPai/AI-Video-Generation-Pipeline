@@ -1,0 +1,3575 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261123T110419Z_c4a669c3",
+  "created_at": "2026-11-23T11:04:23.625615+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\storyboard.json",
+  "storyboard_sha256": "10133ea08d56c791deceff7cec90161eb5ab29a533a8bb280d7c6ec80d980539",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_001",
+      "genre": "process_explainer",
+      "objective": "Wastewater flows down the inlet channel; a bar screen catches floating debris while the water passes into the screening chamber.",
+      "visual_content": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+      "object_relationships": [
+        "Inlet channel: Grey concrete channel with brown water",
+        "Bar screen: Six evenly spaced steel bars",
+        "Screened debris: Plastic bottle, rag and twig caught on the bar screen"
+      ],
+      "object_ids": [
+        "BAR_SCREEN",
+        "INLET_CHANNEL",
+        "SCREENINGS"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide three-quarter cutaway",
+        "angle": "Elevated oblique from the front-left",
+        "movement": "Slow push-in toward the bar screen",
+        "lens": "32 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole bar screen and the channel in frame.",
+        "people, text, labels, logos, debris passing through the screen"
+      ],
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "Wastewater carrying floating debris enters the upstream end of the inlet channel.",
+        "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "animation.keyframes",
+        "camera.animation",
+        "geometry.3d",
+        "geometry.deterministic",
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "required_capabilities": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": []
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_001",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Cutaway view of an open concrete inlet channel. Brown wastewater flows toward a vertical steel bar screen; floating debris is stopped at the bars while water passes into the screening chamber.",
+        "narrative_action": "Wastewater carries debris down the inlet channel; the bar screen retains the debris and the water continues into the screening chamber.",
+        "visual_constraints": [],
+        "shot_intent": "Make the separation of large debris from the water readable.",
+        "visual_continuity": "Same plant yard, concrete and steel materials and daylight as the following settling-tank scene.",
+        "negative_prompt": "No people, text, labels, logos, or debris passing through the screen.",
+        "genre": "process_explainer",
+        "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+        "environment": {
+          "entity_id": "PLANT",
+          "name": "Wastewater treatment plant process line",
+          "description": "Outdoor concrete treatment units connected in a straight process line.",
+          "visual_style": "Grey concrete and galvanised steel",
+          "lighting": "Soft overcast daylight"
+        },
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": null,
+          "position": [
+            -3.0,
+            -12.5,
+            6.5
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "lens_mm": 32.0
+        },
+        "lighting": {
+          "key": "Soft overcast daylight from above",
+          "fill": "Gentle sky fill"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "Debris and flow markers enter at the upstream end of the channel.",
+          "entity_states": {
+            "DEBRIS_PLASTIC": "Upstream, floating.",
+            "DEBRIS_RAG": "Upstream, floating.",
+            "DEBRIS_BRANCH": "Upstream, floating."
+          }
+        },
+        "exit_state": {
+          "summary": "All debris rests against the bar screen; flow markers have passed into the chamber.",
+          "entity_states": {
+            "DEBRIS_PLASTIC": "Held at the screen.",
+            "DEBRIS_RAG": "Held at the screen.",
+            "DEBRIS_BRANCH": "Held at the screen."
+          }
+        },
+        "entities": [
+          {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Concrete process units on a paved yard."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "GROUND",
+            "name": "Paved plant yard",
+            "entity_type": "structure",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              0.0,
+              0.0,
+              -0.05
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              26.0,
+              12.0,
+              0.1
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.42,
+                0.43,
+                0.42,
+                1.0
+              ],
+              "roughness": 0.9
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "CHANNEL_FLOOR",
+            "name": "Inlet channel floor",
+            "entity_type": "structure",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -3.5,
+              0.0,
+              0.1
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              13.0,
+              2.4,
+              0.2
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "roughness": 0.85
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "CHANNEL_WALL_BACK",
+            "name": "Inlet channel back wall",
+            "entity_type": "structure",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -3.5,
+              1.3,
+              0.55
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              13.0,
+              0.2,
+              1.1
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "roughness": 0.85
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "CHANNEL_WALL_FRONT",
+            "name": "Inlet channel front wall (low cutaway)",
+            "entity_type": "structure",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -3.5,
+              -1.3,
+              0.3
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              13.0,
+              0.2,
+              0.6
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "roughness": 0.85
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "INLET_WATER",
+            "name": "Incoming wastewater",
+            "entity_type": "fluid_volume",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -3.5,
+              0.0,
+              0.45
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              13.0,
+              2.4,
+              0.5
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.36,
+                0.29,
+                0.2,
+                1.0
+              ],
+              "roughness": 0.2
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "CHAMBER_FLOOR",
+            "name": "Screening chamber floor",
+            "entity_type": "structure",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              5.0,
+              0.0,
+              0.1
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              4.0,
+              3.4,
+              0.2
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "roughness": 0.85
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "CHAMBER_WATER",
+            "name": "Screened wastewater in chamber",
+            "entity_type": "fluid_volume",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              5.0,
+              0.0,
+              0.42
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              4.0,
+              3.2,
+              0.44
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.4,
+                0.36,
+                0.28,
+                1.0
+              ],
+              "roughness": 0.2
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_FRAME",
+            "name": "Bar screen top frame",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              0.0,
+              1.25
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.15,
+              2.6,
+              0.12
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_1",
+            "name": "Bar screen bar 1",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              -1.0,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_2",
+            "name": "Bar screen bar 2",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              -0.6,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_3",
+            "name": "Bar screen bar 3",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              -0.2,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_4",
+            "name": "Bar screen bar 4",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              0.2,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_5",
+            "name": "Bar screen bar 5",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              0.6,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "SCREEN_BAR_6",
+            "name": "Bar screen bar 6",
+            "entity_type": "machine_part",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              1.0,
+              1.0,
+              0.65
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.07,
+              0.07,
+              1.2
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "metallic": 0.85,
+              "roughness": 0.35
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "DEBRIS_PLASTIC",
+            "name": "Plastic bottle debris",
+            "entity_type": "debris",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -9.0,
+              -0.7,
+              0.74
+            ],
+            "orientation": [
+              0.0,
+              1.5708,
+              0.0
+            ],
+            "dimensions": [
+              0.45,
+              0.16,
+              0.16
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.85,
+                0.88,
+                0.92,
+                1.0
+              ],
+              "roughness": 0.7
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "DEBRIS_RAG",
+            "name": "Rag debris",
+            "entity_type": "debris",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -9.0,
+              0.1,
+              0.74
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.4,
+              0.3,
+              0.08
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.72,
+                0.66,
+                0.52,
+                1.0
+              ],
+              "roughness": 0.7
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "DEBRIS_BRANCH",
+            "name": "Twig debris",
+            "entity_type": "debris",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -9.0,
+              0.65,
+              0.74
+            ],
+            "orientation": [
+              0.0,
+              1.5708,
+              0.3
+            ],
+            "dimensions": [
+              0.7,
+              0.07,
+              0.07
+            ],
+            "shape": "cylinder",
+            "appearance": {
+              "color": [
+                0.35,
+                0.24,
+                0.14,
+                1.0
+              ],
+              "roughness": 0.7
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "FLOW_MARKER_1",
+            "name": "Water flow marker 1",
+            "entity_type": "flow_indicator",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -9.0,
+              -0.45,
+              0.71
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.5,
+              0.18,
+              0.03
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "roughness": 0.3
+            },
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "FLOW_MARKER_2",
+            "name": "Water flow marker 2",
+            "entity_type": "flow_indicator",
+            "visual_properties": {},
+            "initial_state": {},
+            "position": [
+              -9.0,
+              0.45,
+              0.71
+            ],
+            "orientation": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "dimensions": [
+              0.5,
+              0.18,
+              0.03
+            ],
+            "shape": "box",
+            "appearance": {
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "roughness": 0.3
+            },
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "debris-plastic-to-screen",
+            "operation": "flow",
+            "sequence_order": 0,
+            "start_time_seconds": 0.3,
+            "end_time_seconds": 4.2,
+            "duration_seconds": 3.9,
+            "target_entity_id": "DEBRIS_PLASTIC",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "destination_position": [
+                0.75,
+                -0.7,
+                0.74
+              ]
+            },
+            "easing": "ease_in_out",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "debris-rag-to-screen",
+            "operation": "flow",
+            "sequence_order": 1,
+            "start_time_seconds": 0.7,
+            "end_time_seconds": 4.6,
+            "duration_seconds": 3.9,
+            "target_entity_id": "DEBRIS_RAG",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "destination_position": [
+                0.78,
+                0.1,
+                0.74
+              ]
+            },
+            "easing": "ease_in_out",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "debris-twig-to-screen",
+            "operation": "flow",
+            "sequence_order": 2,
+            "start_time_seconds": 1.1,
+            "end_time_seconds": 5.0,
+            "duration_seconds": 3.9,
+            "target_entity_id": "DEBRIS_BRANCH",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "destination_position": [
+                0.72,
+                0.65,
+                0.74
+              ]
+            },
+            "easing": "ease_in_out",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "water-passes-screen-1",
+            "operation": "follow_path",
+            "sequence_order": 3,
+            "start_time_seconds": 0.3,
+            "end_time_seconds": 5.6,
+            "duration_seconds": 5.3,
+            "target_entity_id": "FLOW_MARKER_1",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "path": [
+                [
+                  -9.0,
+                  -0.45,
+                  0.71
+                ],
+                [
+                  -4.0,
+                  -0.45,
+                  0.71
+                ],
+                [
+                  0.6,
+                  -0.45,
+                  0.71
+                ],
+                [
+                  1.4,
+                  -0.45,
+                  0.68
+                ],
+                [
+                  6.4,
+                  -0.45,
+                  0.66
+                ]
+              ]
+            },
+            "easing": "ease_in_out",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "water-passes-screen-2",
+            "operation": "follow_path",
+            "sequence_order": 4,
+            "start_time_seconds": 0.9,
+            "end_time_seconds": 5.9,
+            "duration_seconds": 5.0,
+            "target_entity_id": "FLOW_MARKER_2",
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "path": [
+                [
+                  -9.0,
+                  0.45,
+                  0.71
+                ],
+                [
+                  -4.0,
+                  0.45,
+                  0.71
+                ],
+                [
+                  0.6,
+                  0.45,
+                  0.71
+                ],
+                [
+                  1.4,
+                  0.45,
+                  0.68
+                ],
+                [
+                  6.4,
+                  0.45,
+                  0.66
+                ]
+              ]
+            },
+            "easing": "ease_in_out",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          },
+          {
+            "action_id": "camera-push-to-screen",
+            "operation": "camera_move",
+            "sequence_order": 5,
+            "start_time_seconds": 0.2,
+            "end_time_seconds": 5.8,
+            "duration_seconds": 5.6,
+            "target_entity_id": null,
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {
+              "destination_position": [
+                -0.5,
+                -8.5,
+                4.6
+              ],
+              "destination_target": [
+                0.8,
+                0,
+                0.7
+              ]
+            },
+            "easing": "linear",
+            "execution_mode": "parallel",
+            "parallel_group": "inflow",
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [],
+        "execution_status": "ready"
+      }
+    }
+  ],
+  "scene_reference_source_run": null,
+  "asset_registry_project_id": "proj_e27c10449b",
+  "registered_scene_contexts": {
+    "scene_001": "Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)"
+  },
+  "scenes": {
+    "scene_001": {
+      "scene_id": "scene_001",
+      "status": "completed",
+      "provider": "blender",
+      "model": "local-ffmpeg",
+      "backend_route": {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "required_capabilities": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": []
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001_image_prompt.txt",
+      "video_prompt": "Subject lock: same Inlet channel, Bar screen, Screened debris; preserve its shape and appearance throughout the shot. Starting state: Wastewater carrying floating debris enters the upstream end of the inlet channel.. Action: Wastewater flows down the inlet channel; a bar screen catches floating debris while the water passes into the screening chamber.. Ending state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left, Slow push-in toward the bar screen, 32 mm. Visual: Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.. Avoid: people, text, labels, logos, debris passing through the screen. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Location: Wastewater treatment plant process line, Soft overcast daylight. Subject state: No characters are present.. Environment: Plant yard in soft overcast daylight; inlet channel and screening chamber visible.. Relevant props: Open concrete channel carrying incoming wastewater, Grey concrete channel with brown water, Row of vertical galvanised steel bars across the channel, Six evenly spaced steel bars, Plastic bottle, rag and twig caught on the bar screen. Blocking: Keep the whole bar screen and the channel in frame.. Shot intent: Show large debris being separated from the water.. Continuity: Grey concrete, galvanised steel and overcast daylight shared by all three scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally. Registered scene objects: Registered scene objects: INLET_CHANNEL is Inlet channel (Grey concrete channel with brown water); BAR_SCREEN is Bar screen (Six evenly spaced steel bars); SCREENINGS is Screened debris (Plastic bottle, rag and twig caught on the bar screen); PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.)",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "b468e0a338b6536747f0a295b8578fa05c5c62d7ef25f350b040464e46966553",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001.mp4",
+          "sha256": "01e29d7463668445300acdf51bb8ac547c2fd690b592273126207a0430a5ab11",
+          "provider": "blender",
+          "provider_task_id": "run_20261123T110419Z_c4a669c3:scene_001:7afd66ebbfba",
+          "created_at_utc": "2026-11-23T11:05:30.553556+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001.mp4",
+      "active_video_sha256": "01e29d7463668445300acdf51bb8ac547c2fd690b592273126207a0430a5ab11",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "backend": "blender",
+        "scene_specification": {
+          "scene_id": "scene_001",
+          "description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "objects": [
+            {
+              "name": "Paved plant yard",
+              "object_id": "GROUND",
+              "primitive": "cube",
+              "location": [
+                0.0,
+                0.0,
+                -0.05
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                26.0,
+                12.0,
+                0.1
+              ],
+              "color": [
+                0.42,
+                0.43,
+                0.42,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.9,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel floor",
+              "object_id": "CHANNEL_FLOOR",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                0.0,
+                0.1
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                2.4,
+                0.2
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel back wall",
+              "object_id": "CHANNEL_WALL_BACK",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                1.3,
+                0.55
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                0.2,
+                1.1
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel front wall (low cutaway)",
+              "object_id": "CHANNEL_WALL_FRONT",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                -1.3,
+                0.3
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                0.2,
+                0.6
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Incoming wastewater",
+              "object_id": "INLET_WATER",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                0.0,
+                0.45
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                2.4,
+                0.5
+              ],
+              "color": [
+                0.36,
+                0.29,
+                0.2,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.2,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Screening chamber floor",
+              "object_id": "CHAMBER_FLOOR",
+              "primitive": "cube",
+              "location": [
+                5.0,
+                0.0,
+                0.1
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                4.0,
+                3.4,
+                0.2
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Screened wastewater in chamber",
+              "object_id": "CHAMBER_WATER",
+              "primitive": "cube",
+              "location": [
+                5.0,
+                0.0,
+                0.42
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                4.0,
+                3.2,
+                0.44
+              ],
+              "color": [
+                0.4,
+                0.36,
+                0.28,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.2,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen top frame",
+              "object_id": "SCREEN_FRAME",
+              "primitive": "cube",
+              "location": [
+                1.0,
+                0.0,
+                1.25
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.15,
+                2.6,
+                0.12
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 1",
+              "object_id": "SCREEN_BAR_1",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -1.0,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 2",
+              "object_id": "SCREEN_BAR_2",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -0.6,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 3",
+              "object_id": "SCREEN_BAR_3",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -0.2,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 4",
+              "object_id": "SCREEN_BAR_4",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                0.2,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 5",
+              "object_id": "SCREEN_BAR_5",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                0.6,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 6",
+              "object_id": "SCREEN_BAR_6",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                1.0,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Plastic bottle debris",
+              "object_id": "DEBRIS_PLASTIC",
+              "primitive": "cylinder",
+              "location": [
+                -9.0,
+                -0.7,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                1.5708,
+                0.0
+              ],
+              "dimensions": [
+                0.45,
+                0.16,
+                0.16
+              ],
+              "color": [
+                0.85,
+                0.88,
+                0.92,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    -0.7,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 8,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    -0.7,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 102,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.75,
+                    -0.7,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Rag debris",
+              "object_id": "DEBRIS_RAG",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                0.1,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.4,
+                0.3,
+                0.08
+              ],
+              "color": [
+                0.72,
+                0.66,
+                0.52,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.1,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 18,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    0.1,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 111,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.78,
+                    0.1,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Twig debris",
+              "object_id": "DEBRIS_BRANCH",
+              "primitive": "cylinder",
+              "location": [
+                -9.0,
+                0.65,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                1.5708,
+                0.3
+              ],
+              "dimensions": [
+                0.7,
+                0.07,
+                0.07
+              ],
+              "color": [
+                0.35,
+                0.24,
+                0.14,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.65,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 27,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    0.65,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 121,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.72,
+                    0.65,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Water flow marker 1",
+              "object_id": "FLOW_MARKER_1",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                -0.45,
+                0.71
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ]
+                },
+                {
+                  "frame": 8,
+                  "location": [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 40,
+                  "location": [
+                    -4.0,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 72,
+                  "location": [
+                    0.6,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 103,
+                  "location": [
+                    1.4,
+                    -0.45,
+                    0.68
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 135,
+                  "location": [
+                    6.4,
+                    -0.45,
+                    0.66
+                  ],
+                  "interpolation": "BEZIER"
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.3,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Water flow marker 2",
+              "object_id": "FLOW_MARKER_2",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                0.45,
+                0.71
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ]
+                },
+                {
+                  "frame": 23,
+                  "location": [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 53,
+                  "location": [
+                    -4.0,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 83,
+                  "location": [
+                    0.6,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 113,
+                  "location": [
+                    1.4,
+                    0.45,
+                    0.68
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 143,
+                  "location": [
+                    6.4,
+                    0.45,
+                    0.66
+                  ],
+                  "interpolation": "BEZIER"
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.3,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            }
+          ],
+          "camera_location": [
+            -3.0,
+            -12.5,
+            6.5
+          ],
+          "camera_target": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "camera_lens_mm": 32.0,
+          "camera_keyframes": [
+            {
+              "frame": 6,
+              "interpolation": "LINEAR",
+              "location": [
+                -3.0,
+                -12.5,
+                6.5
+              ],
+              "target": [
+                0.0,
+                0.0,
+                0.6
+              ],
+              "lens_mm": 32.0
+            },
+            {
+              "frame": 140,
+              "interpolation": "LINEAR",
+              "location": [
+                -0.5,
+                -8.5,
+                4.6
+              ],
+              "target": [
+                0.8,
+                0.0,
+                0.7
+              ],
+              "lens_mm": 32.0
+            }
+          ],
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "frame_start": 1,
+          "frame_end": 144,
+          "still_frame": null,
+          "render_samples": 32,
+          "ambient_occlusion": false,
+          "transparent_background": false,
+          "world_color": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "lights": [
+            {
+              "light_type": "AREA",
+              "location": [
+                4.0,
+                -4.0,
+                7.0
+              ],
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "energy": 1800.0,
+              "size": 5.0
+            }
+          ],
+          "relationship_keyframes": [],
+          "action_events": [
+            {
+              "action_id": "debris-plastic-to-screen",
+              "operation": "flow",
+              "start_frame": 8,
+              "end_frame": 102,
+              "target_entity_id": "DEBRIS_PLASTIC",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "debris-rag-to-screen",
+              "operation": "flow",
+              "start_frame": 18,
+              "end_frame": 111,
+              "target_entity_id": "DEBRIS_RAG",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "debris-twig-to-screen",
+              "operation": "flow",
+              "start_frame": 27,
+              "end_frame": 121,
+              "target_entity_id": "DEBRIS_BRANCH",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "water-passes-screen-1",
+              "operation": "follow_path",
+              "start_frame": 8,
+              "end_frame": 135,
+              "target_entity_id": "FLOW_MARKER_1",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "water-passes-screen-2",
+              "operation": "follow_path",
+              "start_frame": 23,
+              "end_frame": 143,
+              "target_entity_id": "FLOW_MARKER_2",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "camera-push-to-screen",
+              "operation": "camera_move",
+              "start_frame": 6,
+              "end_frame": 140,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            }
+          ]
+        }
+      },
+      "image_provider": "blender",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "run_20261123T110419Z_c4a669c3:scene_001:7afd66ebbfba",
+      "video_estimated_cost_credits": null,
+      "video_final_cost_credits": null,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001_generation.json",
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001.png",
+      "blender_reference_render": {
+        "executable": "D:\\codinngsoftwares\\Blender\\blender.exe",
+        "scene_object_names": [
+          "Paved plant yard",
+          "Inlet channel floor",
+          "Inlet channel back wall",
+          "Inlet channel front wall (low cutaway)",
+          "Incoming wastewater",
+          "Screening chamber floor",
+          "Screened wastewater in chamber",
+          "Bar screen top frame",
+          "Bar screen bar 1",
+          "Bar screen bar 2",
+          "Bar screen bar 3",
+          "Bar screen bar 4",
+          "Bar screen bar 5",
+          "Bar screen bar 6",
+          "Plastic bottle debris",
+          "Rag debris",
+          "Twig debris",
+          "Water flow marker 1",
+          "Water flow marker 2"
+        ],
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "transparent_background": false,
+        "frame_range": [
+          1,
+          144
+        ],
+        "scene_specification": {
+          "scene_id": "scene_001",
+          "description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+          "genre": "process_explainer",
+          "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "objects": [
+            {
+              "name": "Paved plant yard",
+              "object_id": "GROUND",
+              "primitive": "cube",
+              "location": [
+                0.0,
+                0.0,
+                -0.05
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                26.0,
+                12.0,
+                0.1
+              ],
+              "color": [
+                0.42,
+                0.43,
+                0.42,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.9,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel floor",
+              "object_id": "CHANNEL_FLOOR",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                0.0,
+                0.1
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                2.4,
+                0.2
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel back wall",
+              "object_id": "CHANNEL_WALL_BACK",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                1.3,
+                0.55
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                0.2,
+                1.1
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Inlet channel front wall (low cutaway)",
+              "object_id": "CHANNEL_WALL_FRONT",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                -1.3,
+                0.3
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                0.2,
+                0.6
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Incoming wastewater",
+              "object_id": "INLET_WATER",
+              "primitive": "cube",
+              "location": [
+                -3.5,
+                0.0,
+                0.45
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                13.0,
+                2.4,
+                0.5
+              ],
+              "color": [
+                0.36,
+                0.29,
+                0.2,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.2,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Screening chamber floor",
+              "object_id": "CHAMBER_FLOOR",
+              "primitive": "cube",
+              "location": [
+                5.0,
+                0.0,
+                0.1
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                4.0,
+                3.4,
+                0.2
+              ],
+              "color": [
+                0.62,
+                0.62,
+                0.6,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.85,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Screened wastewater in chamber",
+              "object_id": "CHAMBER_WATER",
+              "primitive": "cube",
+              "location": [
+                5.0,
+                0.0,
+                0.42
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                4.0,
+                3.2,
+                0.44
+              ],
+              "color": [
+                0.4,
+                0.36,
+                0.28,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.2,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen top frame",
+              "object_id": "SCREEN_FRAME",
+              "primitive": "cube",
+              "location": [
+                1.0,
+                0.0,
+                1.25
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.15,
+                2.6,
+                0.12
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 1",
+              "object_id": "SCREEN_BAR_1",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -1.0,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 2",
+              "object_id": "SCREEN_BAR_2",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -0.6,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 3",
+              "object_id": "SCREEN_BAR_3",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                -0.2,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 4",
+              "object_id": "SCREEN_BAR_4",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                0.2,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 5",
+              "object_id": "SCREEN_BAR_5",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                0.6,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Bar screen bar 6",
+              "object_id": "SCREEN_BAR_6",
+              "primitive": "cylinder",
+              "location": [
+                1.0,
+                1.0,
+                0.65
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.07,
+                0.07,
+                1.2
+              ],
+              "color": [
+                0.55,
+                0.58,
+                0.62,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [],
+              "description": "",
+              "metallic": 0.85,
+              "roughness": 0.35,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Plastic bottle debris",
+              "object_id": "DEBRIS_PLASTIC",
+              "primitive": "cylinder",
+              "location": [
+                -9.0,
+                -0.7,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                1.5708,
+                0.0
+              ],
+              "dimensions": [
+                0.45,
+                0.16,
+                0.16
+              ],
+              "color": [
+                0.85,
+                0.88,
+                0.92,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    -0.7,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 8,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    -0.7,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 102,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.75,
+                    -0.7,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Rag debris",
+              "object_id": "DEBRIS_RAG",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                0.1,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.4,
+                0.3,
+                0.08
+              ],
+              "color": [
+                0.72,
+                0.66,
+                0.52,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.1,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 18,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    0.1,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 111,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.78,
+                    0.1,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Twig debris",
+              "object_id": "DEBRIS_BRANCH",
+              "primitive": "cylinder",
+              "location": [
+                -9.0,
+                0.65,
+                0.74
+              ],
+              "rotation_euler": [
+                0.0,
+                1.5708,
+                0.3
+              ],
+              "dimensions": [
+                0.7,
+                0.07,
+                0.07
+              ],
+              "color": [
+                0.35,
+                0.24,
+                0.14,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.65,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 27,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    -9.0,
+                    0.65,
+                    0.74
+                  ]
+                },
+                {
+                  "frame": 121,
+                  "interpolation": "BEZIER",
+                  "location": [
+                    0.72,
+                    0.65,
+                    0.74
+                  ]
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.7,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Water flow marker 1",
+              "object_id": "FLOW_MARKER_1",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                -0.45,
+                0.71
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ]
+                },
+                {
+                  "frame": 8,
+                  "location": [
+                    -9.0,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 40,
+                  "location": [
+                    -4.0,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 72,
+                  "location": [
+                    0.6,
+                    -0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 103,
+                  "location": [
+                    1.4,
+                    -0.45,
+                    0.68
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 135,
+                  "location": [
+                    6.4,
+                    -0.45,
+                    0.66
+                  ],
+                  "interpolation": "BEZIER"
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.3,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            },
+            {
+              "name": "Water flow marker 2",
+              "object_id": "FLOW_MARKER_2",
+              "primitive": "cube",
+              "location": [
+                -9.0,
+                0.45,
+                0.71
+              ],
+              "rotation_euler": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "dimensions": [
+                0.5,
+                0.18,
+                0.03
+              ],
+              "color": [
+                0.55,
+                0.7,
+                0.78,
+                1.0
+              ],
+              "asset_path": null,
+              "keyframes": [
+                {
+                  "frame": 1,
+                  "interpolation": "CONSTANT",
+                  "location": [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ]
+                },
+                {
+                  "frame": 23,
+                  "location": [
+                    -9.0,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 53,
+                  "location": [
+                    -4.0,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 83,
+                  "location": [
+                    0.6,
+                    0.45,
+                    0.71
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 113,
+                  "location": [
+                    1.4,
+                    0.45,
+                    0.68
+                  ],
+                  "interpolation": "BEZIER"
+                },
+                {
+                  "frame": 143,
+                  "location": [
+                    6.4,
+                    0.45,
+                    0.66
+                  ],
+                  "interpolation": "BEZIER"
+                }
+              ],
+              "description": "",
+              "metallic": 0.0,
+              "roughness": 0.3,
+              "material_alpha": 1.0,
+              "transmission": 0.0,
+              "ior": 1.45,
+              "surface_noise": 0.0,
+              "noise_scale": 12.0,
+              "emission_strength": 0.0,
+              "bevel_width": 0.0,
+              "wave_amplitude": 0.0,
+              "wave_frequency": 1.0,
+              "smooth_shading": false,
+              "hide_render": false
+            }
+          ],
+          "camera_location": [
+            -3.0,
+            -12.5,
+            6.5
+          ],
+          "camera_target": [
+            0.0,
+            0.0,
+            0.6
+          ],
+          "camera_lens_mm": 32.0,
+          "camera_keyframes": [
+            {
+              "frame": 6,
+              "interpolation": "LINEAR",
+              "location": [
+                -3.0,
+                -12.5,
+                6.5
+              ],
+              "target": [
+                0.0,
+                0.0,
+                0.6
+              ],
+              "lens_mm": 32.0
+            },
+            {
+              "frame": 140,
+              "interpolation": "LINEAR",
+              "location": [
+                -0.5,
+                -8.5,
+                4.6
+              ],
+              "target": [
+                0.8,
+                0.0,
+                0.7
+              ],
+              "lens_mm": 32.0
+            }
+          ],
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "frame_start": 1,
+          "frame_end": 144,
+          "still_frame": null,
+          "render_samples": 32,
+          "ambient_occlusion": false,
+          "transparent_background": false,
+          "world_color": [
+            0.05,
+            0.05,
+            0.05
+          ],
+          "lights": [
+            {
+              "light_type": "AREA",
+              "location": [
+                4.0,
+                -4.0,
+                7.0
+              ],
+              "color": [
+                1.0,
+                1.0,
+                1.0
+              ],
+              "energy": 1800.0,
+              "size": 5.0
+            }
+          ],
+          "relationship_keyframes": [],
+          "action_events": [
+            {
+              "action_id": "debris-plastic-to-screen",
+              "operation": "flow",
+              "start_frame": 8,
+              "end_frame": 102,
+              "target_entity_id": "DEBRIS_PLASTIC",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "debris-rag-to-screen",
+              "operation": "flow",
+              "start_frame": 18,
+              "end_frame": 111,
+              "target_entity_id": "DEBRIS_RAG",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "debris-twig-to-screen",
+              "operation": "flow",
+              "start_frame": 27,
+              "end_frame": 121,
+              "target_entity_id": "DEBRIS_BRANCH",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "water-passes-screen-1",
+              "operation": "follow_path",
+              "start_frame": 8,
+              "end_frame": 135,
+              "target_entity_id": "FLOW_MARKER_1",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "water-passes-screen-2",
+              "operation": "follow_path",
+              "start_frame": 23,
+              "end_frame": 143,
+              "target_entity_id": "FLOW_MARKER_2",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            },
+            {
+              "action_id": "camera-push-to-screen",
+              "operation": "camera_move",
+              "start_frame": 6,
+              "end_frame": 140,
+              "target_entity_id": null,
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "execution_status": "scheduled"
+            }
+          ]
+        },
+        "stdout": "00:02.703  render           | Saved: 'D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\scene_001.png'\nBlender 5.2.4 LTS (hash cd5dc428cce1 built 2026-11-10 01:34:34)\n\nBlender quit\n",
+        "stderr": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\app\\video\\blender_scene_builder.py:135: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0\n  material.use_nodes = True\n",
+        "ffmpeg_stdout": "",
+        "ffmpeg_stderr": ""
+      },
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "01e29d7463668445300acdf51bb8ac547c2fd690b592273126207a0430a5ab11",
+      "asset_ids": {
+        "first_frame": "asset_90a88af343a64cf49d54a5f404575e94",
+        "video": "asset_9254c7c722944fc9a2a8b886eca995d2"
+      },
+      "local_execution": {
+        "backend": "blender",
+        "elapsed_seconds": 67.768,
+        "cpu_seconds": null,
+        "peak_memory_bytes": null
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\final_video.mp4",
+    "sha256": "93e9e66226b3cc8d1e8b488adf61222fbcbb8c3efe6a84581c99b4afdf5dfe0f",
+    "size_bytes": 481583
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_5c3b97a0230643228d0f1abd28e0103d",
+        "run_id": "run_20261123T110419Z_c4a669c3",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-23T11:05:31.486736+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_001": {
+            "scene_id": "scene_001",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-23T11:05:31.751176+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_5c3b97a0230643228d0f1abd28e0103d",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_c4a669c364864d95a8cd15fb33587aaf",
+    "run_id": "run_20261123T110419Z_c4a669c3",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\clips\\clip_f1f710c8\\generations\\gen_8921d588db\\run_20261123T110419Z_c4a669c3",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-23T11:04:19.381644Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-23T11:04:19.381666Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-23T11:04:19.381671Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-23T11:04:19.403453Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-23T11:04:19.416766Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-23T11:05:31.454374Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-23T11:05:31.774904Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-23T11:05:32.404236Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_001": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_001": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-23T11:04:23.641877Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-23T11:05:31.420968Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-23T11:04:19.403422Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

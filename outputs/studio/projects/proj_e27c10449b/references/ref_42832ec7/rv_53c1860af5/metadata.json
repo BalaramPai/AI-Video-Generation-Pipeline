@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Wide three-quarter cutaway establishing; complete scene setup; Props: Inlet channel; Bar screen; Screened debris; Keep the whole bar screen and the channel in frame; Wastewater carrying floating debris enters the upstream end of the inlet channel; Natural scale; clean background; no duplicates; Elevated oblique from the front-left; Soft overcast daylight",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T10:27:02.294700+00:00",
+  "status": "completed",
+  "task_id": "f3f3842c-4f25-43e7-8f9e-abffb5461ea4",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e27c10449b\\references\\ref_42832ec7\\rv_53c1860af5\\image.png",
+  "completed_at_utc": "2026-11-23T10:28:36.468483+00:00"
+}

@@ -1,0 +1,97 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "brushed steel",
+      "dark teal wastewater",
+      "yellow FOG layer",
+      "brown sludge",
+      "clear light-blue water",
+      "blue arrows"
+    ],
+    "scene_planning": {
+      "scene_001": {
+        "video_prompt": "The locked-off camera remains perfectly still as wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment. Then gentle ripples spread across the dark teal water surface. By the end of the shot, wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently. Continuous, seamless shot. Keep consistent: Steel tee on the left wall with a blue inflow arrow; Dark teal water on the left. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background."
+      }
+    },
+    "project_id": "proj_5fdeba678b"
+  },
+  "project": {
+    "title": "How a Grease Interceptor Works",
+    "description": "Six-step explainer of a three-compartment grease interceptor: inlet, transfer, gravity separation, skimming of oil and grease, transfer, and clean-water outlet. Every clip starts from the same labelled cutaway reference image.",
+    "duration_seconds": 5,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "INTERCEPTOR",
+      "name": "Grease interceptor cutaway",
+      "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+      "lighting": "Even, soft studio lighting on a white background",
+      "visual_style": "Photorealistic 3D technical cutaway illustration",
+      "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+    }
+  ],
+  "props": [
+    {
+      "id": "INLET_TEE",
+      "name": "Inlet tee",
+      "description": "Steel tee pipe entering the left compartment",
+      "continuity_anchor": "Steel tee on the left wall with a blue inflow arrow"
+    },
+    {
+      "id": "COMP1",
+      "name": "First compartment",
+      "description": "Left compartment holding dark teal wastewater",
+      "continuity_anchor": "Dark teal water on the left"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 5,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "INLET_TEE",
+        "COMP1"
+      ],
+      "action": "Wastewater pours slowly in through the inlet tee on the left, following the blue arrow, flowing down inside the tee and spreading into the first compartment; gentle ripples spread across the dark teal water surface",
+      "dialogue": null,
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the reference image. Focus: Wastewater entering through the inlet tee into the first compartment.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame and unchanged in layout.",
+        "required_start_state": "The full labelled cutaway is visible: dark teal water on the left, a yellow FOG layer over blue water and brown sludge in the middle, clear blue water on the right.",
+        "ending_state": "Wastewater flows steadily down the inlet tee into the first compartment, whose surface ripples gently.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the wastewater entering slowly through the inlet pipe.",
+      "visual_continuity": "Identical cutaway, labels, colours and white background in all six scenes.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

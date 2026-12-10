@@ -28,6 +28,19 @@ GROK_IMAGE_RATIOS = {
     "3:2": "1248:832",
     "2:3": "832:1248",
 }
+GEN4_IMAGE_MODEL = "gen4_image"
+GEN4_IMAGE_PROMPT_MAX_CHARACTERS = 1000
+#: 1080p output ratios for Gen-4 Image (Runway API schema).
+GEN4_IMAGE_RATIOS = {
+    "16:9": "1920:1080",
+    "9:16": "1080:1920",
+    "1:1": "1080:1080",
+    "4:3": "1440:1080",
+    "3:4": "1080:1440",
+}
+SUPPORTED_IMAGE_MODELS = (GROK_IMAGE_MODEL, GEN4_IMAGE_MODEL)
+#: Runway accepts reference images as data URIs up to 5 MiB.
+_MAX_REFERENCE_URI_BYTES = 5 * 1024 * 1024 - 1024
 _PENDING_STATUSES = {"PENDING", "THROTTLED", "RUNNING"}
 _FAILED_STATUSES = {"FAILED", "CANCELLED", "CANCELED"}
 
@@ -62,7 +75,37 @@ def _utf16_length(value: str) -> int:
     return len(value.encode("utf-16-le")) // 2
 
 
-def runway_image_ratio(aspect_ratio: str) -> str:
+def _reference_data_uri(path: Path) -> str:
+    """A data URI for a reference image, re-encoded as JPEG when the PNG
+    would exceed Runway's 5 MiB input limit (large 1080p keyframes)."""
+    import base64
+
+    path = Path(path)
+    data = path.read_bytes()
+    mime = "image/png" if path.suffix.lower() == ".png" else "image/jpeg"
+    uri = f"data:{mime};base64,{base64.b64encode(data).decode('ascii')}"
+    if len(uri) <= _MAX_REFERENCE_URI_BYTES:
+        return uri
+    with Image.open(BytesIO(data)) as image:
+        rgb = image.convert("RGB")
+        for quality in (92, 85, 75):
+            buffer = BytesIO()
+            rgb.save(buffer, "JPEG", quality=quality)
+            uri = "data:image/jpeg;base64," + base64.b64encode(buffer.getvalue()).decode("ascii")
+            if len(uri) <= _MAX_REFERENCE_URI_BYTES:
+                return uri
+    raise ValueError(f"Reference image {path.name} is too large for Runway (5 MiB).")
+
+
+def runway_image_ratio(aspect_ratio: str, model: str = GROK_IMAGE_MODEL) -> str:
+    if model == GEN4_IMAGE_MODEL:
+        try:
+            return GEN4_IMAGE_RATIOS[aspect_ratio]
+        except KeyError as exc:
+            raise ValueError(
+                f"Gen-4 Image does not support storyboard aspect ratio "
+                f"{aspect_ratio!r}. Choose one of: {', '.join(GEN4_IMAGE_RATIOS)}."
+            ) from exc
     try:
         return GROK_IMAGE_RATIOS[aspect_ratio]
     except KeyError as exc:
@@ -78,6 +121,9 @@ def runway_image_request_parameters(
     aspect_ratio: str,
     quality: str = GROK_IMAGE_QUALITY,
     edit_from: str | Path | None = None,
+    *,
+    model: str = GROK_IMAGE_MODEL,
+    references: list[tuple[str | Path, str]] | None = None,
 ) -> dict[str, Any]:
     """Request body for Grok Imagine Image 2.
 
@@ -88,6 +134,11 @@ def runway_image_request_parameters(
     labels, same style, different state."""
     if not prompt.strip():
         raise ValueError("Image prompt must not be empty.")
+    references = list(references or [])
+    if model == GEN4_IMAGE_MODEL:
+        return _gen4_request(prompt, aspect_ratio, edit_from, references)
+    if model != GROK_IMAGE_MODEL:
+        raise ValueError(f"Unsupported Runway image model {model!r}.")
     prompt_length = _utf16_length(prompt)
     if prompt_length > GROK_IMAGE_PROMPT_MAX_CHARACTERS:
         raise ValueError(
@@ -107,10 +158,42 @@ def runway_image_request_parameters(
         "outputCount": 1,
     }
     if edit_from is not None:
-        from app.video.providers.runway import _image_data_uri
-
-        payload["referenceImages"] = [{"uri": _image_data_uri(Path(edit_from))}]
+        payload["referenceImages"] = [{"uri": _reference_data_uri(Path(edit_from))}]
         payload["edit"] = True
+    elif references:
+        # Grok takes up to three untagged references; the prompt names them
+        # by position ("reference image 1 is ...").
+        payload["referenceImages"] = [
+            {"uri": _reference_data_uri(Path(path))} for path, _tag in references[:3]
+        ]
+    return payload
+
+
+def _gen4_request(
+    prompt: str,
+    aspect_ratio: str,
+    edit_from: str | Path | None,
+    references: list[tuple[str | Path, str]],
+) -> dict[str, Any]:
+    """Gen-4 Image: references are tagged and named in the prompt as @tag.
+    There is no edit switch; an image to edit is the reference ``@start``."""
+    if len(prompt) > GEN4_IMAGE_PROMPT_MAX_CHARACTERS:
+        raise ValueError(
+            f"Gen-4 Image prompt is {len(prompt)} characters; the maximum is "
+            f"{GEN4_IMAGE_PROMPT_MAX_CHARACTERS}."
+        )
+    tagged = ([(edit_from, "start")] if edit_from is not None else []) + references
+    if len(tagged) > 3:
+        raise ValueError("Gen-4 Image accepts at most 3 reference images.")
+    payload: dict[str, Any] = {
+        "model": GEN4_IMAGE_MODEL,
+        "promptText": prompt,
+        "ratio": runway_image_ratio(aspect_ratio, GEN4_IMAGE_MODEL),
+    }
+    if tagged:
+        payload["referenceImages"] = [
+            {"uri": _reference_data_uri(Path(path)), "tag": tag} for path, tag in tagged
+        ]
     return payload
 
 
@@ -132,10 +215,10 @@ class RunwayImageGenerationProvider:
             raise ValueError(
                 "RUNWAYML_API_SECRET is required when IMAGE_PROVIDER=grok."
             )
-        if model != GROK_IMAGE_MODEL:
+        if model not in SUPPORTED_IMAGE_MODELS:
             raise ValueError(
-                f"Unsupported Runway image model {model!r}; expected "
-                f"{GROK_IMAGE_MODEL!r}."
+                f"Unsupported Runway image model {model!r}; expected one of "
+                f"{', '.join(SUPPORTED_IMAGE_MODELS)}."
             )
         if quality not in {"low", "medium"}:
             raise ValueError(
@@ -166,6 +249,7 @@ class RunwayImageGenerationProvider:
         aspect_ratio: str,
         metadata_path: str | Path | None = None,
         edit_from: str | Path | None = None,
+        references: list[tuple[str | Path, str]] | None = None,
     ) -> dict[str, object]:
         output = Path(output_path)
         if output.exists():
@@ -178,17 +262,24 @@ class RunwayImageGenerationProvider:
             aspect_ratio,
             self._quality,
             edit_from=edit_from,
+            model=self._model,
+            references=references,
         )
         request_parameters = dict(payload)
-        if edit_from is not None:
-            # Record which image was edited, not the multi-megabyte data URI.
+        if "referenceImages" in payload:
+            # Record which images were sent, not the multi-megabyte data URIs.
             import hashlib
 
+            sent = ([(edit_from, "start")] if edit_from is not None else []) + list(
+                references or []
+            )
             request_parameters["referenceImages"] = [
                 {
-                    "path": str(edit_from),
-                    "sha256": hashlib.sha256(Path(edit_from).read_bytes()).hexdigest(),
+                    "path": str(path),
+                    "tag": tag,
+                    "sha256": hashlib.sha256(Path(path).read_bytes()).hexdigest(),
                 }
+                for path, tag in sent[: len(payload["referenceImages"])]
             ]
         metadata: dict[str, object] = {
             "provider": self.name,

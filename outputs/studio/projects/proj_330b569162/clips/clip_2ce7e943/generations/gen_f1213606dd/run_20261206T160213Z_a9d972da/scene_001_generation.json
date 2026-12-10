@@ -1,0 +1,348 @@
+{
+  "run_id": "run_20261206T160213Z_a9d972da",
+  "scene_id": "a1_s2",
+  "video_type": "multi_character_interaction",
+  "requested_duration_seconds": 6,
+  "aspect_ratio": "16:9",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "execution_plan": {
+    "scene_id": "a1_s2",
+    "genre": "multi_character_interaction",
+    "objective": "The guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard; Rahul takes them, smiles and puts the lanyard over his head",
+    "visual_content": "Animated scenario 1, shot 2: the guard checks the ID and gives Rahul his visitor pass.",
+    "object_relationships": [
+      "Rahul's ID card: Small white card",
+      "Visitor pass: Green lanyard, clear card holder"
+    ],
+    "object_ids": [
+      "GUARD",
+      "ID_CARD",
+      "RAHUL",
+      "VISITOR_PASS"
+    ],
+    "character_requirements": [
+      "Rahul: Indian man about 35 years old, slim and tall, warm medium-brown skin",
+      "Security guard: Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin"
+    ],
+    "camera_requirements": {
+      "shot_type": "Medium shot, both from the waist up",
+      "angle": "Eye level, three-quarter view",
+      "movement": "Locked-off camera",
+      "lens": "50 mm"
+    },
+    "motion_requirements": [],
+    "geometry_requirements": [],
+    "physical_constraints": [
+      "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+    ],
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+    "continuity_requirements": {
+      "previous_scene_id": null,
+      "starting_state": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it.",
+      "ending_state": "Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window."
+    },
+    "reference_requirements": [],
+    "required_reference_capabilities": [],
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "required_capabilities": [
+      "video.render"
+    ],
+    "backend_configuration": {},
+    "preferred_reference_backend": null,
+    "backend_route": {
+      "backend_id": "runway",
+      "backend_type": "video",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "capabilities_used": [
+        "video.render"
+      ],
+      "reason": "Selected by explicit scene backend override.",
+      "alternatives": [
+        "veo",
+        "ffmpeg",
+        "blender"
+      ]
+    },
+    "auxiliary_routes": {},
+    "layer_routes": {},
+    "registered_visual_context": "Registered scene objects: RAHUL is Rahul (Visitor, first-time visitor to the plant); GUARD is Security guard (Gate security officer); ID_CARD is Rahul's ID card (Small white card); GATE is Plant security gate (Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background); VISITOR_PASS is Visitor pass (Green lanyard, clear card holder)",
+    "scene_specification": {
+      "schema_version": 1,
+      "scene_id": "a1_s2",
+      "duration_seconds": 6.0,
+      "resolution": [
+        1280,
+        720
+      ],
+      "frame_rate": 24,
+      "visual_description": "Animated scenario 1, shot 2: the guard checks the ID and gives Rahul his visitor pass.",
+      "narrative_action": "The guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard; Rahul takes them, smiles and puts the lanyard over his head",
+      "visual_constraints": [
+        "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion"
+      ],
+      "shot_intent": "Show the ID check and the visitor pass being issued.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, text, letters, signs, logos, watermark, distorted hands, jumping, exaggerated cartoon motion",
+      "genre": "multi_character_interaction",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus; 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "environment": {
+        "entity_id": "GATE",
+        "name": "Plant security gate",
+        "description": "Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings",
+        "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+        "lighting": "Bright clear morning daylight"
+      },
+      "camera": {
+        "shot_type": "Medium shot, both from the waist up",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "50 mm",
+        "position": null,
+        "target": null,
+        "lens_mm": null
+      },
+      "lighting": {
+        "description": "Bright clear morning daylight"
+      },
+      "dependencies": [],
+      "entry_state": {
+        "summary": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it.",
+        "entity_states": {}
+      },
+      "exit_state": {
+        "summary": "Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window.",
+        "entity_states": {}
+      },
+      "entities": [
+        {
+          "entity_id": "GATE",
+          "name": "Plant security gate",
+          "entity_type": "environment",
+          "visual_properties": {
+            "description": "Entrance of a modern food manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a plain modern glass-and-grey-panel factory building behind. No signs, no lettering, no logos anywhere on the buildings",
+            "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+            "continuity_anchor": "Security cabin window on the right, boom barrier behind, plain factory building with no signage in the background"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "RAHUL",
+          "name": "Rahul",
+          "entity_type": "character",
+          "visual_properties": {
+            "role": "Visitor, first-time visitor to the plant",
+            "appearance": {
+              "age": 35,
+              "hair": "short black hair with soft waves, swept up and to the side with volume on top",
+              "clothing": "light-blue long-sleeve formal shirt tucked in, navy-blue formal trousers, black belt with a silver buckle, black formal shoes, black leather laptop bag on a shoulder strap over his right shoulder",
+              "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+              "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+              "eye_color": "dark brown",
+              "distinctive_features": "clean-shaven youthful face",
+              "wardrobe_anchor": "light-blue formal shirt and navy trousers"
+            }
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "GUARD",
+          "name": "Security guard",
+          "entity_type": "character",
+          "visual_properties": {
+            "role": "Gate security officer",
+            "appearance": {
+              "age": 50,
+              "hair": "short grey hair under the cap",
+              "clothing": "navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder",
+              "facial_features": "lean face with a square jaw, neat grey moustache, smile lines, kind expression",
+              "physical_description": "Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin",
+              "eye_color": "dark brown",
+              "distinctive_features": "neat grey moustache, peaked cap, uniform with epaulettes",
+              "wardrobe_anchor": "navy cap and light-blue security uniform"
+            }
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "ID_CARD",
+          "name": "Rahul's ID card",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "A plastic photo identity card",
+            "continuity_anchor": "Small white card"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        },
+        {
+          "entity_id": "VISITOR_PASS",
+          "name": "Visitor pass",
+          "entity_type": "object",
+          "visual_properties": {
+            "description": "Visitor pass card in a clear holder on a green lanyard",
+            "continuity_anchor": "Green lanyard, clear card holder"
+          },
+          "initial_state": {},
+          "position": null,
+          "orientation": null,
+          "dimensions": null,
+          "shape": null,
+          "appearance": {},
+          "asset_uri": null,
+          "relationships": []
+        }
+      ],
+      "actions": [
+        {
+          "action_id": "a1_s2.action-1",
+          "operation": "move",
+          "sequence_order": 0,
+          "start_time_seconds": null,
+          "end_time_seconds": null,
+          "duration_seconds": null,
+          "target_entity_id": "VISITOR_PASS",
+          "source_entity_id": null,
+          "destination_entity_id": "RAHUL",
+          "parameters": {},
+          "easing": null,
+          "execution_mode": "sequential",
+          "parallel_group": null,
+          "dependencies": [],
+          "preconditions": [],
+          "postconditions": [],
+          "expected_result": {}
+        }
+      ],
+      "layers": [],
+      "issues": [
+        {
+          "severity": "warning",
+          "code": "action_timing_unspecified",
+          "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+          "action_id": "a1_s2.action-1",
+          "entity_id": null
+        }
+      ],
+      "execution_status": "review_required"
+    }
+  },
+  "image_provider": "scene_reference",
+  "image_model": null,
+  "image_generation_parameters": null,
+  "video_generation_parameters": {
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "target_frame_rate": "measured from first generated clip",
+    "target_frame_count": "calculated from measured frame rate"
+  },
+  "image_prompt": null,
+  "image_prompt_diagnostics": null,
+  "image_prompt_applied": false,
+  "negative_prompt": "",
+  "dialogue": null,
+  "audio_generation": "not supported by this video pipeline",
+  "image_prompt_path": null,
+  "image_generation_metadata_path": null,
+  "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\run_20261206T160213Z_a9d972da\\scene_001.png",
+  "reference_frame_paths": [],
+  "continuity_image_generation_mode": "scene_reference",
+  "continuity_reference_sha256": null,
+  "first_frame_image_sha256": "1934c60e6567220b0af03c97f2752be22b550a0f6ee9f8834d7dd8146b7dcff2",
+  "first_frame_image_format": "PNG",
+  "first_frame_image_dimensions": [
+    1920,
+    1088
+  ],
+  "provider_generation_id": "76151a4a-3e56-43a6-adf4-a2fdffbbc5fd",
+  "provider_generation_metadata": {
+    "model": "grok_imagine_1_5",
+    "aspect_ratio": "16:9",
+    "requested_duration_seconds": 6,
+    "provider_task_status": "SUCCEEDED",
+    "estimated_cost_credits": 97,
+    "final_cost_credits": 97,
+    "request_parameters": {
+      "model": "grok_imagine_1_5",
+      "promptText": "The locked-off camera remains perfectly still as the guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard. Then Rahul takes them, smiles and puts the lanyard over his head. By the end of the shot, Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+      "duration": 6,
+      "resolution": "720p",
+      "promptImage": {
+        "sha256": "1934c60e6567220b0af03c97f2752be22b550a0f6ee9f8834d7dd8146b7dcff2",
+        "mime_type": "image/png",
+        "size_bytes": 1299725,
+        "position": "first"
+      }
+    }
+  },
+  "provider_request_parameters": {
+    "model": "grok_imagine_1_5",
+    "promptText": "The locked-off camera remains perfectly still as the guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard. Then Rahul takes them, smiles and puts the lanyard over his head. By the end of the shot, Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+    "duration": 6,
+    "resolution": "720p",
+    "promptImage": {
+      "sha256": "1934c60e6567220b0af03c97f2752be22b550a0f6ee9f8834d7dd8146b7dcff2",
+      "mime_type": "image/png",
+      "size_bytes": 1299725,
+      "position": "first"
+    }
+  },
+  "image_review_status": "approved",
+  "video_prompt": "The locked-off camera remains perfectly still as the guard takes the ID card, looks at it and then at Rahul's face, nods, and hands the card back together with a visitor pass on a green lanyard. Then Rahul takes them, smiles and puts the lanyard over his head. By the end of the shot, Rahul wears the visitor pass on its green lanyard around his neck and smiles; the guard smiles back from the window. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+  "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\run_20261206T160213Z_a9d972da\\scene_001_video_prompt.txt",
+  "video_prompt_character_count": 541,
+  "video_prompt_character_limit": 2500,
+  "video_prompt_character_count_unit": "UTF-16 code units",
+  "video_prompt_omitted_context": [],
+  "video_prompt_omitted_negative_constraints": [],
+  "video_reference_images_requested": [],
+  "scene_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\run_20261206T160213Z_a9d972da\\scene_001.mp4",
+  "generated_frame_count": 144,
+  "generated_frame_rate": "24",
+  "generated_duration_seconds": "6",
+  "generated_audio_codec": "aac",
+  "transition_strategy": "hard_cut",
+  "video_prompt_source": "authored",
+  "video_prompt_optimization_required": false,
+  "image_approval_status": "approved",
+  "scene_reference": {
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7",
+    "version": 1,
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\reference\\run_20261206T160212Z_83556af7\\scene_001_reference.png",
+    "sha256": "1934c60e6567220b0af03c97f2752be22b550a0f6ee9f8834d7dd8146b7dcff2",
+    "approval_status": "approved"
+  },
+  "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_330b569162\\clips\\clip_2ce7e943\\generations\\gen_f1213606dd\\run_20261206T160213Z_a9d972da\\scene_001_first_frame.png",
+  "video_reference_images_submitted": [],
+  "video_registered_reference_images_requested": []
+}

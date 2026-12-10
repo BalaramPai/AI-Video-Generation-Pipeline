@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "operation": "scene_reference_preparation",
+  "run_id": "run_20261202T054951Z_5de71fba",
+  "created_at": "2026-12-02T05:49:51.478369+00:00",
+  "image_provider": "stable_diffusion",
+  "scene_reference_backends": {
+    "scene_006": "user_import"
+  },
+  "asset_registry_project_id": "proj_fcddbb2372",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_cdee989f\\generations\\gen_99d612ae1e\\reference\\run_20261202T054951Z_5de71fba\\storyboard.json",
+  "storyboard_sha256": "0e215e31ecbd5f48fafeb25fbf6b7dd7cf2e6bd879adec032ca860093c9d5019",
+  "status": "references_prepared",
+  "scenes": {
+    "scene_006": {
+      "scene_id": "scene_006",
+      "status": "completed",
+      "image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_cdee989f\\generations\\gen_99d612ae1e\\reference\\run_20261202T054951Z_5de71fba\\scene_001_reference.png",
+      "prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_cdee989f\\generations\\gen_99d612ae1e\\reference\\run_20261202T054951Z_5de71fba\\scene_001_reference_prompt.txt",
+      "provider": "user_import",
+      "provider_task_id": null,
+      "sha256": "20dc6bffc15f99dc8a5888414f5ca809f0eec4edb37588624db5eac992f12e22",
+      "approval_status": "approved",
+      "approved_visual_context_added": false,
+      "format": "PNG",
+      "dimensions": [
+        1280,
+        720
+      ],
+      "reference_version": 1,
+      "active_reference_version": 1,
+      "asset_id": "asset_a96db24562134b5181cc85bcd3f1b232",
+      "asset_index_version": 2,
+      "backend_metadata": {
+        "source_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\references\\ref_e480d5db\\rv_d2d43c2a9b\\upload.png"
+      },
+      "generation_metadata_path": null
+    }
+  },
+  "contact_sheet": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_cdee989f\\generations\\gen_99d612ae1e\\reference\\run_20261202T054951Z_5de71fba\\scene_reference_contact_sheet.png",
+    "sha256": "144f5d349ec6b8e5f623a4f38a04fa64afc8e0138e2c7c4e707f4d2eaec65b0f"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "output_path": "compilations/comp_242061f7fd/final_video.mp4",
+  "output_sha256": "c251691eabb2143ed4ae31fe1f4c5d80758e56122fb4e64f1e9af06cb9ee5c85",
+  "validation": {
+    "passed": true,
+    "checks": [
+      {
+        "name": "frame_count",
+        "passed": true,
+        "detail": "1344 frames (expected 1344)."
+      },
+      {
+        "name": "frame_rate",
+        "passed": true,
+        "detail": "24.000 fps."
+      },
+      {
+        "name": "resolution",
+        "passed": true,
+        "detail": "1280x720."
+      },
+      {
+        "name": "duration",
+        "passed": true,
+        "detail": "56.00s (storyboard timeline 56s)."
+      },
+      {
+        "name": "audio_track",
+        "passed": true,
+        "detail": "no audio track"
+      }
+    ],
+    "method": "ffprobe frame/stream verification of the joined output (per-clip pipeline validation ran at generation time)."
+  },
+  "media": {
+    "duration_seconds": 56.0,
+    "frame_count": 1344,
+    "frame_rate": 24.0,
+    "frame_rate_text": "24",
+    "width": 1280,
+    "height": 720,
+    "video_codec": "h264",
+    "audio_codec": null,
+    "audio_sample_rate": null,
+    "audio_channels": null,
+    "size_bytes": 19728131
+  },
+  "timeline": {
+    "frame_rate": "24",
+    "resolution": [
+      1280,
+      720
+    ],
+    "transitions": "hard cuts (the only transition the existing composer supports)",
+    "audio": "no clip contains audio"
+  },
+  "audio": {
+    "mixed": false
+  },
+  "inputs": [
+    {
+      "clip_id": "clip_e5d389ad",
+      "name": "Clip 1",
+      "generation_id": "gen_fea5743bf6",
+      "number": 1,
+      "path": "clips/clip_e5d389ad/generations/gen_fea5743bf6/run_20261206T155700Z_c568ab97/scene_001.mp4",
+      "sha256": "bde66c803f7bf20f244ee76e98ac6f7d7fbbbc6a4fba3700e8f04db8df543cca",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_91d1fe11",
+      "name": "Clip 2",
+      "generation_id": "gen_2b8d4d1a9f",
+      "number": 1,
+      "path": "clips/clip_91d1fe11/generations/gen_2b8d4d1a9f/run_20261206T155901Z_fa945988/scene_001.mp4",
+      "sha256": "735156f71a7e22448c2dc3eb4cedcfcb28faddbec97736c27e8e5d1ae4bb252b",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_df8f8450",
+      "name": "Clip 3",
+      "generation_id": "gen_4c1a2f5ebb",
+      "number": 1,
+      "path": "clips/clip_df8f8450/generations/gen_4c1a2f5ebb/run_20261206T153834Z_6007a6a8/scene_001.mp4",
+      "sha256": "2476d9ac02049acac0922aa2ba8a9dd588ca8cc65e062a3e21a3244b53289ac5",
+      "duration_seconds": 5,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_fdd0583a",
+      "name": "Clip 4",
+      "generation_id": "gen_523c963f99",
+      "number": 1,
+      "path": "clips/clip_fdd0583a/generations/gen_523c963f99/run_20261206T154131Z_2286e377/scene_001.mp4",
+      "sha256": "66fff6688fbb3836ffef3fcd85b4b897a8669de21e31a2e611ef33a92cb35642",
+      "duration_seconds": 5,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_a7c13bbc",
+      "name": "Clip 5",
+      "generation_id": "gen_a4c1d1d60b",
+      "number": 1,
+      "path": "clips/clip_a7c13bbc/generations/gen_a4c1d1d60b/run_20261206T154357Z_80ef929f/scene_001.mp4",
+      "sha256": "8dc7961a77d54d25b60ca7034cc9206d4122379593b86d2238b73e5d6d73d6aa",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_348e46a1",
+      "name": "Clip 6",
+      "generation_id": "gen_195aff48a6",
+      "number": 3,
+      "path": "clips/clip_348e46a1/generations/gen_195aff48a6/run_20261206T160507Z_5d70d622/scene_001.mp4",
+      "sha256": "d17da4a84a6f6d166369e38dbd6aa0d7b8af657c21d35586c11991573beba12a",
+      "duration_seconds": 5,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_d8b6a30d",
+      "name": "Clip 7",
+      "generation_id": "gen_1335621ab6",
+      "number": 2,
+      "path": "clips/clip_d8b6a30d/generations/gen_1335621ab6/run_20261206T161227Z_0685ffc3/scene_001.mp4",
+      "sha256": "5f71c1e776b3382a9741dc9507bb6a98cd79e7004fa77c4f16c0df15af2fb702",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_6484529b",
+      "name": "Clip 8",
+      "generation_id": "gen_e7359bd8de",
+      "number": 1,
+      "path": "clips/clip_6484529b/generations/gen_e7359bd8de/run_20261206T154953Z_04293674/scene_001.mp4",
+      "sha256": "9b234bfda62c6e191fec41a213ca203f6bd88d926e655c803fbe9a73777d3141",
+      "duration_seconds": 5,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_7c0ce9e8",
+      "name": "Clip 9",
+      "generation_id": "gen_a8f5147afb",
+      "number": 1,
+      "path": "clips/clip_7c0ce9e8/generations/gen_a8f5147afb/run_20261206T155237Z_5d563a76/scene_001.mp4",
+      "sha256": "ca4658d13641e7e9dd2ceb5ad16f0d4595cea9b6942fccc64032f9f489de9fad",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    },
+    {
+      "clip_id": "clip_13e08b07",
+      "name": "Clip 10",
+      "generation_id": "gen_3721590fd5",
+      "number": 1,
+      "path": "clips/clip_13e08b07/generations/gen_3721590fd5/run_20261206T155451Z_dd59a60e/scene_001.mp4",
+      "sha256": "f08a6ff64b73afdab8a67d8f0b6c92e18433f3fac73aa4c9037e4388c7d5e80b",
+      "duration_seconds": 6,
+      "backend": "runway",
+      "mock": false
+    }
+  ],
+  "mock_inputs": []
+}

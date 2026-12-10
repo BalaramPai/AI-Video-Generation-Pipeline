@@ -1,0 +1,763 @@
+{
+  "schema_version": 1,
+  "workflow_id": "workflow_bbd6e9bff63e491aa23b10d1aedd455a",
+  "run_id": "run_20261202T054805Z_bbd6e9bf",
+  "status": "COMPLETED",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\workflows\\workflow_bbd6e9bff63e491aa23b10d1aedd455a\\storyboard.json",
+  "storyboard_sha256": "7bb3819a697e65a3cdda639baec9764a6b75b90265d20c864ac839891a9a5a79",
+  "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05",
+  "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf",
+  "state_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\workflows\\workflow_bbd6e9bff63e491aa23b10d1aedd455a\\workflow.json",
+  "plan": {
+    "created_at": "2026-12-02T05:48:05.584783Z",
+    "storyboard_sha256": "7bb3819a697e65a3cdda639baec9764a6b75b90265d20c864ac839891a9a5a79",
+    "storyboard_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\workflows\\workflow_bbd6e9bff63e491aa23b10d1aedd455a\\storyboard.json",
+    "output_root": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf",
+    "video_provider": "runway",
+    "image_provider": "stable_diffusion",
+    "backend_catalog": [
+      {
+        "backend_id": "blender",
+        "backend_type": "video",
+        "features": [
+          "animation.keyframes",
+          "camera.animation",
+          "geometry.3d",
+          "geometry.deterministic",
+          "geometry.precise",
+          "render.alpha_video",
+          "render.animation",
+          "render.still",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4",
+          ".mkv",
+          ".mov"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "ffmpeg",
+        "backend_type": "video",
+        "features": [
+          "media.local_input",
+          "reference.first_frame",
+          "video.alpha_composite",
+          "video.image_to_video",
+          "video.local_fallback",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:blender",
+        "backend_type": "image",
+        "features": [
+          "geometry.3d",
+          "geometry.deterministic",
+          "image.render",
+          "render.still"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png",
+          ".jpg",
+          ".jpeg"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:grok",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "image:stable_diffusion",
+        "backend_type": "image",
+        "features": [
+          "image.generate",
+          "image.reference_conditioning",
+          "image.text_to_image"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [],
+        "supported_output_formats": [
+          ".png"
+        ],
+        "minimum_duration_seconds": null,
+        "maximum_duration_seconds": null,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "video.image_to_video",
+          "video.render"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16",
+          "1:1"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 15,
+        "maximum_reference_images": null,
+        "maximum_resolution": null
+      },
+      {
+        "backend_id": "veo",
+        "backend_type": "video",
+        "features": [
+          "camera.prompted_motion",
+          "reference.first_frame",
+          "reference.last_frame",
+          "reference.multiple_images",
+          "video.extension",
+          "video.image_to_video",
+          "video.render",
+          "video.text_to_video"
+        ],
+        "available": true,
+        "unavailable_reason": null,
+        "supported_aspect_ratios": [
+          "16:9",
+          "9:16"
+        ],
+        "supported_output_formats": [
+          ".mp4"
+        ],
+        "minimum_duration_seconds": 1,
+        "maximum_duration_seconds": 148,
+        "maximum_reference_images": 3,
+        "maximum_resolution": null
+      }
+    ],
+    "scenes": [
+      {
+        "scene_id": "scene_002",
+        "backend_id": "runway",
+        "backend_capabilities": [
+          "video.render"
+        ],
+        "required_capabilities": [
+          "video.render"
+        ],
+        "backend_reason": "Selected by explicit scene backend override.",
+        "backend_alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ],
+        "auxiliary_routes": {},
+        "unsupported_requirements": [],
+        "cost_estimate": {
+          "status": "not_available_preflight",
+          "estimated_amount": null,
+          "unit": null,
+          "source": "The provider capability catalog does not expose a pre-execution estimate."
+        },
+        "production_requirements": {
+          "image_generation": {
+            "required": false,
+            "provider": null,
+            "input_mode": "approved_scene_reference",
+            "cost_estimate": {
+              "status": "not_applicable",
+              "estimated_amount": null,
+              "unit": null
+            }
+          },
+          "video_generation": {
+            "required": true,
+            "backend": "runway",
+            "duration_seconds": 6,
+            "aspect_ratio": "16:9",
+            "required_capabilities": [
+              "video.render"
+            ]
+          },
+          "render": {
+            "resolution": [
+              1280,
+              720
+            ],
+            "frame_rate": 24,
+            "backend": "runway"
+          },
+          "hybrid_composition": {
+            "required": false,
+            "layers": [],
+            "final_scene_output": null
+          },
+          "continuity": {
+            "predecessor_scene_id": null,
+            "input": null,
+            "image_mode": null
+          },
+          "asset_dependencies": [
+            "COMP1",
+            "COMP2",
+            "TRANSFER_TEE_1"
+          ],
+          "resource_estimate": {
+            "status": "not_calculated",
+            "cpu_seconds": null,
+            "peak_memory_bytes": null
+          },
+          "cost_estimate": {
+            "status": "not_available_preflight",
+            "estimated_amount": null,
+            "unit": null,
+            "source": "The provider capability catalog does not expose a pre-execution estimate."
+          }
+        },
+        "reference_assets": [
+          {
+            "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\reference\\run_20261202T054803Z_5a03ebf2\\scene_001_reference.png",
+            "sha256": "05f84067a79eae16a1352e3555ad5c66e5426cf61c9d8fd27fc7afe7802f8813",
+            "version": 1,
+            "approval_status": "approved"
+          }
+        ],
+        "object_ids": [
+          "COMP1",
+          "COMP2",
+          "TRANSFER_TEE_1"
+        ],
+        "dependencies": [],
+        "expected_outputs": [
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf\\scene_001.mp4",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf\\scene_001_first_frame.png",
+          "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf\\visual_validation_report_vNNN.md"
+        ],
+        "validation_steps": [
+          "Verify media/hash/duration/dimensions/dependencies",
+          "Check deterministic metadata"
+        ],
+        "approval_requirements": [
+          "Execution plan approval"
+        ],
+        "estimated_steps": [
+          "Validate storyboard and compile scene specifications and prompts",
+          "Resolve approved scene/object context",
+          "Execute runway backend",
+          "Probe and normalize scene output",
+          "Run deterministic validation"
+        ],
+        "configuration": {},
+        "scene_specification": {
+          "schema_version": 1,
+          "scene_id": "scene_002",
+          "duration_seconds": 6.0,
+          "resolution": [
+            1280,
+            720
+          ],
+          "frame_rate": 24,
+          "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 2: Compartment 1 drains into compartment 2.",
+          "narrative_action": "Murky brown water pours steadily out of the side outlet of the first transfer tee into the second compartment for the whole shot, and the two levels move together at the same pace from start to finish, the level in the first compartment slowly falling while the level in the second compartment slowly rises, until at the very end the first compartment is empty, the second compartment is full and the stream stops",
+          "visual_constraints": [
+            "Keep the whole cutaway, every pipe and every label in frame and in place.",
+            "people, camera movement, extra pipes, rearranged labels, changed text"
+          ],
+          "shot_intent": "Show the wastewater moving from the first compartment into the second.",
+          "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+          "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+          "genre": "process_explainer",
+          "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+          "environment": {
+            "entity_id": "INTERCEPTOR",
+            "name": "Grease interceptor cutaway",
+            "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+            "visual_style": "Photorealistic 3D technical cutaway illustration",
+            "lighting": "Even, soft studio lighting on a white background"
+          },
+          "camera": {
+            "shot_type": "Wide, the whole cutaway in frame",
+            "angle": "Straight-on side elevation",
+            "movement": "Locked-off camera",
+            "lens": "50 mm",
+            "position": null,
+            "target": null,
+            "lens_mm": null
+          },
+          "lighting": {
+            "description": "Even, soft studio lighting on a white background"
+          },
+          "dependencies": [],
+          "entry_state": {
+            "summary": "The first compartment is full of murky brown wastewater and a thin stream has just started falling from the first transfer tee's side outlet into the empty second compartment; the third compartment is empty.",
+            "entity_states": {}
+          },
+          "exit_state": {
+            "summary": "The first compartment is empty and the second compartment is full of murky brown wastewater; the third compartment is still empty.",
+            "entity_states": {}
+          },
+          "entities": [
+            {
+              "entity_id": "INTERCEPTOR",
+              "name": "Grease interceptor cutaway",
+              "entity_type": "environment",
+              "visual_properties": {
+                "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+                "visual_style": "Photorealistic 3D technical cutaway illustration",
+                "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "COMP1",
+              "name": "First compartment",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Left compartment holding murky brown wastewater",
+                "continuity_anchor": "Murky brown wastewater on the left"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "TRANSFER_TEE_1",
+              "name": "First transfer tee",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Steel tee in the first partition wall, opening into the middle compartment",
+                "continuity_anchor": "Left steel tee with up and right arrows"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            },
+            {
+              "entity_id": "COMP2",
+              "name": "Second compartment",
+              "entity_type": "object",
+              "visual_properties": {
+                "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+                "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+              },
+              "initial_state": {},
+              "position": null,
+              "orientation": null,
+              "dimensions": null,
+              "shape": null,
+              "appearance": {},
+              "asset_uri": null,
+              "relationships": []
+            }
+          ],
+          "actions": [
+            {
+              "action_id": "scene_002.action-1",
+              "operation": "pour",
+              "sequence_order": 0,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "TRANSFER_TEE_1",
+              "source_entity_id": null,
+              "destination_entity_id": "COMP2",
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [
+                "transferred_to:COMP2"
+              ],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-2",
+              "operation": "transfer",
+              "sequence_order": 1,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "COMP2",
+              "source_entity_id": null,
+              "destination_entity_id": "COMP2",
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [
+                "transferred_to:COMP2"
+              ],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-3",
+              "operation": "move",
+              "sequence_order": 2,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "COMP1",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            },
+            {
+              "action_id": "scene_002.action-4",
+              "operation": "rise",
+              "sequence_order": 3,
+              "start_time_seconds": null,
+              "end_time_seconds": null,
+              "duration_seconds": null,
+              "target_entity_id": "COMP2",
+              "source_entity_id": null,
+              "destination_entity_id": null,
+              "parameters": {},
+              "easing": null,
+              "execution_mode": "sequential",
+              "parallel_group": null,
+              "dependencies": [],
+              "preconditions": [],
+              "postconditions": [],
+              "expected_result": {}
+            }
+          ],
+          "layers": [],
+          "issues": [
+            {
+              "severity": "warning",
+              "code": "action_source_ambiguous",
+              "message": "Could not reliably identify the source entity for operation 'pour'.",
+              "action_id": "scene_002.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'pour' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-1",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_source_ambiguous",
+              "message": "Could not reliably identify the source entity for operation 'transfer'.",
+              "action_id": "scene_002.action-2",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-2",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-3",
+              "entity_id": null
+            },
+            {
+              "severity": "warning",
+              "code": "action_timing_unspecified",
+              "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+              "action_id": "scene_002.action-4",
+              "entity_id": null
+            }
+          ],
+          "execution_status": "review_required"
+        },
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_source_ambiguous",
+            "message": "Could not reliably identify the source entity for operation 'pour'.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'pour' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-1",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_source_ambiguous",
+            "message": "Could not reliably identify the source entity for operation 'transfer'.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-2",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-3",
+            "entity_id": null,
+            "unsupported_requirements": []
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+            "scene_id": "scene_002",
+            "action_id": "scene_002.action-4",
+            "entity_id": null,
+            "unsupported_requirements": []
+          }
+        ]
+      }
+    ],
+    "preflight_issues": [
+      {
+        "severity": "warning",
+        "code": "action_source_ambiguous",
+        "message": "Could not reliably identify the source entity for operation 'pour'.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'pour' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-1",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_source_ambiguous",
+        "message": "Could not reliably identify the source entity for operation 'transfer'.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-2",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'move' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-3",
+        "entity_id": null,
+        "unsupported_requirements": []
+      },
+      {
+        "severity": "warning",
+        "code": "action_timing_unspecified",
+        "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+        "scene_id": "scene_002",
+        "action_id": "scene_002.action-4",
+        "entity_id": null,
+        "unsupported_requirements": []
+      }
+    ],
+    "approval_requirements": [
+      "Execution plan approval"
+    ],
+    "connectivity_checks": {
+      "provider_connectivity": "not_performed",
+      "paid_provider_requests": "not_performed",
+      "reason": "Ordinary workflow planning is offline and checks configuration only."
+    },
+    "can_execute": true
+  },
+  "plan_approval": {
+    "status": "approved",
+    "reviewer": "studio-user",
+    "reason": "Explicit Generate action in the studio UI.",
+    "decided_at": "2026-12-02T05:48:05.615384Z"
+  },
+  "final_approval": {
+    "status": "pending",
+    "reviewer": null,
+    "reason": null,
+    "decided_at": null
+  },
+  "scene_states": {
+    "scene_002": "COMPLETED"
+  },
+  "scene_history": {
+    "scene_002": [
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-12-02T05:48:08.503435Z",
+        "reason": "Existing pipeline started this scene.",
+        "attempt": 1
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-12-02T05:49:26.383487Z",
+        "reason": "Existing pipeline recorded the output as completed.",
+        "attempt": 1
+      }
+    ]
+  },
+  "history": [
+    {
+      "status": "CREATED",
+      "timestamp": "2026-12-02T05:48:05.584815Z",
+      "actor": "system",
+      "reason": "Workflow plan created."
+    },
+    {
+      "status": "PLANNING",
+      "timestamp": "2026-12-02T05:48:05.584839Z",
+      "actor": "system",
+      "reason": "Dry-run planning and configuration preflight started."
+    },
+    {
+      "status": "AWAITING_APPROVAL",
+      "timestamp": "2026-12-02T05:48:05.584844Z",
+      "actor": "system",
+      "reason": "Execution plan requires human approval."
+    },
+    {
+      "status": "READY",
+      "timestamp": "2026-12-02T05:48:05.615438Z",
+      "actor": "studio-user",
+      "reason": "Explicit Generate action in the studio UI."
+    },
+    {
+      "status": "EXECUTING",
+      "timestamp": "2026-12-02T05:48:05.629197Z",
+      "actor": "system",
+      "reason": "User explicitly started workflow execution."
+    },
+    {
+      "status": "VALIDATING",
+      "timestamp": "2026-12-02T05:49:26.417114Z",
+      "actor": "system",
+      "reason": "Scene outputs are entering validation."
+    },
+    {
+      "status": "COMPOSING",
+      "timestamp": "2026-12-02T05:49:26.689751Z",
+      "actor": "system",
+      "reason": "All required validations passed approval."
+    },
+    {
+      "status": "COMPLETED",
+      "timestamp": "2026-12-02T05:49:27.227263Z",
+      "actor": "system",
+      "reason": "Final composition completed."
+    }
+  ],
+  "policy": {
+    "require_plan_approval": true,
+    "require_approved_references": false,
+    "require_approved_annotations": false,
+    "require_validation_review_before_composition": true,
+    "require_final_approval": false,
+    "validation_mode": "deterministic",
+    "image_prompts_required": false,
+    "backend_overrides": {
+      "scene_002": "runway"
+    },
+    "reference_run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\reference\\run_20261202T054803Z_5a03ebf2"
+  },
+  "error": null,
+  "cancellation_requested": false,
+  "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_6660d893\\generations\\gen_8472bfda05\\run_20261202T054805Z_bbd6e9bf\\workflow_report_v001.md"
+}

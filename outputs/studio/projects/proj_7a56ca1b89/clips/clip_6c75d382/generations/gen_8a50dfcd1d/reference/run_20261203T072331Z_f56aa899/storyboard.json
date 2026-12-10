@@ -1,0 +1,127 @@
+{
+  "video_type": "multi_character_interaction",
+  "genre_config": {
+    "color_palette": [
+      "light blue",
+      "navy",
+      "fluorescent yellow-green",
+      "safety orange",
+      "safety yellow",
+      "grey epoxy floor",
+      "green trees"
+    ],
+    "scene_planning": {
+      "a2_s2": {
+        "video_prompt": "The locked-off camera remains perfectly still as Mohan turns to Rahul and gently raises an open palm, signalling him to stop while speaking calmly. Then Rahul stops walking and nods, holding the ringing phone. By the end of the shot, both stand still on the walkway; Mohan holds up an open palm towards Rahul, Rahul nods with the phone in his hand. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+        "last_frame_image": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_a4192581\\rv_37cc128c82\\image.png"
+      }
+    },
+    "project_id": "proj_7a56ca1b89"
+  },
+  "project": {
+    "title": "Cargill EHS visitor induction: animated scenarios",
+    "description": "The animated scenarios of the visitor safety induction, delivered as separate clips with one consistent cast: (1) security check-in at the gate, (2) phone use while walking, (3) leaning over a barricade, (4) reporting a spill, (5) emergency alarm.",
+    "duration_seconds": 5,
+    "aspect_ratio": "16:9",
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus"
+  },
+  "characters": [
+    {
+      "id": "RAHUL_SITE",
+      "name": "Rahul",
+      "appearance": {
+        "age": 35,
+        "hair": "short black hair with soft waves, mostly covered by the helmet",
+        "clothing": "the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag",
+        "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+        "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "white helmet, yellow-green vest, visitor lanyard",
+        "wardrobe_anchor": "white helmet, yellow-green hi-vis vest over a light-blue shirt"
+      },
+      "role": "Visitor inside the premises",
+      "reference_character_id": "RAHUL"
+    },
+    {
+      "id": "MOHAN_SITE",
+      "name": "Mohan",
+      "appearance": {
+        "age": 40,
+        "hair": "short neat black hair greying at the temples, mostly covered by the helmet",
+        "clothing": "the same navy-blue long-sleeve formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes, an employee ID card on a blue lanyard, black safety shoes",
+        "facial_features": "oval face with a defined jaw, neat black moustache, dark rectangular-frame glasses, calm confident expression",
+        "physical_description": "Indian man about 40 years old, fit and of average build, medium height, medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "glasses, moustache, yellow helmet, orange vest",
+        "wardrobe_anchor": "yellow helmet, orange hi-vis vest over a navy shirt"
+      },
+      "role": "Host inside the premises",
+      "reference_character_id": "MOHAN"
+    }
+  ],
+  "locations": [
+    {
+      "id": "WALKWAY",
+      "name": "Plant interior walkway",
+      "description": "Wide, clean factory hall with a grey epoxy floor and a pedestrian walkway marked by painted yellow lines, steel pallet racks and stainless-steel production equipment along the sides, high ceiling with bright LED lights",
+      "lighting": "Bright even industrial LED lighting",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Yellow-marked pedestrian walkway down the middle, racks on both sides"
+    }
+  ],
+  "props": [
+    {
+      "id": "PHONE",
+      "name": "Rahul's phone",
+      "description": "A black smartphone",
+      "continuity_anchor": "Black smartphone"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "a2_s2",
+      "previous_scene_id": null,
+      "duration_seconds": 5,
+      "location_id": "WALKWAY",
+      "character_ids": [
+        "RAHUL_SITE",
+        "MOHAN_SITE"
+      ],
+      "prop_ids": [
+        "PHONE"
+      ],
+      "action": "Mohan turns to Rahul and gently raises an open palm, signalling him to stop while speaking calmly; Rahul stops walking and nods, holding the ringing phone",
+      "dialogue": "Mohan: Rahul, please stop and then talk on the phone. Do not use your phone while walking.",
+      "visual_description": "Animated scenario 2, shot 2: Mohan signals Rahul to stop before using the phone.",
+      "camera": {
+        "shot_type": "Medium shot, both from the knees up",
+        "angle": "Eye level, side-on",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul is still walking and looking down at the phone in his hand; Mohan glances at him.",
+        "ending_state": "Both stand still on the walkway; Mohan holds up an open palm towards Rahul, Rahul nods with the phone in his hand.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "",
+      "shot_intent": "Show the host stopping the visitor from using the phone while walking.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

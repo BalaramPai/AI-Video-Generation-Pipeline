@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan; @machine_area is the setting. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Animated scenario 3, shot 1: Rahul is drawn to an interesting machine. Opening moment: Rahul and Mohan walk along the walkway with the barricaded machine on their right. Camera: Wide, both full figure with the machine and barricade, Eye level, three-quarter view. People in frame: Rahul, Mohan. Setting: Machine area with safety barricade. Production floor next to a large industrial machine with exposed rotating rollers and a moving conveyor belt, fenced off by a waist-high yellow-and-black striped steel safety barricade rail, grey epoxy floor. Bright even industrial LED lighting. Same characters, outfits and location in every shot of this scenario. Avoid: photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_b3b19ab2\\rv_9433fb2043\\image.png",
+        "tag": "machine_area",
+        "sha256": "94c9c3a21a35943c8e1174134c550a600008539e58bd221f29979fac2c4f7c74"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:01:24.151112+00:00",
+  "status": "completed",
+  "task_id": "dcf73f02-c6ca-4482-bce1-bdd566e49b33",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_eb13014d\\rv_e0e66b36c9\\image.png",
+  "completed_at_utc": "2026-12-03T07:01:57.507504+00:00"
+}

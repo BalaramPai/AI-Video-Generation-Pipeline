@@ -32,9 +32,9 @@ IMAGE_PROVIDER = os.getenv(
     "IMAGE_PROVIDER",
     "stable_diffusion",
 ).strip().lower()
-if IMAGE_PROVIDER not in {"grok", "stable_diffusion"}:
+if IMAGE_PROVIDER not in {"grok", "gen4_image", "stable_diffusion"}:
     raise ValueError(
-        "IMAGE_PROVIDER must be 'grok' or 'stable_diffusion'."
+        "IMAGE_PROVIDER must be 'grok', 'gen4_image' or 'stable_diffusion'."
     )
 
 VIDEO_PROVIDER = os.getenv("VIDEO_PROVIDER", "runway").strip().lower()

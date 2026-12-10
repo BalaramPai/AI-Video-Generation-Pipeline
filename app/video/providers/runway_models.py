@@ -202,7 +202,11 @@ _MODELS: tuple[RunwayVideoModel, ...] = (
         "kling3.0_pro", "Kling 3.0 Pro (1080p)", "Kling", "spec_verified",
         prompt_max=2500, prompt_min=2, duration_min=3, duration_max=15,
         ratios={"16:9": "1920:1080", "9:16": "1080:1920", "1:1": "1440:1440"},
-        accepts_last_frame=True, native_audio=True,
+        accepts_last_frame=True, native_audio=True, audio_switch=True,
+        cost_credits_per_second=12,
+        cost_note="Runway API pricing: 12 credits/s without audio (17 with audio). "
+        "Native 1080p: the same model family as the proven Kling 3.0 Standard, "
+        "for clips that must look sharp in a 1080p edit.",
     ),
     RunwayVideoModel(
         "klingO3_pro", "Kling O3 Pro (1080p)", "Kling", "spec_verified",

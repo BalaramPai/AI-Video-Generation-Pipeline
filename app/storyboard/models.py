@@ -106,6 +106,9 @@ class Character(BaseModel):
     name: str
     appearance: CharacterAppearance
     role: str = ""
+    # Another character this one is drawn from (the same person in a second
+    # outfit): its approved image is the reference for this character's sheet.
+    reference_character_id: str = ""
 
 
 class Location(BaseModel):

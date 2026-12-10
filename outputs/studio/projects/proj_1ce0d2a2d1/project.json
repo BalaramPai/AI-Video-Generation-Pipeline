@@ -1,0 +1,2043 @@
+{
+  "schema_version": 1,
+  "project_id": "proj_1ce0d2a2d1",
+  "name": "Grease interceptor (keyframes)",
+  "created_at": "2026-11-25T12:01:44+00:00",
+  "updated_at": "2026-11-25T12:07:01+00:00",
+  "revision": 44,
+  "storyboard": {
+    "source_filename": "grease_interceptor_keyframes.json",
+    "sha256": "3bda752783a06e88993653a4398e711afd9e13ea11f72ab63ae2a29c46f45688",
+    "size_bytes": 14665,
+    "uploaded_at": "2026-11-25T12:01:44+00:00",
+    "title": "How a Grease Interceptor Works (step by step)",
+    "description": "Six clips that fill the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean.",
+    "video_type": "process_explainer",
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image",
+    "declared_duration_seconds": 36,
+    "scene_count": 6,
+    "warnings": [
+      {
+        "code": "generic_genre",
+        "severity": "info",
+        "message": "video_type 'process_explainer' has no specialised prompt strategy; the generic strategy is used."
+      },
+      {
+        "code": "action_source_ambiguous",
+        "severity": "warning",
+        "scene_id": "scene_001",
+        "message": "scene_001: Could not reliably identify the source entity for operation 'pour'."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_001",
+        "message": "scene_001: Operation 'pour' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_001",
+        "message": "scene_001: Operation 'fill' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "continuity_text_differs",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: required start state differs textually from the previous scene's ending state (diagnostic only)."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'flow' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_source_ambiguous",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Could not reliably identify the source entity for operation 'transfer'."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'pour' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'fill' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "continuity_text_differs",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: required start state differs textually from the previous scene's ending state (diagnostic only)."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'settle' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'drain' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "continuity_text_differs",
+        "severity": "warning",
+        "scene_id": "scene_004",
+        "message": "scene_004: required start state differs textually from the previous scene's ending state (diagnostic only)."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_004",
+        "message": "scene_004: Operation 'rise' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "continuity_text_differs",
+        "severity": "warning",
+        "scene_id": "scene_005",
+        "message": "scene_005: required start state differs textually from the previous scene's ending state (diagnostic only)."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_005",
+        "message": "scene_005: Operation 'rotate' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "continuity_text_differs",
+        "severity": "info",
+        "scene_id": "scene_006",
+        "message": "scene_006: required start state differs textually from the previous scene's ending state (expected: this scene shows different subjects)."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Operation 'flow' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_source_ambiguous",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Could not reliably identify the source entity for operation 'transfer'."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Operation 'transfer' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Operation 'pour' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Operation 'fill' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_006",
+        "message": "scene_006: Operation 'flow' has no explicit timing; the compiler did not invent keyframe times."
+      }
+    ]
+  },
+  "storyboard_shell": {
+    "video_type": "process_explainer",
+    "genre_config": {
+      "color_palette": [
+        "concrete grey",
+        "brushed steel",
+        "murky brown wastewater",
+        "yellow FOG layer",
+        "dark-brown sludge",
+        "cleaner blue-green water",
+        "bright clear light-blue clean water",
+        "blue arrows"
+      ]
+    },
+    "project": {
+      "title": "How a Grease Interceptor Works (step by step)",
+      "description": "Six clips that fill the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean.",
+      "duration_seconds": 36,
+      "aspect_ratio": "16:9",
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+    },
+    "characters": [],
+    "locations": [
+      {
+        "id": "INTERCEPTOR",
+        "name": "Grease interceptor cutaway",
+        "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+        "lighting": "Even, soft studio lighting on a white background",
+        "visual_style": "Photorealistic 3D technical cutaway illustration",
+        "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+      }
+    ],
+    "props": [
+      {
+        "id": "INLET_TEE",
+        "name": "Inlet tee",
+        "description": "Steel tee pipe entering the left compartment",
+        "continuity_anchor": "Steel tee on the left wall with a blue inflow arrow"
+      },
+      {
+        "id": "COMP1",
+        "name": "First compartment",
+        "description": "Left compartment holding murky brown wastewater",
+        "continuity_anchor": "Murky brown wastewater on the left"
+      },
+      {
+        "id": "TRANSFER_TEE_1",
+        "name": "First transfer tee",
+        "description": "Steel tee in the first partition wall, opening into the middle compartment",
+        "continuity_anchor": "Left steel tee with up and right arrows"
+      },
+      {
+        "id": "COMP2",
+        "name": "Second compartment",
+        "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+        "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+      },
+      {
+        "id": "SKIMMER",
+        "name": "Skimmer belt",
+        "description": "Inclined conveyor belt above the middle compartment leading to the oil collection box",
+        "continuity_anchor": "Grey inclined belt above the FOG layer"
+      },
+      {
+        "id": "OIL_BOX",
+        "name": "Oil collection",
+        "description": "Box at the top right of the middle compartment receiving skimmed oil and grease",
+        "continuity_anchor": "Box at the upper end of the skimmer belt"
+      },
+      {
+        "id": "TRANSFER_TEE_2",
+        "name": "Second transfer tee",
+        "description": "Steel tee in the second partition wall, opening into the right compartment",
+        "continuity_anchor": "Right steel tee with up and right arrows"
+      },
+      {
+        "id": "COMP3",
+        "name": "Third compartment",
+        "description": "Right compartment holding clear light-blue clean water",
+        "continuity_anchor": "Bright clear blue water on the right"
+      },
+      {
+        "id": "OUTLET_TEE",
+        "name": "Outlet tee",
+        "description": "Steel tee leaving the right compartment through the wall",
+        "continuity_anchor": "Steel tee on the right wall with a blue outflow arrow"
+      },
+      {
+        "id": "SLUDGE_PUMP",
+        "name": "Sludge hopper and screw pump",
+        "description": "Hopper under the middle compartment draining to a blue screw pump",
+        "continuity_anchor": "Brown hopper with a blue screw pump below the tank"
+      }
+    ]
+  },
+  "clips": [
+    {
+      "clip_id": "clip_8cc5a69a",
+      "scene_id": "scene_001",
+      "name": "Clip 1",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_001"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_TEE",
+          "COMP1"
+        ],
+        "action": "Murky brown wastewater pours in through the inlet tee on the left, following the blue arrow, and the empty first compartment fills steadily from the bottom up until the water reaches the top",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 1: Dirty water comes in.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "All three compartments are empty; wastewater is about to enter through the inlet tee.",
+          "ending_state": "The first compartment is full of murky brown wastewater; the second and third compartments are still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the dirty water entering and filling the first compartment.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_TEE",
+          "COMP1"
+        ],
+        "action": "Murky brown wastewater pours in through the inlet tee on the left, following the blue arrow, and the empty first compartment fills steadily from the bottom up until the water reaches the top",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 1: Dirty water comes in.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "All three compartments are empty; wastewater is about to enter through the inlet tee.",
+          "ending_state": "The first compartment is full of murky brown wastewater; the second and third compartments are still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the dirty water entering and filling the first compartment.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_d2652ce8/rv_4441833da2/upload.png",
+        "sha256": "5b001ee44d75eaa91532276733f41d0f6d4eb0ef976b711dc9f423ec43262e25",
+        "filename": "Clip 1 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_955ad4b8/rv_825b54d0fd/upload.png",
+        "sha256": "bf151dafad91c13fb44bdb9362e5562e83c08479a28cd98d11283625f9492df5",
+        "filename": "Clip 1 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "flags": [],
+      "status": "generated",
+      "status_reason": "",
+      "generations": [
+        {
+          "generation_id": "gen_e9186a50bd",
+          "number": 1,
+          "request_id": "b3f8efd3c8ae2140",
+          "backend": "runway",
+          "backend_mode": "manual",
+          "provider_label": "Kling 3.0 Standard (720p) (Kling, via Runway API)",
+          "model": "kling3.0_standard",
+          "mock": false,
+          "status": "completed",
+          "prompt": "The locked-off camera remains perfectly still as murky brown wastewater pours in through the inlet tee on the left, following the blue arrow, and the empty first compartment fills steadily from the bottom up until the water reaches the top. By the end of the shot, the first compartment is full of murky brown wastewater; the second and third compartments are still empty. The other compartments stay exactly as they are. Continuous, seamless shot. Keep consistent: Steel tee on the left wall with a blue inflow arrow; Murky brown wastewater on the left. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+          "prompt_override": null,
+          "settings": {
+            "runway_model": "kling3.0_standard"
+          },
+          "clip_fingerprint": "a640f65864add416",
+          "created_at": "2026-11-25T12:02:49+00:00",
+          "started_at": "2026-11-25T12:02:49+00:00",
+          "finished_at": "2026-11-25T12:07:01+00:00",
+          "workflow_id": "workflow_73cab9e8af6c4fcdaab51b4f5d550979",
+          "run_directory": "clips/clip_8cc5a69a/generations/gen_e9186a50bd/run_20261125T120253Z_73cab9e8",
+          "output_path": "clips/clip_8cc5a69a/generations/gen_e9186a50bd/run_20261125T120253Z_73cab9e8/scene_001.mp4",
+          "output_sha256": "0826cd34862df943efa266ef68dd331041164852171ba7618cc29f783a1a6f20",
+          "thumbnail_path": "clips/clip_8cc5a69a/generations/gen_e9186a50bd/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": null,
+            "size_bytes": 637399
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "pending",
+          "approval_decided_at": null,
+          "approval_note": "",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "quality": {
+            "kind": "deterministic_frame_checks",
+            "mock_output": false,
+            "verdict": "check",
+            "summary": "0 problem(s), 1 warning(s) from frame analysis.",
+            "findings": [
+              {
+                "code": "nearly_static",
+                "severity": "warning",
+                "confidence": "high",
+                "message": "Almost nothing moves in this clip.",
+                "suggestion": "Describe the motion more concretely (what moves, which way, how fast).",
+                "at_seconds": null,
+                "refinement": "faster, more visible motion"
+              }
+            ],
+            "metrics": {
+              "duration_seconds": 6.0,
+              "resolution": [
+                1280,
+                720
+              ],
+              "frame_rate": 24.0,
+              "samples": 24,
+              "mean_motion": 0.56,
+              "max_motion": 0.92,
+              "mean_brightness": 199.4,
+              "first_frame_similarity": 0.998,
+              "end_frame_similarity": 0.998
+            },
+            "limits": "Frame statistics only: detects freezes, cuts, flicker, exposure and drift from the reference images; does not judge whether the content matches the story.",
+            "note": null
+          },
+          "cost": {
+            "estimated_credits": 54,
+            "final_credits": 54,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "end_frame_used": true,
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-25T12:02:53+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-25T12:02:56+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-25T12:06:59+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-25T12:06:59+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-25T12:06:59+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-25T12:07:01+00:00",
+              "event": "completed"
+            }
+          ]
+        }
+      ],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    },
+    {
+      "clip_id": "clip_d4f39ac9",
+      "scene_id": "scene_002",
+      "name": "Clip 2",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_002"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP1",
+          "TRANSFER_TEE_1",
+          "COMP2"
+        ],
+        "action": "Water flows up the first transfer tee and pours out of its side opening into the empty second compartment, which fills steadily from the bottom up with the same murky brown wastewater",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 2: Tank 2 fills with dirty water.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The first compartment is full of murky brown wastewater; the second and third compartments are empty.",
+          "ending_state": "The first and second compartments are full of murky brown wastewater; the third compartment is still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the dirty water transferring into the second compartment.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP1",
+          "TRANSFER_TEE_1",
+          "COMP2"
+        ],
+        "action": "Water flows up the first transfer tee and pours out of its side opening into the empty second compartment, which fills steadily from the bottom up with the same murky brown wastewater",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 2: Tank 2 fills with dirty water.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The first compartment is full of murky brown wastewater; the second and third compartments are empty.",
+          "ending_state": "The first and second compartments are full of murky brown wastewater; the third compartment is still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the dirty water transferring into the second compartment.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_bd44d9e3/rv_219abc2b69/upload.png",
+        "sha256": "bf151dafad91c13fb44bdb9362e5562e83c08479a28cd98d11283625f9492df5",
+        "filename": "Clip 2 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_0267fb0b/rv_f621ce33e5/upload.png",
+        "sha256": "6c6b1b0f94caba2f0510eeb62fb63a3179fd8c823d2fcd3b44749c30b3d4c385",
+        "filename": "Clip 2 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    },
+    {
+      "clip_id": "clip_821d45cd",
+      "scene_id": "scene_003",
+      "name": "Clip 3",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_003"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2",
+          "SLUDGE_PUMP"
+        ],
+        "action": "In the second compartment, brown solid particles sink slowly through the murky water and settle on the sloped floor, building up a dark-brown sludge layer that drains into the hopper below",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 3: Sedimentation.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment is full of murky brown wastewater with no sludge layer yet.",
+          "ending_state": "A thick dark-brown sludge layer fills the bottom of the second compartment and the hopper below holds brown sludge. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show heavier solids settling to the bottom.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2",
+          "SLUDGE_PUMP"
+        ],
+        "action": "In the second compartment, brown solid particles sink slowly through the murky water and settle on the sloped floor, building up a dark-brown sludge layer that drains into the hopper below",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 3: Sedimentation.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment is full of murky brown wastewater with no sludge layer yet.",
+          "ending_state": "A thick dark-brown sludge layer fills the bottom of the second compartment and the hopper below holds brown sludge. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show heavier solids settling to the bottom.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_ae9f4855/rv_9d401ae224/upload.png",
+        "sha256": "6c6b1b0f94caba2f0510eeb62fb63a3179fd8c823d2fcd3b44749c30b3d4c385",
+        "filename": "Clip 3 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_1bc5ac5e/rv_0f206e828b/upload.png",
+        "sha256": "f73afc332f9c0ab3574297ddd4622528320a108602fa0587c8d6b43a76aa858b",
+        "filename": "Clip 3 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:46+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    },
+    {
+      "clip_id": "clip_d77c2973",
+      "scene_id": "scene_004",
+      "name": "Clip 4",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_004"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_004",
+        "previous_scene_id": "scene_003",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2"
+        ],
+        "action": "Small yellow oil and grease droplets rise slowly through the second compartment and gather at the surface into a thick yellow FOG layer while the brown water below stays murky",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: Oil and grease rise.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_003",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment has murky water above a brown sludge layer, with no oil layer yet.",
+          "ending_state": "A thick yellow FOG layer floats at the top of the second compartment, above murky water and the brown sludge layer. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the lighter oil and grease rising to the surface.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_004",
+        "previous_scene_id": "scene_003",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2"
+        ],
+        "action": "Small yellow oil and grease droplets rise slowly through the second compartment and gather at the surface into a thick yellow FOG layer while the brown water below stays murky",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: Oil and grease rise.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_003",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment has murky water above a brown sludge layer, with no oil layer yet.",
+          "ending_state": "A thick yellow FOG layer floats at the top of the second compartment, above murky water and the brown sludge layer. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the lighter oil and grease rising to the surface.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_4408db16/rv_42e29be6c8/upload.png",
+        "sha256": "f73afc332f9c0ab3574297ddd4622528320a108602fa0587c8d6b43a76aa858b",
+        "filename": "Clip 4 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_452524ca/rv_532fe9c5a9/upload.png",
+        "sha256": "02b8af2463e8c10181e638e06ba15f927ad67b05ebde0de56ef271d1ecb71963",
+        "filename": "Clip 4 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    },
+    {
+      "clip_id": "clip_f32d5ff4",
+      "scene_id": "scene_005",
+      "name": "Clip 5",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_005"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_005",
+        "previous_scene_id": "scene_004",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2",
+          "SKIMMER",
+          "OIL_BOX"
+        ],
+        "action": "The skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky water in the middle of the compartment gradually clears to a cleaner blue-green",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: Tank 2 water clears.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_004",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment has a yellow FOG layer over slightly murky water and sludge.",
+          "ending_state": "The second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the separated water becoming clearer.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_005",
+        "previous_scene_id": "scene_004",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "COMP2",
+          "SKIMMER",
+          "OIL_BOX"
+        ],
+        "action": "The skimmer belt above the second compartment turns steadily across the yellow FOG layer while the murky water in the middle of the compartment gradually clears to a cleaner blue-green",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 5: Tank 2 water clears.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_004",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The second compartment has a yellow FOG layer over slightly murky water and sludge.",
+          "ending_state": "The second compartment shows a yellow FOG layer on top, cleaner blue-green water in the middle and brown sludge at the bottom; the third compartment is still empty. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the separated water becoming clearer.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_c745f8bb/rv_2107e46ae5/upload.png",
+        "sha256": "02b8af2463e8c10181e638e06ba15f927ad67b05ebde0de56ef271d1ecb71963",
+        "filename": "Clip 5 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_dd107813/rv_0e561fdce0/upload.png",
+        "sha256": "2f426ceaa5e1dd38ca77dbbd0c44a0054a7df3077207451d23785509a2fafbbe",
+        "filename": "Clip 5 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    },
+    {
+      "clip_id": "clip_de0aaf50",
+      "scene_id": "scene_006",
+      "name": "Clip 6",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_006"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_006",
+        "previous_scene_id": "scene_005",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "TRANSFER_TEE_2",
+          "COMP3",
+          "OUTLET_TEE"
+        ],
+        "action": "The cleared water flows up the second transfer tee and pours into the empty third compartment, which fills from the bottom up with clean bright light-blue water that then flows out through the outlet tee on the right",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 6: Clean water fills tank 3 and flows out.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_005",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The third compartment is empty.",
+          "ending_state": "The third compartment is full of clean bright light-blue water flowing out through the outlet tee. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the clarified water filling the last compartment and being discharged.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_006",
+        "previous_scene_id": "scene_005",
+        "duration_seconds": 6,
+        "location_id": "INTERCEPTOR",
+        "character_ids": [],
+        "prop_ids": [
+          "TRANSFER_TEE_2",
+          "COMP3",
+          "OUTLET_TEE"
+        ],
+        "action": "The cleared water flows up the second transfer tee and pours into the empty third compartment, which fills from the bottom up with clean bright light-blue water that then flows out through the outlet tee on the right",
+        "dialogue": null,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 6: Clean water fills tank 3 and flows out.",
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_005",
+          "character_state": "No characters are present.",
+          "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+          "required_start_state": "The third compartment is empty.",
+          "ending_state": "The third compartment is full of clean bright light-blue water flowing out through the outlet tee. The other compartments stay exactly as they are.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "shot_intent": "Show the clarified water filling the last compartment and being discharged.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "manual",
+        "backend_id": "runway",
+        "model_id": "kling3.0_standard"
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_9a727368/rv_eb48adf666/upload.png",
+        "sha256": "2f426ceaa5e1dd38ca77dbbd0c44a0054a7df3077207451d23785509a2fafbbe",
+        "filename": "Clip 6 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "end_frame_image": {
+        "path": "references/ref_629036c0/rv_76b9f01d11/upload.png",
+        "sha256": "c1a4c4f229a29efd975564e345c7ed615c0381438993a12fe153606dca962ee8",
+        "filename": "Clip 6 — end state v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-25T12:01:47+00:00"
+      },
+      "flags": [],
+      "status": "pending",
+      "status_reason": "",
+      "generations": [],
+      "approved_generation_id": null,
+      "content_revision": 4,
+      "updated_at": "2026-11-25T12:01:48+00:00"
+    }
+  ],
+  "archived_clips": [],
+  "compilations": [],
+  "reference_slots": [
+    {
+      "slot_id": "ref_d2652ce8",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_8cc5a69a",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_4441833da2",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_d2652ce8/rv_4441833da2/upload.png",
+          "sha256": "5b001ee44d75eaa91532276733f41d0f6d4eb0ef976b711dc9f423ec43262e25",
+          "width": 1280,
+          "height": 720,
+          "filename": "k0_empty.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "64a72a3155dd3c4f"
+        }
+      ],
+      "approved_version_id": "rv_4441833da2",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_955ad4b8",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_8cc5a69a",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_825b54d0fd",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_955ad4b8/rv_825b54d0fd/upload.png",
+          "sha256": "bf151dafad91c13fb44bdb9362e5562e83c08479a28cd98d11283625f9492df5",
+          "width": 1280,
+          "height": 720,
+          "filename": "k1_tank1_dirty.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "64a72a3155dd3c4f"
+        }
+      ],
+      "approved_version_id": "rv_825b54d0fd",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_bd44d9e3",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_d4f39ac9",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_219abc2b69",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_bd44d9e3/rv_219abc2b69/upload.png",
+          "sha256": "bf151dafad91c13fb44bdb9362e5562e83c08479a28cd98d11283625f9492df5",
+          "width": 1280,
+          "height": 720,
+          "filename": "k1_tank1_dirty.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "c44fc5fca64762fb"
+        }
+      ],
+      "approved_version_id": "rv_219abc2b69",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_0267fb0b",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_d4f39ac9",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_f621ce33e5",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_0267fb0b/rv_f621ce33e5/upload.png",
+          "sha256": "6c6b1b0f94caba2f0510eeb62fb63a3179fd8c823d2fcd3b44749c30b3d4c385",
+          "width": 1280,
+          "height": 720,
+          "filename": "k2_tank2_dirty.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "c44fc5fca64762fb"
+        }
+      ],
+      "approved_version_id": "rv_f621ce33e5",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_ae9f4855",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_821d45cd",
+      "scene_id": "scene_003",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 3 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_9d401ae224",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_ae9f4855/rv_9d401ae224/upload.png",
+          "sha256": "6c6b1b0f94caba2f0510eeb62fb63a3179fd8c823d2fcd3b44749c30b3d4c385",
+          "width": 1280,
+          "height": 720,
+          "filename": "k2_tank2_dirty.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "5f5821cb9aa57ef4"
+        }
+      ],
+      "approved_version_id": "rv_9d401ae224",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_1bc5ac5e",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_821d45cd",
+      "scene_id": "scene_003",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 3 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_0f206e828b",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:46+00:00",
+          "started_at": "2026-11-25T12:01:46+00:00",
+          "finished_at": "2026-11-25T12:01:46+00:00",
+          "path": "references/ref_1bc5ac5e/rv_0f206e828b/upload.png",
+          "sha256": "f73afc332f9c0ab3574297ddd4622528320a108602fa0587c8d6b43a76aa858b",
+          "width": 1280,
+          "height": 720,
+          "filename": "k3_tank2_settled.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "5f5821cb9aa57ef4"
+        }
+      ],
+      "approved_version_id": "rv_0f206e828b",
+      "approved_at": "2026-11-25T12:01:46+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_4408db16",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_d77c2973",
+      "scene_id": "scene_004",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 4 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_42e29be6c8",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_4408db16/rv_42e29be6c8/upload.png",
+          "sha256": "f73afc332f9c0ab3574297ddd4622528320a108602fa0587c8d6b43a76aa858b",
+          "width": 1280,
+          "height": 720,
+          "filename": "k3_tank2_settled.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "43e2ccbe3771cf16"
+        }
+      ],
+      "approved_version_id": "rv_42e29be6c8",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_452524ca",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_d77c2973",
+      "scene_id": "scene_004",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 4 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_532fe9c5a9",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_452524ca/rv_532fe9c5a9/upload.png",
+          "sha256": "02b8af2463e8c10181e638e06ba15f927ad67b05ebde0de56ef271d1ecb71963",
+          "width": 1280,
+          "height": 720,
+          "filename": "k4_tank2_oil_rises.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "43e2ccbe3771cf16"
+        }
+      ],
+      "approved_version_id": "rv_532fe9c5a9",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_c745f8bb",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_f32d5ff4",
+      "scene_id": "scene_005",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 5 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_2107e46ae5",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_c745f8bb/rv_2107e46ae5/upload.png",
+          "sha256": "02b8af2463e8c10181e638e06ba15f927ad67b05ebde0de56ef271d1ecb71963",
+          "width": 1280,
+          "height": 720,
+          "filename": "k4_tank2_oil_rises.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "eac4b0f0ddb380a2"
+        }
+      ],
+      "approved_version_id": "rv_2107e46ae5",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_dd107813",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_f32d5ff4",
+      "scene_id": "scene_005",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 5 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_0e561fdce0",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_dd107813/rv_0e561fdce0/upload.png",
+          "sha256": "2f426ceaa5e1dd38ca77dbbd0c44a0054a7df3077207451d23785509a2fafbbe",
+          "width": 1280,
+          "height": 720,
+          "filename": "k5_tank2_clearer.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "eac4b0f0ddb380a2"
+        }
+      ],
+      "approved_version_id": "rv_0e561fdce0",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_9a727368",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_de0aaf50",
+      "scene_id": "scene_006",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 6 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_eb48adf666",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_9a727368/rv_eb48adf666/upload.png",
+          "sha256": "2f426ceaa5e1dd38ca77dbbd0c44a0054a7df3077207451d23785509a2fafbbe",
+          "width": 1280,
+          "height": 720,
+          "filename": "k5_tank2_clearer.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "6f7d8a9500914d36"
+        }
+      ],
+      "approved_version_id": "rv_eb48adf666",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_629036c0",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_de0aaf50",
+      "scene_id": "scene_006",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 6 — end state",
+      "purpose": "The scene changes substantially between its start and end state. Once approved, this key frame is sent as the last frame to models that accept one (Kling, Seedance, WAN, MiniMax), so the clip is steered to land on it; for other models (Gen-4.5, Grok) it is a review aid.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_76b9f01d11",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-25T12:01:47+00:00",
+          "started_at": "2026-11-25T12:01:47+00:00",
+          "finished_at": "2026-11-25T12:01:47+00:00",
+          "path": "references/ref_629036c0/rv_76b9f01d11/upload.png",
+          "sha256": "c1a4c4f229a29efd975564e345c7ed615c0381438993a12fe153606dca962ee8",
+          "width": 1280,
+          "height": 720,
+          "filename": "k6_tank3_clear.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "6f7d8a9500914d36"
+        }
+      ],
+      "approved_version_id": "rv_76b9f01d11",
+      "approved_at": "2026-11-25T12:01:47+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_f05c7138",
+      "kind": "subject",
+      "role": "subject",
+      "clip_id": null,
+      "scene_id": null,
+      "subject_type": "location",
+      "subject_id": "INTERCEPTOR",
+      "label": "Location: Grease interceptor cutaway",
+      "purpose": "Appears in 6 clips (Clip 1, Clip 2, Clip 3, Clip 4, Clip 5, Clip 6). An approved image is a shared visual anchor for reviewing consistency across those clips.",
+      "required": false,
+      "related_clip_ids": [
+        "clip_8cc5a69a",
+        "clip_d4f39ac9",
+        "clip_821d45cd",
+        "clip_d77c2973",
+        "clip_f32d5ff4",
+        "clip_de0aaf50"
+      ],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [],
+      "approved_version_id": null,
+      "approved_at": null,
+      "skipped": true,
+      "skip_reason": "Skipped by the user.",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_74c8937e",
+      "kind": "subject",
+      "role": "subject",
+      "clip_id": null,
+      "scene_id": null,
+      "subject_type": "prop",
+      "subject_id": "COMP1",
+      "label": "Prop: First compartment",
+      "purpose": "Appears in 2 clips (Clip 1, Clip 2). An approved image is a shared visual anchor for reviewing consistency across those clips.",
+      "required": false,
+      "related_clip_ids": [
+        "clip_8cc5a69a",
+        "clip_d4f39ac9"
+      ],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [],
+      "approved_version_id": null,
+      "approved_at": null,
+      "skipped": true,
+      "skip_reason": "Skipped by the user.",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    },
+    {
+      "slot_id": "ref_8db7d005",
+      "kind": "subject",
+      "role": "subject",
+      "clip_id": null,
+      "scene_id": null,
+      "subject_type": "prop",
+      "subject_id": "COMP2",
+      "label": "Prop: Second compartment",
+      "purpose": "Appears in 4 clips (Clip 2, Clip 3, Clip 4, Clip 5). An approved image is a shared visual anchor for reviewing consistency across those clips.",
+      "required": false,
+      "related_clip_ids": [
+        "clip_d4f39ac9",
+        "clip_821d45cd",
+        "clip_d77c2973",
+        "clip_f32d5ff4"
+      ],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [],
+      "approved_version_id": null,
+      "approved_at": null,
+      "skipped": true,
+      "skip_reason": "Skipped by the user.",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-25T12:01:44+00:00"
+    }
+  ],
+  "audio": {
+    "music": null,
+    "voiceover": null,
+    "settings": {}
+  },
+  "history": [
+    {
+      "at": "2026-11-25T12:01:44+00:00",
+      "event": "project_created",
+      "detail": "Grease interceptor (keyframes)"
+    },
+    {
+      "at": "2026-11-25T12:01:44+00:00",
+      "event": "storyboard_uploaded",
+      "detail": "grease_interceptor_keyframes.json: 6 scenes"
+    },
+    {
+      "at": "2026-11-25T12:01:44+00:00",
+      "event": "references_planned",
+      "detail": "{\"added\": 15, \"archived\": 0, \"restored\": 0}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_d2652ce8\", \"version_id\": \"rv_4441833da2\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_d2652ce8\", \"version_id\": \"rv_4441833da2\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_8cc5a69a\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_955ad4b8\", \"version_id\": \"rv_825b54d0fd\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_955ad4b8\", \"version_id\": \"rv_825b54d0fd\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_8cc5a69a\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_bd44d9e3\", \"version_id\": \"rv_219abc2b69\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_bd44d9e3\", \"version_id\": \"rv_219abc2b69\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_d4f39ac9\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_0267fb0b\", \"version_id\": \"rv_f621ce33e5\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_0267fb0b\", \"version_id\": \"rv_f621ce33e5\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_d4f39ac9\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_ae9f4855\", \"version_id\": \"rv_9d401ae224\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_ae9f4855\", \"version_id\": \"rv_9d401ae224\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_821d45cd\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_1bc5ac5e\", \"version_id\": \"rv_0f206e828b\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:46+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_1bc5ac5e\", \"version_id\": \"rv_0f206e828b\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_821d45cd\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_4408db16\", \"version_id\": \"rv_42e29be6c8\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_4408db16\", \"version_id\": \"rv_42e29be6c8\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_d77c2973\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_452524ca\", \"version_id\": \"rv_532fe9c5a9\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_452524ca\", \"version_id\": \"rv_532fe9c5a9\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_d77c2973\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_c745f8bb\", \"version_id\": \"rv_2107e46ae5\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_c745f8bb\", \"version_id\": \"rv_2107e46ae5\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_f32d5ff4\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_dd107813\", \"version_id\": \"rv_0e561fdce0\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_dd107813\", \"version_id\": \"rv_0e561fdce0\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_f32d5ff4\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_9a727368\", \"version_id\": \"rv_eb48adf666\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_9a727368\", \"version_id\": \"rv_eb48adf666\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_de0aaf50\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_629036c0\", \"version_id\": \"rv_76b9f01d11\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_629036c0\", \"version_id\": \"rv_76b9f01d11\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"end_frame_for_clip\": \"clip_de0aaf50\"}"
+    },
+    {
+      "at": "2026-11-25T12:01:47+00:00",
+      "event": "reference_skipped",
+      "detail": "{\"slot_id\": \"ref_f05c7138\", \"skipped\": true}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "reference_skipped",
+      "detail": "{\"slot_id\": \"ref_74c8937e\", \"skipped\": true}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "reference_skipped",
+      "detail": "{\"slot_id\": \"ref_8db7d005\", \"skipped\": true}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:01:48+00:00",
+      "event": "backend_selected",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-25T12:02:49+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 1 v1 via Kling 3.0 Standard (720p) (Kling, via Runway API)"
+    },
+    {
+      "at": "2026-11-25T12:07:01+00:00",
+      "event": "generation_completed",
+      "detail": "gen_e9186a50bd"
+    }
+  ]
+}

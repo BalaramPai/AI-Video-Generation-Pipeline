@@ -1,0 +1,528 @@
+{
+  "video_type": "machine_animation",
+  "genre_config": {
+    "scene_planning": {
+      "scene_001": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_002": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_003": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_004": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_005": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_006": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_007": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_008": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      },
+      "scene_009": {
+        "backend_configuration": {
+          "blender": {
+            "builder": "wastewater_separator"
+          }
+        }
+      }
+    },
+    "color_palette": [
+      "murky dark olive-brown influent with visible suspended grit",
+      "amber-yellow floating oil and grease",
+      "dark-brown settled sediment",
+      "medium-teal separated water",
+      "light-blue clarified effluent"
+    ]
+  },
+  "project": {
+    "title": "Three-Compartment Wastewater Separator",
+    "description": "Engineering cutaway of a three-compartment wastewater separator. Chamber one fills first; chamber two develops a visible top-to-bottom FOG, water and settled-solids separation; the belt removes only surface FOG into a fixed collector; separated middle-layer water then transfers to chamber three and exits. Sludge remains in chamber two. Clarified effluent is not potable.",
+    "duration_seconds": 35,
+    "aspect_ratio": "16:9",
+    "visual_style": "Realistic 3D engineering cutaway; fixed wide front view; translucent tank walls; preserve the exact reference geometry and belt-skimmer arrangement; no text."
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "separator_facility",
+      "name": "Three-compartment separator",
+      "description": "Three-chamber tank cutaway.",
+      "lighting": "Even industrial lighting; clear interior visibility.",
+      "visual_style": "Physically plausible engineering 3D.",
+      "continuity_anchor": "Left-to-right: inlet, chamber 1, tee 1, chamber 2 with belt/receiver, tee 2, chamber 3, outlet; lower sludge, geometry and camera fixed."
+    }
+  ],
+  "props": [
+    {
+      "id": "separator_tank",
+      "name": "Separator tank",
+      "description": "Horizontal cutaway tank; three chambers; two fixed partitions.",
+      "continuity_anchor": "Geometry remains fixed."
+    },
+    {
+      "id": "inlet_tee",
+      "name": "Inlet tee",
+      "description": "Fixed left inlet with downward discharge into chamber one.",
+      "continuity_anchor": "Fixed at left."
+    },
+    {
+      "id": "first_transfer_tee",
+      "name": "First transfer tee",
+      "description": "Submerged tee through partition one, chamber one to two.",
+      "continuity_anchor": "Fixed at first partition."
+    },
+    {
+      "id": "skimmer_belt",
+      "name": "Mechanical belt skimmer",
+      "description": "Continuous belt loop over two rollers at chamber two surface.",
+      "continuity_anchor": "Rollers fixed; belt alone moves."
+    },
+    {
+      "id": "oil_collection_section",
+      "name": "Oil collection section",
+      "description": "Fixed receiver beside the chamber two belt.",
+      "continuity_anchor": "Fixed receiver collects FOG."
+    },
+    {
+      "id": "second_transfer_tee",
+      "name": "Second transfer tee",
+      "description": "Submerged tee transfers middle water from chamber two to three.",
+      "continuity_anchor": "Fixed at partition two; transfers middle water only."
+    },
+    {
+      "id": "outlet_tee",
+      "name": "Outlet tee",
+      "description": "Fixed outlet tee at far right of chamber three.",
+      "continuity_anchor": "Fixed at right."
+    },
+    {
+      "id": "sludge_drain_screw_pump",
+      "name": "Sludge drain assembly",
+      "description": "Lower sludge hopper and screw pump below the tank.",
+      "continuity_anchor": "Fixed and inactive throughout."
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "separator_tank",
+        "sludge_drain_screw_pump"
+      ],
+      "action": "Establish the empty three-chamber separator.",
+      "dialogue": null,
+      "visual_description": "Show the empty tank, fixed tees, belt, receiver, lower sludge, inlet and outlet.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "All chambers empty and dry; separator stopped; outlet dry.",
+        "ending_state": "All chambers stay empty and dry; outlet dry; separator stopped.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep all chambers and floors dry; all equipment fixed.",
+      "shot_intent": "Establish exact machine geometry and skimmer location.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No water, wastewater, oil, FOG, grease, sludge, sediment, solids, grit, foam, wetness, splashes or residue; no extra chambers/equipment, labels or camera movement; outlet dry.",
+      "initial_image_prompt_instructions": "For this pre-startup reference, all three compartments are completely empty and dry; clean bare tank floors clearly visible and both partitions unobstructed. Preserve the successful horizontal rectangular cutaway and fixed front camera. Keep inlet, outlet, both transfer tees, belt and rollers, stationary collector, lower hopper and screw conveyor in correct fixed positions, dry and stationary. The palette applies only to later scenes. Exclude water, wastewater, oil, FOG, grease, sludge, sediment, suspended solids, grit, foam, splashes, wetness, liquid residue, or any liquid anywhere inside the tank.",
+      "initial_image_negative_prompt": "No water, wastewater, oil, FOG, grease, sludge, sediment, suspended solids, grit, foam, wetness, splashes or liquid residue.",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_002",
+      "previous_scene_id": "scene_001",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "inlet_tee"
+      ],
+      "action": "Dirty wastewater begins entering downward through the left inlet into chamber one.",
+      "dialogue": null,
+      "visual_description": "Murky olive-brown wastewater with grit enters chamber one.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_001",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "All chambers stay empty and dry; outlet dry; separator stopped.",
+        "ending_state": "Dirty influent enters chamber one; chambers two and three stay empty and dry; outlet dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Dirty water enters only through the left inlet into chamber one.",
+      "shot_intent": "Make the incoming wastewater unmistakably contaminated.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No clean blue influent; chambers two and three remain empty; outlet remains dry.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_003",
+      "previous_scene_id": "scene_002",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "separator_tank"
+      ],
+      "action": "Chamber one fills toward tee one.",
+      "dialogue": null,
+      "visual_description": "Murky wastewater rises in chamber one toward tee one.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_002",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Dirty influent enters chamber one; chambers two and three stay empty and dry; outlet dry.",
+        "ending_state": "Chamber one reaches tee one; chambers two and three stay dry; outlet dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Only chamber one fills to tee one; chambers two, three and outlet stay dry.",
+      "shot_intent": "Show staged filling of the first chamber before any transfer.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No liquid in chambers two or three, belt, skimmer, receiver, upper channels or outlet; no flow through tee two; no FOG separation or sludge settling; no text, labels, arrows, captions or annotations.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_004",
+      "previous_scene_id": "scene_003",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "first_transfer_tee"
+      ],
+      "action": "Dirty wastewater transfers through submerged tee one into chamber two.",
+      "dialogue": null,
+      "visual_description": "Murky wastewater passes only through submerged tee one into chamber two; chamber three and outlet remain dry.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_003",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Chamber one reaches tee one; chambers two and three stay dry; outlet dry.",
+        "ending_state": "Dirty wastewater enters chamber two through tee one; chamber three and outlet remain dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Flow only through tee one, not the wall; keep tee two, chamber three and outlet dry.",
+      "shot_intent": "Make the first transfer path unmistakable.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No reverse flow or wall penetration; no flow through tee two or outlet; chamber three stays dry.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_005",
+      "previous_scene_id": "scene_004",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "separator_tank"
+      ],
+      "action": "Chamber two fills progressively while chamber three remains dry.",
+      "dialogue": null,
+      "visual_description": "Murky wastewater with suspended grit and dispersed oil droplets rises in chamber two; chamber three and outlet stay dry.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_004",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Dirty wastewater enters chamber two through tee one; chamber three and outlet remain dry.",
+        "ending_state": "Chamber two contains mixed dirty wastewater; chamber three and outlet remain dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Only chamber two fills; do not send water through tee two or into the outlet.",
+      "shot_intent": "Establish the contaminated mixture in the separation chamber.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No liquid in chamber three or outlet; no flow through tee two; no separation yet.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_006",
+      "previous_scene_id": "scene_005",
+      "duration_seconds": 5,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "separator_tank"
+      ],
+      "action": "Gravity separates chamber two: heavy solids settle as lighter FOG rises.",
+      "dialogue": null,
+      "visual_description": "Dark particles sink into bottom sludge; amber FOG droplets rise above middle water.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_005",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Chamber two contains mixed dirty wastewater; chamber three and outlet remain dry.",
+        "ending_state": "Surface FOG is above middle water and settled sludge in chamber two; chamber three and outlet remain dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Show solids sinking and oil rising; leave chamber three and outlet dry.",
+      "shot_intent": "Show gradual gravity separation into surface FOG, middle water and bottom sludge.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No floating solids, sinking oil, disappearing material, sudden sludge or material in chamber three or outlet.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_007",
+      "previous_scene_id": "scene_006",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "skimmer_belt",
+        "oil_collection_section"
+      ],
+      "action": "Belt lifts surface FOG around fixed rollers into the receiver.",
+      "dialogue": null,
+      "visual_description": "Belt contacts amber FOG; water and sludge stay in chamber two.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_006",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Surface FOG is above middle water and settled sludge in chamber two; chamber three and outlet remain dry.",
+        "ending_state": "FOG is in the fixed receiver; middle water and sludge remain in chamber two; chamber three and outlet remain dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Only belt/FOG move; preserve layers and receiver; chamber three/outlet stay dry.",
+      "shot_intent": "Make belt-to-FOG contact and collection in the fixed receiver unmistakable.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No water or sludge on belt; receiver, rollers and tank stay fixed; no liquid in chamber three or outlet.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_008",
+      "previous_scene_id": "scene_007",
+      "duration_seconds": 4,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "second_transfer_tee",
+        "separator_tank"
+      ],
+      "action": "Separated middle water flows through tee two and fills chamber three to outlet level.",
+      "dialogue": null,
+      "visual_description": "Only middle water crosses tee two; FOG stays collected and sludge stays below.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_007",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "FOG is in the fixed receiver; middle water and sludge remain in chamber two; chamber three and outlet remain dry.",
+        "ending_state": "Clarified non-potable water fills chamber three to outlet level; FOG is collected, sludge remains in chamber two, and the outlet is dry.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Through tee two only; fill chamber three; keep outlet dry.",
+      "shot_intent": "Show the second transfer only after separation and prepare the final outlet flow.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "No FOG or sludge through tee two; no early outlet flow.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    },
+    {
+      "id": "scene_009",
+      "previous_scene_id": "scene_008",
+      "duration_seconds": 3,
+      "location_id": "separator_facility",
+      "character_ids": [],
+      "prop_ids": [
+        "outlet_tee"
+      ],
+      "action": "Clarified, non-potable water exits through the fixed right outlet.",
+      "dialogue": null,
+      "visual_description": "A light-blue stream exits right; keep chamber-two FOG and sludge visible.",
+      "camera": {
+        "shot_type": "Wide cutaway",
+        "angle": "Fixed front",
+        "movement": "Locked",
+        "lens": null
+      },
+      "continuity": {
+        "previous_scene_id": "scene_008",
+        "character_state": "No characters.",
+        "environment_state": "Tank and fixed components stay unchanged.",
+        "required_start_state": "Clarified non-potable water fills chamber three to outlet level; FOG is collected, sludge remains in chamber two, and the outlet is dry.",
+        "ending_state": "Non-potable water exits right; FOG is collected and sludge remains in chamber two.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Show only right-outlet flow; keep chamber-two sludge visible.",
+      "shot_intent": "Finish with a clear contrast between dirty influent and clarified non-potable effluent.",
+      "visual_continuity": "Same tank geometry and fixed camera.",
+      "negative_prompt": "Not potable; no FOG or sludge at the outlet, and no camera or sludge movement.",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

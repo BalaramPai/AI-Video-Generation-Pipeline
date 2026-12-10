@@ -1,0 +1,18 @@
+{
+  "provider": "runway",
+  "model": "grok_imagine_image_2",
+  "request_parameters": {
+    "model": "grok_imagine_image_2",
+    "promptText": "Side cutaway of a long rectangular concrete primary settling tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is filled with cloudy, murky grey-brown wastewater, with many small dark suspended particles spread evenly through the full depth of the water. Only a thin dark sludge layer covers the tank floor. A steel inlet pipe on the left gently pours murky grey-brown water, not mud, into the tank just below the surface. At the far right, a steel V-notch outlet weir with a thin film of slightly clearer water spilling over it. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+    "ratio": "1280:720",
+    "quality": "medium",
+    "outputCount": 1
+  },
+  "submitted_at_utc": "2026-11-23T11:30:20.118589+00:00",
+  "status": "completed",
+  "task_id": "8c401276-65fa-4b0a-9bb5-b91abca86688",
+  "estimated_cost_credits": 6,
+  "final_cost_credits": 6,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\references\\ref_f7e06217\\rv_4e5cdb322c\\image.png",
+  "completed_at_utc": "2026-11-23T11:31:34.915652+00:00"
+}

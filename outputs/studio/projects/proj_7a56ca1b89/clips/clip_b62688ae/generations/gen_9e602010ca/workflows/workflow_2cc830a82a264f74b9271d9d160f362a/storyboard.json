@@ -1,0 +1,127 @@
+{
+  "video_type": "multi_character_interaction",
+  "genre_config": {
+    "color_palette": [
+      "light blue",
+      "navy",
+      "fluorescent yellow-green",
+      "safety orange",
+      "safety yellow",
+      "grey epoxy floor",
+      "green trees"
+    ],
+    "scene_planning": {
+      "a1_s1": {
+        "video_prompt": "The locked-off camera remains perfectly still as Rahul walks up to the security cabin window carrying his laptop bag, smiles and greets the security guard behind the counter, then takes out his ID card and holds it out to the guard. By the end of the shot, Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it. Continuous, seamless shot. Visual style throughout: 3D animated cartoon CGI render like a modern animated feature film, not photorealistic.",
+        "last_frame_image": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c05bd3db\\rv_8531d86da4\\image.png"
+      }
+    },
+    "project_id": "proj_7a56ca1b89"
+  },
+  "project": {
+    "title": "Cargill EHS visitor induction: animated scenarios",
+    "description": "The animated scenarios of the visitor safety induction, delivered as separate clips with one consistent cast: (1) security check-in at the gate, (2) phone use while walking, (3) leaning over a barricade, (4) reporting a spill, (5) emergency alarm.",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus"
+  },
+  "characters": [
+    {
+      "id": "RAHUL",
+      "name": "Rahul",
+      "appearance": {
+        "age": 35,
+        "hair": "short black hair with soft waves, swept up and to the side with volume on top",
+        "clothing": "light-blue long-sleeve formal shirt tucked in, navy-blue formal trousers, black belt with a silver buckle, black formal shoes, black leather laptop bag on a shoulder strap over his right shoulder",
+        "facial_features": "slim oval face, clean-shaven, thick dark eyebrows, friendly smile",
+        "physical_description": "Indian man about 35 years old, slim and tall, warm medium-brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "clean-shaven youthful face",
+        "wardrobe_anchor": "light-blue formal shirt and navy trousers"
+      },
+      "role": "Visitor, first-time visitor to the plant",
+      "reference_character_id": ""
+    },
+    {
+      "id": "GUARD",
+      "name": "Security guard",
+      "appearance": {
+        "age": 50,
+        "hair": "short grey hair under the cap",
+        "clothing": "navy-blue peaked security cap, light-blue short-sleeve uniform shirt with navy epaulettes and two chest pockets, navy-blue trousers, black belt, a photo ID card on a lanyard, a black walkie-talkie clipped to the shoulder",
+        "facial_features": "lean face with a square jaw, neat grey moustache, smile lines, kind expression",
+        "physical_description": "Indian man about 50 years old, fit, of average build with an upright posture, darker brown skin",
+        "eye_color": "dark brown",
+        "distinctive_features": "neat grey moustache, peaked cap, uniform with epaulettes",
+        "wardrobe_anchor": "navy cap and light-blue security uniform"
+      },
+      "role": "Gate security officer",
+      "reference_character_id": ""
+    }
+  ],
+  "locations": [
+    {
+      "id": "GATE",
+      "name": "Plant security gate",
+      "description": "Entrance of a modern food and feed manufacturing plant: a small security cabin with a large sliding glass window and a counter shelf, a red-and-white boom barrier, clean paved driveway, green trees and a modern glass-fronted factory building behind",
+      "lighting": "Bright clear morning daylight",
+      "visual_style": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus",
+      "continuity_anchor": "Security cabin window on the right, boom barrier behind, factory building in the background"
+    }
+  ],
+  "props": [
+    {
+      "id": "ID_CARD",
+      "name": "Rahul's ID card",
+      "description": "A plastic photo identity card",
+      "continuity_anchor": "Small white card"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "a1_s1",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "GATE",
+      "character_ids": [
+        "RAHUL",
+        "GUARD"
+      ],
+      "prop_ids": [
+        "ID_CARD"
+      ],
+      "action": "Rahul walks up to the security cabin window carrying his laptop bag, smiles and greets the security guard behind the counter, then takes out his ID card and holds it out to the guard",
+      "dialogue": null,
+      "visual_description": "Animated scenario 1, shot 1: Rahul arrives at the security office of the plant.",
+      "camera": {
+        "shot_type": "Medium-wide, Rahul full figure on the left, the guard in the cabin window on the right",
+        "angle": "Eye level, three-quarter view",
+        "movement": "Locked-off camera",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "Each person looks exactly as in their approved character reference.",
+        "environment_state": "Same location and lighting as the location reference.",
+        "required_start_state": "Rahul is a few steps from the security cabin, walking towards its open window; the security guard stands behind the counter inside the cabin, looking out.",
+        "ending_state": "Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Rahul on the left walking right; the cabin window on the right with the guard inside.",
+      "shot_intent": "Show the visitor arriving at the security office and presenting his ID.",
+      "visual_continuity": "Same characters, outfits and location in every shot of this scenario.",
+      "negative_prompt": "photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark, distorted hands",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul is Rahul; @guard is Security guard; @gate is the setting. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Animated scenario 1, shot 1: Rahul arrives at the security office of the plant. Opening moment: Rahul is a few steps from the security cabin, walking towards its open window; the security guard stands behind the counter inside the cabin, looking out. Camera: Medium-wide, Rahul full figure on the left, the guard in the cabin window on the right, Eye level, three-quarter view. People in frame: Rahul, Security guard. 3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Bright clear morning daylight. Same characters, outfits and location in every shot of this scenario. Avoid: photorealistic, photograph, overweight, chubby, blurry, soft focus, extra people, duplicate person, readable text, logos, watermark.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c59d2603\\rv_3692c798cd\\upload.png",
+        "tag": "rahul",
+        "sha256": "e04b73ed8d21defeb02d02c81204c595a818961469da7a4934763bedd5f602f8"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_65fb0059\\rv_60bc8269f2\\image.png",
+        "tag": "guard",
+        "sha256": "e6bb8ca22367cf7d6e1824f5e2596b9b934d13e690dd459cfdeed2f998a4d5e6"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_8716a4bf\\rv_2d34ce7603\\image.png",
+        "tag": "gate",
+        "sha256": "eaa7eafb22b15f1099fede6fffb6110a7812a56ac1167920a51a7e40668e1a22"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:00:11.777332+00:00",
+  "status": "completed",
+  "task_id": "b4713a2c-8561-4ac4-82da-92ae831a218e",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_a9e3ca67\\rv_25b05be303\\image.png",
+  "completed_at_utc": "2026-12-03T07:00:45.344255+00:00"
+}

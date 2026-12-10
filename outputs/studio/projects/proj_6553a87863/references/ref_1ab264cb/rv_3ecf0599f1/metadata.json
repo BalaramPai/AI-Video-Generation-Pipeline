@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic, crisp sharp focus, bright clear morning daylight. Wide establishing view of a factory entrance, no people. On the right, a small security cabin with a large open sliding glass window and a counter shelf; in the middle, a red-and-white boom barrier across a clean paved driveway; green trees; behind, a plain modern glass-and-grey-panel factory building. All walls, fascias and the cabin roof are completely blank and plain: no text, no letters, no words, no logos, no signboards anywhere in the image. Avoid: text, letters, words, sign, signage, logo, writing, people.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-06T15:40:54.669657+00:00",
+  "status": "completed",
+  "task_id": "6d19c561-5e3f-4aa6-9477-768f21295f3c",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_6553a87863\\references\\ref_1ab264cb\\rv_3ecf0599f1\\image.png",
+  "completed_at_utc": "2026-12-06T15:41:27.508949+00:00"
+}

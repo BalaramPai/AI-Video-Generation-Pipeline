@@ -1,0 +1,1819 @@
+{
+  "schema_version": 1,
+  "project_id": "proj_e01ed98522",
+  "name": "Wastewater – Grok",
+  "created_at": "2026-11-23T11:08:32+00:00",
+  "updated_at": "2026-11-23T11:49:20+00:00",
+  "revision": 98,
+  "storyboard": {
+    "source_filename": "wastewater_treatment_basic_ai_video.json",
+    "sha256": "4debe3007a1efbaa2cd55bebcab72625092365adce5e67cab9fd8bfdd70d5c41",
+    "size_bytes": 7593,
+    "uploaded_at": "2026-11-23T11:08:44+00:00",
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+    "video_type": "process_explainer",
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale",
+    "declared_duration_seconds": 17,
+    "scene_count": 3,
+    "warnings": [
+      {
+        "code": "generic_genre",
+        "severity": "info",
+        "message": "video_type 'process_explainer' has no specialised prompt strategy; the generic strategy is used."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_001",
+        "message": "scene_001: Operation 'flow' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_001",
+        "message": "scene_001: Operation 'move' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'enter' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'settle' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'settle' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_002",
+        "message": "scene_002: Operation 'move' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'enter' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'release' has no explicit timing; the compiler did not invent keyframe times."
+      },
+      {
+        "code": "action_timing_unspecified",
+        "severity": "warning",
+        "scene_id": "scene_003",
+        "message": "scene_003: Operation 'rise' has no explicit timing; the compiler did not invent keyframe times."
+      }
+    ]
+  },
+  "storyboard_shell": {
+    "video_type": "process_explainer",
+    "genre_config": {
+      "color_palette": [
+        "concrete grey",
+        "galvanised steel",
+        "muted brown wastewater",
+        "clearer blue-green water"
+      ]
+    },
+    "project": {
+      "title": "How a Wastewater Treatment Plant Works",
+      "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+      "duration_seconds": 17,
+      "aspect_ratio": "16:9",
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale"
+    },
+    "characters": [],
+    "locations": [
+      {
+        "id": "PLANT",
+        "name": "Wastewater treatment plant process line",
+        "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+        "lighting": "Soft overcast daylight",
+        "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+        "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+      }
+    ],
+    "props": [
+      {
+        "id": "INLET_CHANNEL",
+        "name": "Inlet channel",
+        "description": "Open concrete channel carrying incoming wastewater",
+        "continuity_anchor": "Grey concrete channel with brown water"
+      },
+      {
+        "id": "BAR_SCREEN",
+        "name": "Bar screen",
+        "description": "Row of vertical galvanised steel bars across the channel",
+        "continuity_anchor": "Six evenly spaced steel bars"
+      },
+      {
+        "id": "SCREENINGS",
+        "name": "Screened debris",
+        "description": "Plastic bottle, rag and twig caught on the bar screen",
+        "continuity_anchor": ""
+      },
+      {
+        "id": "SETTLING_TANK",
+        "name": "Rectangular settling tank",
+        "description": "Long open concrete tank with an outlet weir",
+        "continuity_anchor": "Long grey concrete tank, weir at the far end"
+      },
+      {
+        "id": "SLUDGE",
+        "name": "Sludge layer",
+        "description": "Dark brown settled solids on the tank floor",
+        "continuity_anchor": ""
+      },
+      {
+        "id": "AERATION_TANK",
+        "name": "Aeration tank",
+        "description": "Deep open concrete tank holding greyish-brown mixed liquor",
+        "continuity_anchor": "Grey concrete tank matching the settling tank"
+      },
+      {
+        "id": "AIR_DIFFUSERS",
+        "name": "Air diffusers",
+        "description": "Grid of disc diffusers on the aeration tank floor releasing fine bubbles",
+        "continuity_anchor": ""
+      }
+    ]
+  },
+  "clips": [
+    {
+      "clip_id": "clip_9812c02b",
+      "scene_id": "scene_001",
+      "name": "Clip 1",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_001"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_CHANNEL",
+          "BAR_SCREEN",
+          "SCREENINGS"
+        ],
+        "action": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+        "dialogue": null,
+        "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": "32 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+          "required_start_state": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+          "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole bar screen and the channel in frame.",
+        "shot_intent": "Show large debris being separated from the water.",
+        "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+        "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_001",
+        "previous_scene_id": null,
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "INLET_CHANNEL",
+          "BAR_SCREEN",
+          "SCREENINGS"
+        ],
+        "action": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+        "dialogue": null,
+        "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+        "camera": {
+          "shot_type": "Wide three-quarter cutaway",
+          "angle": "Elevated oblique from the front-left",
+          "movement": "Slow push-in toward the bar screen",
+          "lens": "32 mm"
+        },
+        "continuity": {
+          "previous_scene_id": null,
+          "character_state": "No characters are present.",
+          "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+          "required_start_state": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+          "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the whole bar screen and the channel in frame.",
+        "shot_intent": "Show large debris being separated from the water.",
+        "visual_continuity": "Grey concrete, galvanised steel and overcast daylight shared by all three scenes.",
+        "negative_prompt": "people, text, labels, logos, debris passing through the screen",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_ca8cd1a1/rv_e5347c5de9/upload.png",
+        "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+        "filename": "Clip 1 — first frame v1",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T11:10:32+00:00"
+      },
+      "flags": [],
+      "status": "approved",
+      "status_reason": "",
+      "generations": [
+        {
+          "generation_id": "gen_0e01fb3ced",
+          "number": 1,
+          "request_id": "a8ca57aac75cbe92",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Inlet channel, Bar screen, Screened debris; preserve its shape and appearance throughout the shot. Starting state: Wastewater carrying drifting debris enters the upstream end of the inlet channel.. Action: Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.. Ending state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Camera: Wide three-quarter cutaway, Elevated oblique from the front-left, Slow push-in toward the bar screen. Props: Inlet channel; Bar screen; Screened debris. No extra or duplicate props. Blocking: Keep the whole bar screen and the channel in frame. Lens: 32 mm. Avoid: No people; No text; No labels; No logos; No debris passing through the screen Visual: Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.. Relevant props: Open concrete channel carrying incoming wastewater, Grey concrete channel with brown water, Row of vertical galvanised steel bars across the channel, Six evenly spaced steel bars, Plastic bottle, rag and twig caught on the bar screen. Subject state: No characters are present.. Environment: Plant yard in soft overcast daylight; inlet channel and screening chamber visible.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show large debris being separated from the water.. Visual continuity: Grey concrete, galvanised steel and overcast daylight shared by all three scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "84f10fbd749bfdde",
+          "created_at": "2026-11-23T11:11:49+00:00",
+          "started_at": "2026-11-23T11:11:49+00:00",
+          "finished_at": "2026-11-23T11:12:46+00:00",
+          "workflow_id": "workflow_5d0f7f0a17a84ad1b50d19ccb3d7d819",
+          "run_directory": "clips/clip_9812c02b/generations/gen_0e01fb3ced/run_20261123T111151Z_5d0f7f0a",
+          "output_path": "clips/clip_9812c02b/generations/gen_0e01fb3ced/run_20261123T111151Z_5d0f7f0a/scene_001.mp4",
+          "output_sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+          "thumbnail_path": "clips/clip_9812c02b/generations/gen_0e01fb3ced/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 8112419
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "approved",
+          "approval_decided_at": "2026-11-23T11:14:03+00:00",
+          "approval_note": "",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 97,
+            "final_credits": 97,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:11:52+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:11:54+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:12:42+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:12:42+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:12:43+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:12:46+00:00",
+              "event": "completed"
+            }
+          ]
+        }
+      ],
+      "approved_generation_id": "gen_0e01fb3ced",
+      "content_revision": 2,
+      "updated_at": "2026-11-23T11:10:32+00:00"
+    },
+    {
+      "clip_id": "clip_1d5536a5",
+      "scene_id": "scene_002",
+      "name": "Clip 2",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_002"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "SETTLING_TANK",
+          "SLUDGE"
+        ],
+        "action": "Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.",
+        "dialogue": null,
+        "visual_description": "Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.",
+        "camera": {
+          "shot_type": "Wide side cutaway",
+          "angle": "Slightly elevated front view of the open tank side",
+          "movement": "Locked cutaway view",
+          "lens": "30 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+          "required_start_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+        "shot_intent": "Show solids separating from clearer water.",
+        "visual_continuity": "Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.",
+        "negative_prompt": "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_002",
+        "previous_scene_id": "scene_001",
+        "duration_seconds": 6,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "SETTLING_TANK",
+          "SLUDGE"
+        ],
+        "action": "Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.",
+        "dialogue": null,
+        "visual_description": "Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.",
+        "camera": {
+          "shot_type": "Wide side cutaway",
+          "angle": "Slightly elevated front view of the open tank side",
+          "movement": "Locked cutaway view",
+          "lens": "30 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_001",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+          "required_start_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.",
+          "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+        "shot_intent": "Show solids separating from clearer water.",
+        "visual_continuity": "Water is clearer than in the inlet channel; same concrete and steel materials.",
+        "negative_prompt": "people, text, labels, logos, foam, solids rising",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_f7e06217/rv_4e5cdb322c/image.png",
+        "sha256": "4ddec51c393b8185e76f3e487fbc5d672b2cb64d4795e4f372ddd8cbda321824",
+        "filename": "Clip 2 — first frame v3",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T11:32:41+00:00"
+      },
+      "flags": [],
+      "status": "approved",
+      "status_reason": "",
+      "generations": [
+        {
+          "generation_id": "gen_3ff517240e",
+          "number": 1,
+          "request_id": "d9214eee0c950dfc",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Rectangular settling tank, Sludge layer; preserve its shape and appearance throughout the shot. Starting state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Action: Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.. Ending state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Camera: Wide side cutaway, Slightly elevated front view of the open tank side, Locked cutaway view. Props: Rectangular settling tank; Sludge layer. No extra or duplicate props. Blocking: Keep the full tank length, the inlet pipe and the outlet weir in frame. Lens: 30 mm. Avoid: No people; No text; No labels; No logos; No foam; No solids rising Visual: Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.. Relevant props: Long open concrete tank with an outlet weir, Long grey concrete tank, weir at the far end, Dark brown settled solids on the tank floor. Subject state: No characters are present.. Environment: Same plant yard and daylight; settling tank downstream of the screening chamber.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show solids separating from clearer water.. Visual continuity: Water is clearer than in the inlet channel; same concrete and steel materials.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "e947b6213b0cb202",
+          "created_at": "2026-11-23T11:14:24+00:00",
+          "started_at": "2026-11-23T11:14:24+00:00",
+          "finished_at": "2026-11-23T11:15:16+00:00",
+          "workflow_id": "workflow_187b3f84bf96408dbc14f0062bfcacf0",
+          "run_directory": "clips/clip_1d5536a5/generations/gen_3ff517240e/run_20261123T111427Z_187b3f84",
+          "output_path": "clips/clip_1d5536a5/generations/gen_3ff517240e/run_20261123T111427Z_187b3f84/scene_001.mp4",
+          "output_sha256": "cf6117e16ffe8e495a34efa8c92ff741d010ecb79d289c11324e005d8a441d95",
+          "thumbnail_path": "clips/clip_1d5536a5/generations/gen_3ff517240e/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 4063106
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "rejected",
+          "approval_decided_at": "2026-11-23T11:18:12+00:00",
+          "approval_note": "Rejected by the reviewer.",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 97,
+            "final_credits": 97,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:14:27+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:14:29+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:15:13+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:15:13+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:15:14+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:15:16+00:00",
+              "event": "completed"
+            }
+          ]
+        },
+        {
+          "generation_id": "gen_1260cb007e",
+          "number": 2,
+          "request_id": "6855313e841a0150",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Rectangular settling tank, Sludge layer; preserve its shape and appearance throughout the shot. Starting state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Action: Screened wastewater enters a rectangular settling tank; heavy solids slowly settle to the floor while clearer water moves toward the outlet weir.. Ending state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Camera: Wide side cutaway, Slightly elevated front view of the open tank side, Locked cutaway view. Props: Rectangular settling tank; Sludge layer. No extra or duplicate props. Blocking: Keep the full tank length, the inlet pipe and the outlet weir in frame. Lens: 30 mm. Avoid: No people; No text; No labels; No logos; No foam; No solids rising Visual: Side cutaway of a long concrete settling tank; dark solids sink and form a sludge layer while clearer surface water flows to the weir.. Relevant props: Long open concrete tank with an outlet weir, Long grey concrete tank, weir at the far end, Dark brown settled solids on the tank floor. Subject state: No characters are present.. Environment: Same plant yard and daylight; settling tank downstream of the screening chamber.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show solids separating from clearer water.. Visual continuity: Water is clearer than in the inlet channel; same concrete and steel materials.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "e947b6213b0cb202",
+          "created_at": "2026-11-23T11:21:04+00:00",
+          "started_at": "2026-11-23T11:21:04+00:00",
+          "finished_at": "2026-11-23T11:22:02+00:00",
+          "workflow_id": "workflow_4a0576a3ba6b4f03891c7979fcea36fd",
+          "run_directory": "clips/clip_1d5536a5/generations/gen_1260cb007e/run_20261123T112107Z_4a0576a3",
+          "output_path": "clips/clip_1d5536a5/generations/gen_1260cb007e/run_20261123T112107Z_4a0576a3/scene_001.mp4",
+          "output_sha256": "4598bd6bb387d688b039392a7a8b8aa2210e83d3b1b020decb66065ebd2832b7",
+          "thumbnail_path": "clips/clip_1d5536a5/generations/gen_1260cb007e/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 4707517
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "pending",
+          "approval_decided_at": null,
+          "approval_note": "",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 97,
+            "final_credits": 97,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:21:07+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:21:09+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:22:00+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:22:00+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:22:01+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:22:02+00:00",
+              "event": "completed"
+            }
+          ]
+        },
+        {
+          "generation_id": "gen_8ab8fabf7d",
+          "number": 3,
+          "request_id": "a7e570757c1ff38f",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Rectangular settling tank, Sludge layer; preserve its shape and appearance throughout the shot. Starting state: Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen.. Action: Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.. Ending state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Camera: Wide side cutaway, Slightly elevated front view of the open tank side, Locked cutaway view. Props: Rectangular settling tank; Sludge layer. No extra or duplicate props. Blocking: Keep the full tank length, the inlet pipe and the outlet weir in frame. Lens: 30 mm. Avoid: No people; No text; No labels; No logos; No foam; No mud or sludge pouring from the pipe; No solid clumps falling from above; No solids rising Visual: Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.. Relevant props: Long open concrete tank with an outlet weir, Long grey concrete tank, weir at the far end, Dark brown settled solids on the tank floor. Subject state: No characters are present.. Environment: Same plant yard and daylight; settling tank downstream of the screening chamber.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show solids separating from clearer water.. Visual continuity: Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "4f7245f9661ec2ef",
+          "created_at": "2026-11-23T11:33:51+00:00",
+          "started_at": "2026-11-23T11:33:51+00:00",
+          "finished_at": "2026-11-23T11:34:44+00:00",
+          "workflow_id": "workflow_55304d32afe24c24afcd020d12e2d2a5",
+          "run_directory": "clips/clip_1d5536a5/generations/gen_8ab8fabf7d/run_20261123T113354Z_55304d32",
+          "output_path": "clips/clip_1d5536a5/generations/gen_8ab8fabf7d/run_20261123T113354Z_55304d32/scene_001.mp4",
+          "output_sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+          "thumbnail_path": "clips/clip_1d5536a5/generations/gen_8ab8fabf7d/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 6.0,
+            "frame_count": 144,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 5887136
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "approved",
+          "approval_decided_at": "2026-11-23T11:35:02+00:00",
+          "approval_note": "",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 97,
+            "final_credits": 97,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:33:54+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:33:56+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:34:41+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:34:41+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:34:42+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:34:44+00:00",
+              "event": "completed"
+            }
+          ]
+        }
+      ],
+      "approved_generation_id": "gen_8ab8fabf7d",
+      "content_revision": 5,
+      "updated_at": "2026-11-23T11:32:41+00:00"
+    },
+    {
+      "clip_id": "clip_600ecb63",
+      "scene_id": "scene_003",
+      "name": "Clip 3",
+      "kind": "original",
+      "source_scene_ids": [
+        "scene_003"
+      ],
+      "parent_clip_ids": [],
+      "scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 5,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "AERATION_TANK",
+          "AIR_DIFFUSERS"
+        ],
+        "action": "Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.",
+        "dialogue": null,
+        "visual_description": "Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.",
+        "camera": {
+          "shot_type": "Medium cutaway",
+          "angle": "Eye level with the tank wall section",
+          "movement": "Slow lateral tracking along the tank",
+          "lens": "35 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+          "required_start_state": "The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.",
+          "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the diffuser grid and the water surface in frame.",
+        "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+        "visual_continuity": "Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.",
+        "negative_prompt": "people, text, labels, logos, sludge bed, settled sludge, clear water, waterfall, outlet weir, fountain jets, separate vertical water columns",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "scene_planning": {},
+      "original_scene": {
+        "id": "scene_003",
+        "previous_scene_id": "scene_002",
+        "duration_seconds": 5,
+        "location_id": "PLANT",
+        "character_ids": [],
+        "prop_ids": [
+          "AERATION_TANK",
+          "AIR_DIFFUSERS"
+        ],
+        "action": "Settled water enters an aeration tank; diffusers on the floor release streams of fine air bubbles that rise and churn the water in a rolling circulation.",
+        "dialogue": null,
+        "visual_description": "Cutaway of a deep concrete aeration tank; columns of fine bubbles rise from floor diffusers and the greyish-brown water turns over vigorously.",
+        "camera": {
+          "shot_type": "Medium cutaway",
+          "angle": "Eye level with the tank wall section",
+          "movement": "Slow lateral tracking along the tank",
+          "lens": "35 mm"
+        },
+        "continuity": {
+          "previous_scene_id": "scene_002",
+          "character_state": "No characters are present.",
+          "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+          "required_start_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.",
+          "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+          "expected_start": null,
+          "expected_end": null
+        },
+        "blocking": "Keep the diffuser grid and the water surface in frame.",
+        "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+        "visual_continuity": "Same concrete and steel materials and overcast daylight as the previous scenes.",
+        "negative_prompt": "people, text, labels, logos, fish, splashing over the walls",
+        "initial_image_prompt_instructions": "",
+        "initial_image_negative_prompt": "",
+        "validation": {
+          "state_transition": "",
+          "object_requirements": [],
+          "required_asset_ids": [],
+          "sampling_strategy": "first_last",
+          "sample_timestamps_seconds": [],
+          "sample_interval_seconds": null
+        }
+      },
+      "original_scene_planning": {},
+      "backend_selection": {
+        "mode": "auto",
+        "backend_id": null
+      },
+      "settings": {},
+      "reference_image": {
+        "path": "references/ref_4fc8c4dd/rv_ca9e6d9106/image.png",
+        "sha256": "0b33e7b18d7594d9121fb2ed581b686cc0b1b30ff5e8e4f469e5b71d9c8d80e2",
+        "filename": "Clip 3 — first frame v2",
+        "width": 1280,
+        "height": 720,
+        "uploaded_at": "2026-11-23T11:44:09+00:00"
+      },
+      "flags": [],
+      "status": "approved",
+      "status_reason": "",
+      "generations": [
+        {
+          "generation_id": "gen_181fc8122f",
+          "number": 1,
+          "request_id": "ec5a84dba399d3dd",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Aeration tank, Air diffusers; preserve its shape and appearance throughout the shot. Starting state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank.. Action: Settled water enters an aeration tank; diffusers on the floor release streams of fine air bubbles that rise and churn the water in a rolling circulation.. Ending state: The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.. Camera: Medium cutaway, Eye level with the tank wall section, Slow lateral tracking along the tank. Props: Aeration tank; Air diffusers. No extra or duplicate props. Blocking: Keep the diffuser grid and the water surface in frame. Lens: 35 mm. Avoid: No people; No text; No labels; No logos; No fish; No splashing over the walls Visual: Cutaway of a deep concrete aeration tank; columns of fine bubbles rise from floor diffusers and the greyish-brown water turns over vigorously.. Relevant props: Deep open concrete tank holding greyish-brown mixed liquor, Grey concrete tank matching the settling tank, Grid of disc diffusers on the aeration tank floor releasing fine bubbles. Subject state: No characters are present.. Environment: Same plant yard and daylight; aeration tank downstream of the settling tank.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show air bubbles oxygenating and mixing the water.. Visual continuity: Same concrete and steel materials and overcast daylight as the previous scenes.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "882fa2c30fc49466",
+          "created_at": "2026-11-23T11:35:09+00:00",
+          "started_at": "2026-11-23T11:35:09+00:00",
+          "finished_at": "2026-11-23T11:36:14+00:00",
+          "workflow_id": "workflow_72e42e2b28ef46b38145dbfa9e415d18",
+          "run_directory": "clips/clip_600ecb63/generations/gen_181fc8122f/run_20261123T113512Z_72e42e2b",
+          "output_path": "clips/clip_600ecb63/generations/gen_181fc8122f/run_20261123T113512Z_72e42e2b/scene_001.mp4",
+          "output_sha256": "2e127d984578ec48d1a45063b9d151971f3e629981ad4929a64d1c95ae69a94a",
+          "thumbnail_path": "clips/clip_600ecb63/generations/gen_181fc8122f/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 5.0,
+            "frame_count": 120,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 12614663
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "rejected",
+          "approval_decided_at": "2026-11-23T11:38:17+00:00",
+          "approval_note": "Rejected by the reviewer.",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 81,
+            "final_credits": 81,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:35:12+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:35:14+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:36:09+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:36:09+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:36:10+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:36:14+00:00",
+              "event": "completed"
+            }
+          ]
+        },
+        {
+          "generation_id": "gen_e9a091b224",
+          "number": 2,
+          "request_id": "1562bc6de2dbf8e0",
+          "backend": "runway",
+          "backend_mode": "auto",
+          "provider_label": "Grok Imagine Video (via Runway API)",
+          "model": "grok_imagine_1_5",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Subject lock: same Aeration tank, Air diffusers; preserve its shape and appearance throughout the shot. Starting state: The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.. Action: Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.. Ending state: The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.. Camera: Medium cutaway, Eye level with the tank wall section, Slow lateral tracking along the tank. Props: Aeration tank; Air diffusers. No extra or duplicate props. Blocking: Keep the diffuser grid and the water surface in frame. Lens: 35 mm. Avoid: No people; No text; No labels; No logos; No sludge bed; No settled sludge; No clear water; No waterfall; No outlet weir; No fountain jets; No separate vertical water columns Visual: Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.. Relevant props: Deep open concrete tank holding greyish-brown mixed liquor, Grey concrete tank matching the settling tank, Grid of disc diffusers on the aeration tank floor releasing fine bubbles. Subject state: No characters are present.. Environment: Same plant yard and daylight; aeration tank downstream of the settling tank.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show air bubbles oxygenating and mixing the water.. Visual continuity: Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+          "prompt_override": null,
+          "settings": {},
+          "clip_fingerprint": "03abfaebfc6c2b9f",
+          "created_at": "2026-11-23T11:47:50+00:00",
+          "started_at": "2026-11-23T11:47:50+00:00",
+          "finished_at": "2026-11-23T11:48:41+00:00",
+          "workflow_id": "workflow_c3143762d6ff47e2bf4f7468562ef072",
+          "run_directory": "clips/clip_600ecb63/generations/gen_e9a091b224/run_20261123T114753Z_c3143762",
+          "output_path": "clips/clip_600ecb63/generations/gen_e9a091b224/run_20261123T114753Z_c3143762/scene_001.mp4",
+          "output_sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+          "thumbnail_path": "clips/clip_600ecb63/generations/gen_e9a091b224/thumbnail.jpg",
+          "media": {
+            "duration_seconds": 5.0,
+            "frame_count": 120,
+            "frame_rate": 24.0,
+            "width": 1280,
+            "height": 720,
+            "video_codec": "h264",
+            "audio_codec": "aac",
+            "size_bytes": 8436454
+          },
+          "error": null,
+          "error_code": null,
+          "approval_status": "approved",
+          "approval_decided_at": "2026-11-23T11:48:56+00:00",
+          "approval_note": "",
+          "layers": [],
+          "validation": {
+            "status": "validated",
+            "mode": null,
+            "finding_count": 0,
+            "findings": [],
+            "requires_review": false
+          },
+          "cost": {
+            "estimated_credits": 81,
+            "final_credits": 81,
+            "plan_estimate": {
+              "status": "not_available_preflight",
+              "estimated_amount": null,
+              "unit": null,
+              "source": "The provider capability catalog does not expose a pre-execution estimate."
+            }
+          },
+          "first_frame_source": "reference_upload",
+          "continuity_source_generation_id": null,
+          "paid_provider_confirmed": true,
+          "progress": {
+            "stage": "completed",
+            "label": "Ready for review"
+          },
+          "events": [
+            {
+              "at": "2026-11-23T11:47:54+00:00",
+              "event": "planned"
+            },
+            {
+              "at": "2026-11-23T11:47:57+00:00",
+              "event": "scene_started"
+            },
+            {
+              "at": "2026-11-23T11:48:37+00:00",
+              "event": "scene_completed"
+            },
+            {
+              "at": "2026-11-23T11:48:37+00:00",
+              "event": "validation_started"
+            },
+            {
+              "at": "2026-11-23T11:48:38+00:00",
+              "event": "composition_started"
+            },
+            {
+              "at": "2026-11-23T11:48:41+00:00",
+              "event": "completed"
+            }
+          ]
+        }
+      ],
+      "approved_generation_id": "gen_e9a091b224",
+      "content_revision": 5,
+      "updated_at": "2026-11-23T11:44:09+00:00"
+    }
+  ],
+  "archived_clips": [],
+  "compilations": [
+    {
+      "compilation_id": "comp_dcc8d6f521",
+      "number": 1,
+      "status": "completed",
+      "created_at": "2026-11-23T11:49:02+00:00",
+      "started_at": "2026-11-23T11:49:02+00:00",
+      "finished_at": "2026-11-23T11:49:20+00:00",
+      "clip_inputs": [
+        {
+          "clip_id": "clip_9812c02b",
+          "name": "Clip 1",
+          "generation_id": "gen_0e01fb3ced",
+          "number": 1,
+          "path": "clips/clip_9812c02b/generations/gen_0e01fb3ced/run_20261123T111151Z_5d0f7f0a/scene_001.mp4",
+          "sha256": "918cbeaac6c6355be407372c98129c3024cf104fedb2c70b244ba075363b6e5c",
+          "duration_seconds": 6,
+          "backend": "runway",
+          "mock": false
+        },
+        {
+          "clip_id": "clip_1d5536a5",
+          "name": "Clip 2",
+          "generation_id": "gen_8ab8fabf7d",
+          "number": 3,
+          "path": "clips/clip_1d5536a5/generations/gen_8ab8fabf7d/run_20261123T113354Z_55304d32/scene_001.mp4",
+          "sha256": "c3bd7d89b7968fc7223619761db41cda4ba90df5aeef3e0b77ef68df7bcf628f",
+          "duration_seconds": 6,
+          "backend": "runway",
+          "mock": false
+        },
+        {
+          "clip_id": "clip_600ecb63",
+          "name": "Clip 3",
+          "generation_id": "gen_e9a091b224",
+          "number": 2,
+          "path": "clips/clip_600ecb63/generations/gen_e9a091b224/run_20261123T114753Z_c3143762/scene_001.mp4",
+          "sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+          "duration_seconds": 5,
+          "backend": "runway",
+          "mock": false
+        }
+      ],
+      "directory": "compilations/comp_dcc8d6f521",
+      "output_path": "compilations/comp_dcc8d6f521/final_video.mp4",
+      "output_sha256": "570dcf407510c322f1af52dc7cd3f52f60ef7f9e0a346044e6172503e3b46ec8",
+      "report_path": "compilations/comp_dcc8d6f521/compilation_report.json",
+      "report": {
+        "validation": {
+          "passed": true,
+          "checks": [
+            {
+              "name": "frame_count",
+              "passed": true,
+              "detail": "408 frames (expected 408)."
+            },
+            {
+              "name": "frame_rate",
+              "passed": true,
+              "detail": "24.000 fps."
+            },
+            {
+              "name": "resolution",
+              "passed": true,
+              "detail": "1280x720."
+            },
+            {
+              "name": "duration",
+              "passed": true,
+              "detail": "17.00s (storyboard timeline 17s)."
+            },
+            {
+              "name": "audio_streams_uniform",
+              "passed": true,
+              "detail": "audio present"
+            }
+          ],
+          "method": "ffprobe frame/stream verification of the joined output (per-clip pipeline validation ran at generation time)."
+        },
+        "media": {
+          "duration_seconds": 17.0,
+          "frame_count": 408,
+          "frame_rate": 24.0,
+          "frame_rate_text": "24",
+          "width": 1280,
+          "height": 720,
+          "video_codec": "h264",
+          "audio_codec": "aac",
+          "audio_sample_rate": 48000,
+          "audio_channels": 2,
+          "size_bytes": 21167912
+        },
+        "timeline": {
+          "frame_rate": "24",
+          "resolution": [
+            1280,
+            720
+          ],
+          "transitions": "hard cuts (the only transition the existing composer supports)",
+          "audio": "clip audio preserved; silent tracks added where a clip has none"
+        },
+        "mock_inputs": []
+      },
+      "error": null,
+      "stale": false,
+      "stale_reason": ""
+    }
+  ],
+  "reference_slots": [
+    {
+      "slot_id": "ref_ca8cd1a1",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_9812c02b",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_e5347c5de9",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:09:45+00:00",
+          "started_at": "2026-11-23T11:09:45+00:00",
+          "finished_at": "2026-11-23T11:09:45+00:00",
+          "path": "references/ref_ca8cd1a1/rv_e5347c5de9/upload.png",
+          "sha256": "2ee73b020a59fbb08cbf0524f8e91908ea28af426c8e7422480d8c5b5e3cb9aa",
+          "width": 1280,
+          "height": 720,
+          "filename": "clip_1_first_frame.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "b4d0f78f44a0efb5"
+        }
+      ],
+      "approved_version_id": "rv_e5347c5de9",
+      "approved_at": "2026-11-23T11:10:32+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    },
+    {
+      "slot_id": "ref_e4c5e255",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_9812c02b",
+      "scene_id": "scene_001",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 1 — end state",
+      "purpose": "The scene changes substantially between its start and end state; this key frame lets you review the intended end state. It is a review aid: the current video integrations accept only a first frame.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_091cf2c555",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:10:46+00:00",
+          "started_at": "2026-11-23T11:10:46+00:00",
+          "finished_at": "2026-11-23T11:10:46+00:00",
+          "path": "references/ref_e4c5e255/rv_091cf2c555/upload.png",
+          "sha256": "82289bf48e9a570a18d6cd177032cbdd841bccb232b4733f3c902f1c691b6888",
+          "width": 1280,
+          "height": 720,
+          "filename": "clip_1_end_state.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "b4d0f78f44a0efb5"
+        }
+      ],
+      "approved_version_id": "rv_091cf2c555",
+      "approved_at": "2026-11-23T11:10:48+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    },
+    {
+      "slot_id": "ref_f7e06217",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_1d5536a5",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": "Side cutaway of a long rectangular concrete primary settling tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is filled with cloudy, murky grey-brown wastewater, with many small dark suspended particles spread evenly through the full depth of the water. Only a thin dark sludge layer covers the tank floor. A steel inlet pipe on the left gently pours murky grey-brown water, not mud, into the tank just below the surface. At the far right, a steel V-notch outlet weir with a thin film of slightly clearer water spilling over it. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+      "negative_prompt_override": "thick sludge bed, clear water, mud pouring from pipe, people, text, labels, watermark",
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_3fa11cf9ad",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:10:00+00:00",
+          "started_at": "2026-11-23T11:10:00+00:00",
+          "finished_at": "2026-11-23T11:10:00+00:00",
+          "path": "references/ref_f7e06217/rv_3fa11cf9ad/upload.png",
+          "sha256": "d1928225e63c2cea0bad29e65996a414d16bf13a7cb090bc27dd36d7a190a9f1",
+          "width": 1280,
+          "height": 720,
+          "filename": "clip_2_first_frame.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "a6f61f996aa42b2a"
+        },
+        {
+          "version_id": "rv_ef978fa76a",
+          "number": 2,
+          "request_id": "e435aefbb0f97c7d:0",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "failed",
+          "prompt": "Side cutaway of a long rectangular concrete primary settling tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is filled with cloudy, murky grey-brown wastewater, with many small dark suspended particles spread evenly through the full depth of the water. Only a thin dark sludge layer covers the tank floor. A steel inlet pipe on the left gently pours murky grey-brown water, not mud, into the tank just below the surface. At the far right, a steel V-notch outlet weir with a thin film of slightly clearer water spilling over it. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+          "negative_prompt": "thick sludge bed, clear water, mud pouring from pipe, people, text, labels, watermark",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T11:27:35+00:00",
+          "started_at": "2026-11-23T11:27:35+00:00",
+          "finished_at": "2026-11-23T11:29:10+00:00",
+          "path": null,
+          "sha256": null,
+          "width": null,
+          "height": null,
+          "filename": null,
+          "error": "ImageGenerationProviderError: Runway image generation failed (not retryable): failed: Task creation timed out",
+          "cost": null,
+          "paid_provider_confirmed": true,
+          "scene_hash": "a37af9578c163b8e"
+        },
+        {
+          "version_id": "rv_4e5cdb322c",
+          "number": 3,
+          "request_id": "c0ce9c4f09fd52c6:0",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Side cutaway of a long rectangular concrete primary settling tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is filled with cloudy, murky grey-brown wastewater, with many small dark suspended particles spread evenly through the full depth of the water. Only a thin dark sludge layer covers the tank floor. A steel inlet pipe on the left gently pours murky grey-brown water, not mud, into the tank just below the surface. At the far right, a steel V-notch outlet weir with a thin film of slightly clearer water spilling over it. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+          "negative_prompt": "thick sludge bed, clear water, mud pouring from pipe, people, text, labels, watermark",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T11:29:32+00:00",
+          "started_at": "2026-11-23T11:30:20+00:00",
+          "finished_at": "2026-11-23T11:31:34+00:00",
+          "path": "references/ref_f7e06217/rv_4e5cdb322c/image.png",
+          "sha256": "4ddec51c393b8185e76f3e487fbc5d672b2cb64d4795e4f372ddd8cbda321824",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "a37af9578c163b8e"
+        }
+      ],
+      "approved_version_id": "rv_4e5cdb322c",
+      "approved_at": "2026-11-23T11:32:41+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    },
+    {
+      "slot_id": "ref_2b8e0f3f",
+      "kind": "scene",
+      "role": "end_state",
+      "clip_id": "clip_1d5536a5",
+      "scene_id": "scene_002",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 2 — end state",
+      "purpose": "The scene changes substantially between its start and end state; this key frame lets you review the intended end state. It is a review aid: the current video integrations accept only a first frame.",
+      "required": false,
+      "related_clip_ids": [],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_bde4118edc",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:10:04+00:00",
+          "started_at": "2026-11-23T11:10:04+00:00",
+          "finished_at": "2026-11-23T11:10:04+00:00",
+          "path": "references/ref_2b8e0f3f/rv_bde4118edc/upload.png",
+          "sha256": "86a68c1fc8884d618f0f0881211a2b790b89998dd46c72df25071fedb665db34",
+          "width": 1280,
+          "height": 720,
+          "filename": "clip_2_end_state.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "a6f61f996aa42b2a"
+        },
+        {
+          "version_id": "rv_fef868dba2",
+          "number": 2,
+          "request_id": "e05ae0d14a0f556b:0",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "End state: A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank. Setting: Wastewater treatment plant process line. Visible: Rectangular settling tank, Sludge layer. Camera: Wide side cutaway, Slightly elevated front view of the open tank side. Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials. Soft overcast daylight.",
+          "negative_prompt": "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T11:27:49+00:00",
+          "started_at": "2026-11-23T11:29:10+00:00",
+          "finished_at": "2026-11-23T11:30:20+00:00",
+          "path": "references/ref_2b8e0f3f/rv_fef868dba2/image.png",
+          "sha256": "1e93ebf1607389f66e74cd903a1a1a82ac8ca1b0ab050aad2d4cba9c80a7138c",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "a37af9578c163b8e"
+        }
+      ],
+      "approved_version_id": "rv_fef868dba2",
+      "approved_at": "2026-11-23T11:32:42+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    },
+    {
+      "slot_id": "ref_4fc8c4dd",
+      "kind": "scene",
+      "role": "first_frame",
+      "clip_id": "clip_600ecb63",
+      "scene_id": "scene_003",
+      "subject_type": null,
+      "subject_id": null,
+      "label": "Clip 3 — first frame",
+      "purpose": "Establishes the clip's opening composition. Once approved it is the first-frame input for image-to-video backends.",
+      "required": true,
+      "related_clip_ids": [],
+      "prompt_override": "Side cutaway of a deep rectangular concrete aeration tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is completely full of calm, opaque greyish-brown mixed liquor (wastewater with suspended biological floc), so the water is murky, not clear. A regular grid of round membrane disc air diffusers sits directly on the clean concrete floor, connected by a steel air header pipe; only a few first fine bubbles are starting to rise. No sludge layer, no outlet weir, no waterfall. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+      "negative_prompt_override": "clear water, sludge bed, settled sludge, waterfall, outlet weir, fountains, people, text, labels, watermark",
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_e417f5ce6c",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:10:21+00:00",
+          "started_at": "2026-11-23T11:10:21+00:00",
+          "finished_at": "2026-11-23T11:10:21+00:00",
+          "path": "references/ref_4fc8c4dd/rv_e417f5ce6c/upload.png",
+          "sha256": "f07757059431a6fa8b9c70d5cdd6982ba0526e98558cbc9e67b4c941156b2c80",
+          "width": 1280,
+          "height": 720,
+          "filename": "clip_3_first_frame.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": "f3464059e733bffc"
+        },
+        {
+          "version_id": "rv_ca9e6d9106",
+          "number": 2,
+          "request_id": "413b284601010104:0",
+          "source": "generated",
+          "provider": "grok",
+          "provider_label": "Grok Imagine Image 2 (via Runway API)",
+          "mock": false,
+          "status": "completed",
+          "prompt": "Side cutaway of a deep rectangular concrete aeration tank at a municipal wastewater treatment plant, front wall cut away to show the inside. The tank is completely full of calm, opaque greyish-brown mixed liquor (wastewater with suspended biological floc), so the water is murky, not clear. A regular grid of round membrane disc air diffusers sits directly on the clean concrete floor, connected by a steel air header pipe; only a few first fine bubbles are starting to rise. No sludge layer, no outlet weir, no waterfall. Grey concrete and galvanised steel, soft overcast daylight, paved grey plant yard and overcast sky in the background, photorealistic industrial look. No people, no text, no labels.",
+          "negative_prompt": "clear water, sludge bed, settled sludge, waterfall, outlet weir, fountains, people, text, labels, watermark",
+          "settings": {
+            "aspect_ratio": "16:9"
+          },
+          "created_at": "2026-11-23T11:39:26+00:00",
+          "started_at": "2026-11-23T11:39:26+00:00",
+          "finished_at": "2026-11-23T11:40:41+00:00",
+          "path": "references/ref_4fc8c4dd/rv_ca9e6d9106/image.png",
+          "sha256": "0b33e7b18d7594d9121fb2ed581b686cc0b1b30ff5e8e4f469e5b71d9c8d80e2",
+          "width": 1280,
+          "height": 720,
+          "filename": "image.png",
+          "error": null,
+          "cost": {
+            "estimated_cost_credits": 6,
+            "final_cost_credits": 6
+          },
+          "paid_provider_confirmed": true,
+          "scene_hash": "0d9464e5437e90c1"
+        }
+      ],
+      "approved_version_id": "rv_ca9e6d9106",
+      "approved_at": "2026-11-23T11:44:09+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    },
+    {
+      "slot_id": "ref_aa466521",
+      "kind": "subject",
+      "role": "subject",
+      "clip_id": null,
+      "scene_id": null,
+      "subject_type": "location",
+      "subject_id": "PLANT",
+      "label": "Location: Wastewater treatment plant process line",
+      "purpose": "Appears in 3 clips (Clip 1, Clip 2, Clip 3). An approved image is a shared visual anchor for reviewing consistency across those clips.",
+      "required": false,
+      "related_clip_ids": [
+        "clip_9812c02b",
+        "clip_1d5536a5",
+        "clip_600ecb63"
+      ],
+      "prompt_override": null,
+      "negative_prompt_override": null,
+      "provider": null,
+      "versions": [
+        {
+          "version_id": "rv_6cd79ac9a3",
+          "number": 1,
+          "request_id": null,
+          "source": "uploaded",
+          "provider": "upload",
+          "provider_label": "Uploaded by user",
+          "mock": false,
+          "status": "completed",
+          "prompt": null,
+          "negative_prompt": null,
+          "settings": {},
+          "created_at": "2026-11-23T11:10:17+00:00",
+          "started_at": "2026-11-23T11:10:17+00:00",
+          "finished_at": "2026-11-23T11:10:17+00:00",
+          "path": "references/ref_aa466521/rv_6cd79ac9a3/upload.png",
+          "sha256": "ae3e4bf1fcd44d54e1120641c1bf52c318a4cf6ccf6b7d597f3cd515558506b6",
+          "width": 1280,
+          "height": 720,
+          "filename": "location_wastewater_treatment_plant_process_line.png",
+          "error": null,
+          "cost": null,
+          "paid_provider_confirmed": false,
+          "scene_hash": null
+        }
+      ],
+      "approved_version_id": "rv_6cd79ac9a3",
+      "approved_at": "2026-11-23T11:10:54+00:00",
+      "skipped": false,
+      "skip_reason": "",
+      "archived": false,
+      "archived_reason": "",
+      "created_at": "2026-11-23T11:08:50+00:00"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-11-23T11:08:32+00:00",
+      "event": "project_created",
+      "detail": "Wastewater – Grok"
+    },
+    {
+      "at": "2026-11-23T11:08:44+00:00",
+      "event": "storyboard_uploaded",
+      "detail": "wastewater_treatment_basic_ai_video.json: 3 scenes"
+    },
+    {
+      "at": "2026-11-23T11:08:50+00:00",
+      "event": "references_planned",
+      "detail": "{\"added\": 6, \"archived\": 0, \"restored\": 0}"
+    },
+    {
+      "at": "2026-11-23T11:09:45+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_ca8cd1a1\", \"version_id\": \"rv_e5347c5de9\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:00+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_f7e06217\", \"version_id\": \"rv_3fa11cf9ad\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:04+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_2b8e0f3f\", \"version_id\": \"rv_bde4118edc\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:17+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_aa466521\", \"version_id\": \"rv_6cd79ac9a3\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:21+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_4fc8c4dd\", \"version_id\": \"rv_e417f5ce6c\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:32+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_ca8cd1a1\", \"version_id\": \"rv_e5347c5de9\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_9812c02b\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:46+00:00",
+      "event": "reference_uploaded",
+      "detail": "{\"slot_id\": \"ref_e4c5e255\", \"version_id\": \"rv_091cf2c555\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:48+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_e4c5e255\", \"version_id\": \"rv_091cf2c555\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:49+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_f7e06217\", \"version_id\": \"rv_3fa11cf9ad\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_1d5536a5\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:50+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_2b8e0f3f\", \"version_id\": \"rv_bde4118edc\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:53+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_4fc8c4dd\", \"version_id\": \"rv_e417f5ce6c\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_600ecb63\"}"
+    },
+    {
+      "at": "2026-11-23T11:10:54+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_aa466521\", \"version_id\": \"rv_6cd79ac9a3\"}"
+    },
+    {
+      "at": "2026-11-23T11:11:49+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 1 v1 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:12:46+00:00",
+      "event": "generation_completed",
+      "detail": "gen_0e01fb3ced"
+    },
+    {
+      "at": "2026-11-23T11:14:03+00:00",
+      "event": "clip_approved",
+      "detail": "Clip 1"
+    },
+    {
+      "at": "2026-11-23T11:14:24+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 2 v1 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:15:16+00:00",
+      "event": "generation_completed",
+      "detail": "gen_3ff517240e"
+    },
+    {
+      "at": "2026-11-23T11:18:12+00:00",
+      "event": "clip_rejected",
+      "detail": "Clip 2"
+    },
+    {
+      "at": "2026-11-23T11:21:04+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 2 v2 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:22:02+00:00",
+      "event": "generation_completed",
+      "detail": "gen_1260cb007e"
+    },
+    {
+      "at": "2026-11-23T11:25:39+00:00",
+      "event": "clip_edited",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-23T11:25:39+00:00",
+      "event": "reference_slot_edited",
+      "detail": "{\"slot_id\": \"ref_f7e06217\"}"
+    },
+    {
+      "at": "2026-11-23T11:26:46+00:00",
+      "event": "reference_unapproved",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-23T11:27:35+00:00",
+      "event": "references_queued",
+      "detail": "1 image(s)"
+    },
+    {
+      "at": "2026-11-23T11:27:49+00:00",
+      "event": "references_queued",
+      "detail": "1 image(s)"
+    },
+    {
+      "at": "2026-11-23T11:27:59+00:00",
+      "event": "reference_unapproved",
+      "detail": "{\"changed\": true}"
+    },
+    {
+      "at": "2026-11-23T11:29:32+00:00",
+      "event": "references_queued",
+      "detail": "1 image(s)"
+    },
+    {
+      "at": "2026-11-23T11:32:41+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_f7e06217\", \"version_id\": \"rv_4e5cdb322c\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_1d5536a5\"}"
+    },
+    {
+      "at": "2026-11-23T11:32:42+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_2b8e0f3f\", \"version_id\": \"rv_fef868dba2\"}"
+    },
+    {
+      "at": "2026-11-23T11:33:51+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 2 v3 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:34:44+00:00",
+      "event": "generation_completed",
+      "detail": "gen_8ab8fabf7d"
+    },
+    {
+      "at": "2026-11-23T11:35:02+00:00",
+      "event": "clip_approved",
+      "detail": "Clip 2"
+    },
+    {
+      "at": "2026-11-23T11:35:09+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 3 v1 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:36:14+00:00",
+      "event": "generation_completed",
+      "detail": "gen_181fc8122f"
+    },
+    {
+      "at": "2026-11-23T11:38:17+00:00",
+      "event": "clip_rejected",
+      "detail": "Clip 3"
+    },
+    {
+      "at": "2026-11-23T11:38:28+00:00",
+      "event": "clip_edited",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-23T11:38:28+00:00",
+      "event": "reference_slot_edited",
+      "detail": "{\"slot_id\": \"ref_4fc8c4dd\"}"
+    },
+    {
+      "at": "2026-11-23T11:39:14+00:00",
+      "event": "reference_unapproved",
+      "detail": "{\"changed\": true, \"approval_invalidated\": false, \"downstream_flagged\": []}"
+    },
+    {
+      "at": "2026-11-23T11:39:26+00:00",
+      "event": "references_queued",
+      "detail": "1 image(s)"
+    },
+    {
+      "at": "2026-11-23T11:44:09+00:00",
+      "event": "reference_approved",
+      "detail": "{\"slot_id\": \"ref_4fc8c4dd\", \"version_id\": \"rv_ca9e6d9106\", \"approval_invalidated\": false, \"downstream_flagged\": [], \"first_frame_for_clip\": \"clip_600ecb63\"}"
+    },
+    {
+      "at": "2026-11-23T11:47:50+00:00",
+      "event": "generation_queued",
+      "detail": "Clip 3 v2 via Grok Imagine Video (via Runway API)"
+    },
+    {
+      "at": "2026-11-23T11:48:41+00:00",
+      "event": "generation_completed",
+      "detail": "gen_e9a091b224"
+    },
+    {
+      "at": "2026-11-23T11:48:56+00:00",
+      "event": "clip_approved",
+      "detail": "Clip 3"
+    },
+    {
+      "at": "2026-11-23T11:49:02+00:00",
+      "event": "compile_queued",
+      "detail": "v1"
+    }
+  ]
+}

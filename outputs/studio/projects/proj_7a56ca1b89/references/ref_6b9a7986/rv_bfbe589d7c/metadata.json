@@ -1,0 +1,23 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "The same person as @rahul: identical face, hairstyle, skin tone, age and build; only the outfit and accessories are as described here. Stylised 3D animated cartoon character, Pixar-style animated feature film render, not photorealistic, smooth clean shading, expressive eyes, crisp sharp focus, soft studio lighting. A single full-body portrait of ONE man standing alone, front view, whole body from head to shoes visible, plain light grey background, no text, no letters, no extra views or panels. Rahul exactly as in the reference: same young clean-shaven face with NO moustache and NO beard, same wavy black hair, same slim tall build, same friendly smile. He wears the same light-blue long-sleeve formal shirt and navy-blue formal trousers, plus a white safety helmet on his head, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes over the shirt, a visitor pass on a green lanyard around his neck, black safety shoes. No bag. Natural slim healthy proportions.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c59d2603\\rv_3692c798cd\\upload.png",
+        "tag": "rahul",
+        "sha256": "e04b73ed8d21defeb02d02c81204c595a818961469da7a4934763bedd5f602f8"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T06:46:07.856879+00:00",
+  "status": "completed",
+  "task_id": "9619cc89-c735-4d2e-bac7-eda1f8ca6642",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+  "completed_at_utc": "2026-12-03T06:46:34.954395+00:00"
+}

@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "Stylised 3D animated cartoon character, Pixar-style animated feature film render, not photorealistic, smooth clean shading, expressive eyes, crisp sharp focus, soft studio lighting. A single full-body portrait of ONE man standing alone, front view, whole body from head to shoes visible, plain light grey background, no text, no letters, no extra views or panels. Mohan, the host: Indian man about 40 years old, slim and fit with a flat stomach, average build, medium height, medium-brown skin, oval face with a defined jaw, neat short black moustache, dark rectangular-frame glasses, short neat black hair greying at the temples, calm confident smile. He wears a navy-blue formal shirt with long sleeves reaching the wrists, buttoned cuffs, a pen in the chest pocket, tucked into charcoal-grey formal trousers, black belt, black polished formal shoes, silver wristwatch. Natural healthy proportions, a professional manager look. Avoid: duplicate person, second figure, text, letters, logo.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:50:13.535998+00:00",
+  "status": "completed",
+  "task_id": "8f050e43-e60e-46ce-ad29-7736f05dc7cd",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3070a5b3\\rv_ed41b5501b\\image.png",
+  "completed_at_utc": "2026-12-03T06:50:44.935240+00:00"
+}

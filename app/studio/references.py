@@ -68,10 +68,11 @@ MAX_PROMPT_CHARACTERS = 4000
 MAX_REFERENCE_UPLOAD_BYTES = 15 * 1024 * 1024
 ASPECT_TOLERANCE = 0.02
 GROK_IMAGE_PROMPT_LIMIT = 2500
+GEN4_IMAGE_PROMPT_LIMIT = 1000
 STABLE_DIFFUSION_TOKEN_LIMIT = 75
 _IMAGE_FORMATS = {"PNG": ".png", "JPEG": ".jpg", "WEBP": ".webp"}
 # Providers whose documented prompt budget the pipeline builders know.
-PROMPT_BUDGET_PROVIDERS = frozenset({"grok", "stable_diffusion"})
+PROMPT_BUDGET_PROVIDERS = frozenset({"grok", "gen4_image", "stable_diffusion"})
 
 
 # ---------------------------------------------------------------------------
@@ -200,13 +201,51 @@ def planned_slots(project: Project) -> list[dict[str, Any]]:
         "prop": _shell_items(project, "props"),
     }
     clip_names = {c.clip_id: c.name for c in project.clips}
-    for (subject_type, subject_id), clip_ids in sorted(
-        _subject_uses(project).items()
-    ):
-        if len(clip_ids) < 2:
+    uses = _subject_uses(project)
+    # A character variant's sheet is drawn from its base character, so the
+    # base needs a slot even when no clip names it directly.
+    from app.studio.cast import character_base
+
+    for (subject_type, subject_id) in list(uses):
+        if subject_type == "character":
+            base = character_base(project, subject_id)
+            if base:
+                uses.setdefault(("character", base), [])
+    for (subject_type, subject_id), clip_ids in sorted(uses.items()):
+        # Characters and locations are cast references for every keyframe
+        # they appear in, so one use is enough; props need two (shared anchor).
+        if subject_type == "prop" and len(clip_ids) < 2:
             continue
         item = names[subject_type].get(subject_id, {})
         name = item.get("name", subject_id)
+        same_name = [
+            other for other_id, other in names[subject_type].items()
+            if other_id != subject_id and other.get("name") == name
+        ]
+        if same_name:
+            # Variants of one person share a name; tell the slots apart.
+            name = f"{name} ({item.get('role') or subject_id})"
+        if clip_ids:
+            purpose = (
+                f"Appears in {len(clip_ids)} clip(s) ("
+                + ", ".join(clip_names[c] for c in clip_ids)
+                + "). Once approved, it is attached as a reference to every "
+                "keyframe of those clips so the "
+                + ("person" if subject_type == "character" else "subject")
+                + " stays the same."
+            )
+        else:
+            purpose = (
+                "Base look for a variant of this character; its approved image "
+                "is the reference the variant's sheet is drawn from."
+            )
+        if subject_type == "prop":
+            purpose = (
+                f"Appears in {len(clip_ids)} clips ("
+                + ", ".join(clip_names[c] for c in clip_ids)
+                + "). An approved image is a shared visual anchor for "
+                "reviewing consistency across those clips."
+            )
         plan.append(
             {
                 "key": ("subject", subject_type, subject_id),
@@ -217,10 +256,7 @@ def planned_slots(project: Project) -> list[dict[str, Any]]:
                 "related_clip_ids": clip_ids,
                 "label": f"{subject_type.capitalize()}: {name}",
                 "required": False,
-                "purpose": f"Appears in {len(clip_ids)} clips ("
-                + ", ".join(clip_names[c] for c in clip_ids)
-                + "). An approved image is a shared visual anchor for "
-                "reviewing consistency across those clips.",
+                "purpose": purpose,
             }
         )
     return plan
@@ -282,7 +318,7 @@ def plan_out_of_date(project: Project) -> bool:
 # ---------------------------------------------------------------------------
 
 
-def _fit(parts: list[str], provider: str) -> str:
+def _fit(parts: list[str], provider: str, room: int = 0) -> str:
     """Add prompt parts in priority order while they fit the provider limit."""
     prompt = ""
     for part in parts:
@@ -290,6 +326,8 @@ def _fit(parts: list[str], provider: str) -> str:
             continue
         candidate = _join(prompt, part) if prompt else _join(part)
         length, limit, _unit = prompt_length(provider, candidate)
+        if limit is not None and provider == "gen4_image":
+            limit -= room  # room for the sentence naming references
         if limit is not None and length is not None and length > limit:
             if not prompt:  # never return an empty prompt
                 prompt = candidate
@@ -333,6 +371,12 @@ def compiled_prompt(
         if slot.kind == "subject":
             return _subject_prompt(project, slot, provider, style)
         clip = bd.find_clip_any(project, slot.clip_id or "")
+        if slot.role == "first_frame" and (
+            provider == "gen4_image"
+            # The offline mock stands in for the configured provider.
+            or (provider == "mock" and app_config.IMAGE_PROVIDER == "gen4_image")
+        ):
+            return _reference_scene_prompt(project, clip, provider, style)
         if slot.role == "first_frame":
             from app.assets.image_generator import (
                 build_initial_scene_image_prompt,
@@ -381,6 +425,7 @@ def compiled_prompt(
                 location.get("lighting", ""),
             ],
             provider,
+            CAST_SENTENCE_ROOM,
         )
         return {
             "text": text,
@@ -398,23 +443,82 @@ def compiled_prompt(
         }
 
 
+#: Characters of room the scene prompt leaves for the cast sentence.
+CAST_SENTENCE_ROOM = 320
+#: Room a character sheet leaves for "The same person as @base: ...".
+SUBJECT_SENTENCE_ROOM = 180
+
+
+def _reference_scene_prompt(
+    project: Project, clip: Any, provider: str, style: str
+) -> dict[str, Any]:
+    """A compact first-frame prompt for reference-driven models.
+
+    The people and the place come from the attached cast images, so the
+    prompt spends its budget on what only text can say: the moment, the
+    action, who stands where, the camera and the style."""
+    scene = clip.scene
+    locations = _shell_items(project, "locations")
+    characters = _shell_items(project, "characters")
+    location = locations.get(scene.get("location_id"), {})
+    continuity = scene.get("continuity") or {}
+    camera = scene.get("camera") or {}
+    names = [
+        characters[c].get("name", c)
+        for c in scene.get("character_ids", [])
+        if c in characters
+    ]
+    parts = [
+        scene.get("visual_description", ""),
+        f"Opening moment: {continuity.get('required_start_state', '')}"
+        if continuity.get("required_start_state") else "",
+        f"Camera: {camera.get('shot_type', '')}, {camera.get('angle', '')}".rstrip(", "),
+        f"People in frame: {', '.join(names)}" if names else "No people in frame",
+        f"Setting: {location.get('name', '')}. {location.get('description', '')}"
+        if location else "",
+        style,
+        location.get("lighting", ""),
+        scene.get("visual_continuity", ""),
+    ]
+    limit = GEN4_IMAGE_PROMPT_LIMIT - CAST_SENTENCE_ROOM
+    text = ""
+    for part in parts:
+        if not part or not part.strip():
+            continue
+        candidate = _join(text, part) if text else _join(part)
+        if len(candidate) > limit:
+            if not text:
+                text = candidate[:limit]
+            continue
+        text = candidate
+    return {
+        "text": text,
+        "negative": scene.get("negative_prompt") or None,
+        "source": "Compact scene prompt for a reference-driven model: the "
+        "approved cast images carry each person's and the place's look.",
+    }
+
+
 def _subject_prompt(
     project: Project, slot: ReferenceSlot, provider: str, style: str
 ) -> dict[str, Any]:
     if slot.subject_type == "character":
         item = _shell_items(project, "characters").get(slot.subject_id or "", {})
         look = item.get("appearance", {})
+        # The project style leads: image models weight the start of a
+        # prompt most, and a character sheet without it drifts to a photo.
         parts = [
-            f"Character reference of {item.get('name', slot.subject_id)}, "
-            "full figure, neutral background",
+            style,
+            f"Character sheet of {item.get('name', slot.subject_id)}: one person "
+            "shown once, full figure head to shoes, front view, plain light grey "
+            "background",
             look.get("physical_description", ""),
+            look.get("facial_features", ""),
             look.get("clothing", ""),
             look.get("hair", ""),
-            look.get("wardrobe_anchor", ""),
             look.get("distinctive_features", ""),
             f"eyes {look['eye_color']}" if look.get("eye_color") else "",
-            look.get("facial_features", ""),
-            style,
+            look.get("wardrobe_anchor", ""),
         ]
         negative = "multiple people, duplicate person, text, watermark"
     elif slot.subject_type == "prop":
@@ -430,16 +534,18 @@ def _subject_prompt(
     else:
         item = _shell_items(project, "locations").get(slot.subject_id or "", {})
         parts = [
+            item.get("visual_style", "") or style,
             f"Environment reference of {item.get('name', slot.subject_id)}, "
             "wide establishing view, no people",
             item.get("description", ""),
             item.get("lighting", ""),
             item.get("continuity_anchor", ""),
-            item.get("visual_style", "") or style,
         ]
         negative = "people, text, watermark"
+    # A variant's sheet is prefixed with one sentence naming its base image.
+    room = SUBJECT_SENTENCE_ROOM if slot.subject_type == "character" else 0
     return {
-        "text": _fit(parts, provider),
+        "text": _fit(parts, provider, room),
         "negative": negative,
         "source": f"Composed from the storyboard {slot.subject_type} definition.",
     }
@@ -477,6 +583,8 @@ def prompt_length(provider: str, text: str) -> tuple[int | None, int | None, str
     """Measured length, provider limit and unit (None when not applicable)."""
     if provider == "grok":
         return len(text.encode("utf-16-le")) // 2, GROK_IMAGE_PROMPT_LIMIT, "UTF-16 code units"
+    if provider == "gen4_image":
+        return len(text), GEN4_IMAGE_PROMPT_LIMIT, "characters"
     if provider == "stable_diffusion":
         try:
             from app.assets.image_generator import _token_count
@@ -504,6 +612,7 @@ def available_providers(mock_mode: bool) -> list[dict[str, Any]]:
                 "negative_prompt": True,
                 "detail": "Mock provider mode: no image provider is contacted.",
                 "cost": "None.",
+                "references": "tagged",
             }
         ]
     sd_ok = all(
@@ -522,6 +631,7 @@ def available_providers(mock_mode: bool) -> list[dict[str, Any]]:
             f"{STABLE_DIFFUSION_TOKEN_LIMIT}-token prompt limit."
             + ("" if sd_ok else " Not installed in this environment."),
             "cost": "No provider charge (local compute).",
+            "references": "none",
         },
         {
             "id": "grok",
@@ -534,9 +644,23 @@ def available_providers(mock_mode: bool) -> list[dict[str, Any]]:
             "grok_imagine_image_2; "
             f"{GROK_IMAGE_PROMPT_LIMIT} UTF-16 prompt limit."
             + ("" if secret else " RUNWAYML_API_SECRET is not configured."),
-            "cost": "Billable. Runway publishes no pre-submit price for this "
-            "model; its estimate and final credit cost are recorded after "
-            "submission.",
+            "cost": "Billable: 4–8 credits per image plus 1 per reference "
+            "image (Runway API pricing).",
+            "references": "untagged",
+        },
+        {
+            "id": "gen4_image",
+            "label": "Gen-4 Image 1080p (via Runway API)",
+            "available": secret,
+            "billable": True,
+            "negative_prompt": False,
+            "detail": "Runway /v1/text_to_image with model gen4_image at 1080p. "
+            "Built for consistency: approved character and location images "
+            "are attached as @tagged references. "
+            f"{GEN4_IMAGE_PROMPT_LIMIT}-character prompt limit."
+            + ("" if secret else " RUNWAYML_API_SECRET is not configured."),
+            "cost": "Billable: 8 credits per 1080p image (Runway API pricing).",
+            "references": "tagged",
         },
     ]
 
@@ -561,6 +685,56 @@ def _provider(mock_mode: bool, provider_id: str | None) -> dict[str, Any]:
         "of: " + ", ".join(p["id"] for p in providers if p["available"]),
         status=422,
     )
+
+
+def _cast_plan(
+    project: Project,
+    slot: ReferenceSlot,
+    provider: dict[str, Any],
+    base: dict[str, Any] | None,
+) -> list[dict[str, Any]]:
+    """Approved cast images to attach for this provider and slot."""
+    from app.studio.cast import cast_for_slot
+
+    support = provider.get("references", "none")
+    if support == "none":
+        return []
+    if base is not None and support != "tagged":
+        # Untagged edit mode edits one image; extra images would be ambiguous.
+        return []
+    refs = cast_for_slot(project, slot, reserved=1 if base is not None else 0)
+    keep = ("subject_type", "subject_id", "name", "tag", "path", "sha256")
+    return [{k: r[k] for k in keep} for r in refs]
+
+
+def _with_cast(
+    text: str,
+    slot: ReferenceSlot,
+    provider: dict[str, Any],
+    base: dict[str, Any] | None,
+    cast: list[dict[str, Any]],
+) -> str:
+    """Prefix the prompt with the sentence that names each reference."""
+    from app.studio.cast import cast_instruction
+
+    tagged = provider.get("references") == "tagged"
+    lead = ""
+    if base is not None and tagged:
+        # Tagged models have no edit switch: the first frame is a reference
+        # named @start and the instruction refers to it.
+        text = text.replace("Edit this exact image", "Edit the image @start", 1)
+    if cast and slot.kind == "subject":
+        ref = cast[0]
+        handle = f"@{ref['tag']}" if tagged else "the reference image"
+        lead = (
+            f"The same person as {handle}: identical face, hairstyle, skin tone, "
+            "age and build; only the outfit and accessories are as described here."
+        )
+    elif cast:
+        lead = cast_instruction(cast, tagged=tagged)
+    if lead and lead not in text:
+        text = f"{lead} {text}"
+    return text
 
 
 # ---------------------------------------------------------------------------
@@ -737,7 +911,7 @@ class ReferenceManager:
                 "invalid_request", "A prompt can only be supplied for one slot.", status=422
             )
 
-        prepared: list[tuple[ReferenceSlot, dict[str, Any], str, str | None, str, dict[str, Any] | None]] = []
+        prepared: list[tuple[ReferenceSlot, dict[str, Any], str, str | None, str, dict[str, Any] | None, list[dict[str, Any]]]] = []
         for slot in targets:
             if slot.archived:
                 raise Conflict("slot_archived", f"{slot.label} is archived.")
@@ -769,6 +943,9 @@ class ReferenceManager:
             text = text.strip()
             if not text:
                 raise StudioError("prompt_empty", "The prompt is empty.", status=422)
+            base = edit_base(project, slot)
+            cast = _cast_plan(project, slot, provider, base)
+            text = _with_cast(text, slot, provider, base, cast)
             length, limit, unit = prompt_length(provider["id"], text)
             if limit is not None and length is not None and length > limit:
                 raise StudioError(
@@ -778,12 +955,11 @@ class ReferenceManager:
                     status=422,
                     details={"slot_id": slot.slot_id, "length": length, "limit": limit},
                 )
-            base = edit_base(project, slot)
             if base is not None:
                 # Editing keeps everything not named; an "Avoid" list adds nothing.
                 negative = None
             text, negative_handling = apply_negative_prompt(provider, text, negative)
-            prepared.append((slot, provider, text, negative, negative_handling, base))
+            prepared.append((slot, provider, text, negative, negative_handling, base, cast))
 
         billable = [item[1] for item in prepared if item[1]["billable"]]
         if billable and not confirm_paid:
@@ -797,7 +973,7 @@ class ReferenceManager:
 
         queued: list[dict[str, str]] = []
         with self.store.locked(project_id) as locked:
-            for index, (slot, provider, text, negative, negative_handling, base) in enumerate(prepared):
+            for index, (slot, provider, text, negative, negative_handling, base, cast) in enumerate(prepared):
                 slot = self.find_slot(locked, slot.slot_id)
                 if any(v.status in REFERENCE_ACTIVE_STATUSES for v in slot.versions):
                     raise Conflict("reference_busy", f"{slot.label} is already generating.")
@@ -819,6 +995,7 @@ class ReferenceManager:
                         "aspect_ratio": _aspect(locked),
                         "negative_prompt_handling": negative_handling,
                         **({"edit_from": base} if base else {}),
+                        **({"cast": cast} if cast else {}),
                     },
                     created_at=utc_now(),
                     paid_provider_confirmed=bool(confirm_paid and provider["billable"]),
@@ -870,6 +1047,15 @@ class ReferenceManager:
                         "The image this keyframe edits is missing or has changed; "
                         "approve the first frame again and regenerate."
                     )
+            references: list[tuple[Path, str]] = []
+            for ref in version.settings.get("cast") or []:
+                ref_path = self.store.resolve(project_id, ref["path"])
+                if not ref_path.is_file() or _sha256(ref_path.read_bytes()) != ref["sha256"]:
+                    raise RuntimeError(
+                        f"The approved reference image of {ref.get('name', ref['tag'])} "
+                        "is missing or has changed; approve it again and regenerate."
+                    )
+                references.append((ref_path, ref["tag"]))
             if version.provider == "mock":
                 from app.studio.mock_providers import write_mock_edit, write_mock_image
 
@@ -885,6 +1071,9 @@ class ReferenceManager:
                     metadata,
                     json.dumps(
                         {"provider": "mock", "prompt": version.prompt,
+                         "references": [
+                             {"path": str(path), "tag": tag} for path, tag in references
+                         ],
                          "note": "Offline test pattern; no provider was called."},
                         indent=2,
                     ).encode("utf-8"),
@@ -900,6 +1089,7 @@ class ReferenceManager:
                     metadata_path=metadata,
                     provider_name=version.provider,
                     **({"edit_from": base_path} if base_path is not None else {}),
+                    **({"references": references} if references else {}),
                 )
             if not output.is_file():
                 raise RuntimeError("The provider returned without writing an image.")
@@ -1315,6 +1505,12 @@ def references_view(
         [clip.name for clip in project.clips],
     )
     lint_by_scene = {item["scene_id"]: item for item in lint}
+    # Warn about unapproved cast only once the project uses cast images.
+    using_cast = any(
+        s.kind == "subject" and s.subject_type in ("character", "location")
+        and s.approved_version_id and not s.archived
+        for s in project.reference_slots
+    )
     slots = []
     for slot in project.reference_slots:
         provider_for_prompt = (
@@ -1329,6 +1525,21 @@ def references_view(
             else {"text": None}
         )
         effective = slot.prompt_override or compiled.get("text")
+        provider_info = next(
+            (p for p in providers if p["id"] == provider_for_prompt),
+            {"id": provider_for_prompt, "references": "none"},
+        )
+        cast: list[dict[str, Any]] = []
+        cast_missing: list[str] = []
+        if not slot.archived:
+            from app.studio.cast import missing_cast
+
+            base = edit_base(project, slot)
+            cast = _cast_plan(project, slot, provider_info, base)
+            if effective:
+                effective = _with_cast(effective, slot, provider_info, base, cast)
+            if provider_info.get("references", "none") != "none":
+                cast_missing = missing_cast(project, slot)
         length, limit, unit = (
             prompt_length(provider_for_prompt, effective) if effective else (None, None, "")
         )
@@ -1338,10 +1549,19 @@ def references_view(
             if clip is not None and slot.role == "first_frame" and not slot.archived
             else None
         )
+        warnings = [finding["message"]] if finding else []
+        if cast_missing and not slot.approved_version_id and using_cast:
+            warnings.append(
+                "Not approved yet, so not used as a reference: "
+                + ", ".join(cast_missing)
+                + ". Approve the cast images first to keep people and places consistent."
+            )
         slots.append(
             {
                 **slot.model_dump(mode="json", exclude={"versions"}),
-                "warnings": [finding["message"]] if finding else [],
+                "warnings": warnings,
+                "cast": [{"name": r["name"], "tag": r["tag"], "subject_type": r["subject_type"]} for r in cast],
+                "sent_prompt": effective,
                 "clip_name": clip.name if clip else None,
                 "versions": [version_view(slot, v) for v in slot.versions],
                 "compiled_prompt": compiled,

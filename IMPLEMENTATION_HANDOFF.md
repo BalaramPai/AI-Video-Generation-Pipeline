@@ -615,3 +615,45 @@ their own clips (below).
     filling.
   * Both actions were rewritten as single sentences, because the director
     turns a second sentence into "Then …".
+
+## 12. Session 6 (2026-12-03): cast references (character consistency)
+
+The client's complaint about their earlier AI clips was that "the dress and
+appearance keep changing, and all the characters look the same". Keyframes
+were drawn from text alone, so every image re-invented each person.
+
+* `app/studio/cast.py`, a generic module: approved subject images
+  (characters and locations) are attached to every keyframe of the clips that
+  name that subject (`character_ids`, `location_id`).
+  * Characters come first, then the location, up to 3 references (the Runway
+    limit). An end keyframe that is edited from the first frame keeps one
+    place for `@start`.
+  * The prompt is prefixed with one sentence naming each reference.
+  * An image that changed after approval is refused, not silently used.
+* Character variants: `Character.reference_character_id` (optional
+  storyboard field). The variant's sheet (the same person in PPE, for
+  example) is generated from the approved base image.
+* Subject slots are now planned for every character and location used by
+  at least one clip, plus the base of any variant; props still need 2 uses.
+  Variants that share a name are labelled with their role.
+* Image provider `gen4_image` (Runway Gen-4 Image, 1080p, 8 credits) sends
+  tagged references (`@tag`). Grok sends untagged references and names them
+  by position. Stable Diffusion ignores them. Set `IMAGE_PROVIDER=gen4_image`.
+* Reference data URIs over 5 MiB are re-encoded as JPEG.
+* Kling 3.0 Pro (1080p): priced at 12 credits/s and sent silent.
+* UI: the reference card lists "Cast references attached". A warning names
+  subjects that aren't approved yet.
+* Tests: `tests/studio/test_cast.py` (7).
+* First project: `storyboards/cargill/cargill_visitor_scenarios.json`, with
+  5 animated scenarios as 10 shots (56 s), 6 characters including 2 PPE
+  variants, and 4 locations. The client's Rahul image is in
+  `storyboards/cargill/refs/`.
+
+### Session 6b: reference prompts lead with the style
+
+- Character, location and scene reference prompts now put the project's visual style first. Image models weight the start of a prompt most. When the style came last, Gen-4 dropped it while fitting to 1000 characters and drew photoreal people.
+- Character sheets order the parts as: style, header, build, face, clothing, hair, distinctive features, eyes, wardrobe anchor. Clothing now survives the fit.
+- `_fit(parts, provider, room)` takes the space to reserve explicitly:
+  - `SUBJECT_SENTENCE_ROOM = 180` for the "same person as @base" sentence on variant sheets;
+  - `CAST_SENTENCE_ROOM = 320` for keyframes.
+- The Cargill storyboard has a shorter 3D style, fit builds and "photograph, overweight, chubby" in its negative prompts.

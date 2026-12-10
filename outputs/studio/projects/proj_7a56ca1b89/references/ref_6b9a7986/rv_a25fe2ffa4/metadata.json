@@ -1,0 +1,16 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "3D animated cartoon CGI render like a modern animated feature film, not photorealistic; natural healthy proportions, smooth shading, crisp sharp focus. Character sheet of Rahul: one person shown once, full figure head to shoes, front view, plain light grey background. Indian man about 35 years old, slim and tall, warm medium-brown skin. slim oval face, clean-shaven, thick dark eyebrows, friendly smile. the same light-blue long-sleeve formal shirt and navy-blue trousers, plus a white safety helmet, a fluorescent yellow-green high-visibility safety vest with silver reflective stripes, a visitor pass in a clear card holder on a green lanyard, black safety shoes; no bag. short black hair with soft waves, mostly covered by the helmet. white helmet, yellow-green vest, visitor lanyard. eyes dark brown. Avoid: multiple people, duplicate person, text, watermark.",
+    "ratio": "1920:1080"
+  },
+  "submitted_at_utc": "2026-12-03T06:40:50.312543+00:00",
+  "status": "completed",
+  "task_id": "23ec0c6b-e706-4e33-ae73-57685baea8a0",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_a25fe2ffa4\\image.png",
+  "completed_at_utc": "2026-12-03T06:41:21.671852+00:00"
+}

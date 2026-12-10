@@ -1,0 +1,160 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "galvanised steel",
+      "muted brown wastewater",
+      "clearer blue-green water"
+    ]
+  },
+  "project": {
+    "title": "How a Wastewater Treatment Plant Works",
+    "description": "A short explainer following wastewater through preliminary screening, primary sedimentation and biological aeration (AI-video variant without Blender geometry).",
+    "duration_seconds": 17,
+    "aspect_ratio": "16:9",
+    "visual_style": "Photorealistic industrial footage of a municipal wastewater treatment plant; grey concrete, galvanised steel, murky grey-brown wastewater becoming clearer; soft overcast daylight; paved grey plant yard"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "PLANT",
+      "name": "Wastewater treatment plant process line",
+      "description": "Outdoor concrete treatment units connected in a straight process line on a paved grey yard under an overcast sky.",
+      "lighting": "Soft overcast daylight",
+      "visual_style": "Photorealistic industrial look, grey concrete and galvanised steel",
+      "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+    }
+  ],
+  "props": [
+    {
+      "id": "INLET_CHANNEL",
+      "name": "Inlet channel",
+      "description": "Open concrete channel carrying incoming wastewater",
+      "continuity_anchor": "Grey concrete channel with brown water"
+    },
+    {
+      "id": "BAR_SCREEN",
+      "name": "Bar screen",
+      "description": "Row of vertical galvanised steel bars across the channel",
+      "continuity_anchor": "Six evenly spaced steel bars"
+    },
+    {
+      "id": "SCREENINGS",
+      "name": "Screened debris",
+      "description": "Plastic bottle, rag and twig caught on the bar screen"
+    },
+    {
+      "id": "SETTLING_TANK",
+      "name": "Rectangular settling tank",
+      "description": "Long open concrete tank with an outlet weir",
+      "continuity_anchor": "Long grey concrete tank, weir at the far end"
+    },
+    {
+      "id": "SLUDGE",
+      "name": "Sludge layer",
+      "description": "Dark brown settled solids on the tank floor"
+    },
+    {
+      "id": "AERATION_TANK",
+      "name": "Aeration tank",
+      "description": "Deep open concrete tank holding greyish-brown mixed liquor",
+      "continuity_anchor": "Grey concrete tank matching the settling tank"
+    },
+    {
+      "id": "AIR_DIFFUSERS",
+      "name": "Air diffusers",
+      "description": "Grid of disc diffusers on the aeration tank floor releasing fine bubbles"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_001",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "INLET_CHANNEL",
+        "BAR_SCREEN",
+        "SCREENINGS"
+      ],
+      "action": "Wastewater flows down the inlet channel; a bar screen catches drifting debris while the water passes into the screening chamber.",
+      "visual_description": "Cutaway of an open concrete inlet channel with brown wastewater flowing toward a vertical steel bar screen; a bottle, rag and twig stop at the bars.",
+      "camera": {
+        "shot_type": "Wide three-quarter cutaway",
+        "angle": "Elevated oblique from the front-left",
+        "movement": "Slow push-in toward the bar screen",
+        "lens": "32 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "Plant yard in soft overcast daylight; inlet channel and screening chamber visible.",
+        "required_start_state": "Wastewater carrying drifting debris enters the upstream end of the inlet channel.",
+        "ending_state": "Screened wastewater without large debris leaves the screening chamber toward the settling tank; debris remains held at the bar screen."
+      },
+      "blocking": "Keep the whole bar screen and the channel in frame.",
+      "shot_intent": "Show large debris being separated from the water.",
+      "visual_continuity": "Same paved grey plant yard, overcast sky, grey concrete and galvanised steel in all three scenes.",
+      "negative_prompt": "people, text, labels, logos, debris passing through the screen"
+    },
+    {
+      "id": "scene_002",
+      "previous_scene_id": "scene_001",
+      "duration_seconds": 6,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "SETTLING_TANK",
+        "SLUDGE"
+      ],
+      "action": "Murky wastewater flows gently from the inlet pipe into the tank; suspended particles sink slowly and individually through the water to the floor, the sludge layer thickens gradually, and the upper water turns visibly clearer before spilling over the weir.",
+      "visual_description": "Side cutaway of a long concrete settling tank filled with murky grey-brown water; small dark particles drift slowly down through the water onto a thin sludge layer, while the water near the surface clears and spills over the outlet weir.",
+      "camera": {
+        "shot_type": "Wide side cutaway",
+        "angle": "Slightly elevated front view of the open tank side",
+        "movement": "Locked cutaway view",
+        "lens": "30 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "Same plant yard and daylight; settling tank downstream of the screening chamber.",
+        "required_start_state": "Murky screened wastewater fills the settling tank with fine solids suspended throughout; only a thin sludge layer covers the floor.",
+        "ending_state": "A sludge layer covers the tank floor and clearer water spills over the outlet weir toward the aeration tank."
+      },
+      "blocking": "Keep the full tank length, the inlet pipe and the outlet weir in frame.",
+      "shot_intent": "Show solids separating from clearer water.",
+      "visual_continuity": "Same paved grey plant yard and overcast sky as the screening scene; water starts murky and becomes clearer near the surface; same concrete and steel materials.",
+      "negative_prompt": "people, text, labels, logos, foam, mud or sludge pouring from the pipe, solid clumps falling from above, solids rising"
+    },
+    {
+      "id": "scene_003",
+      "previous_scene_id": "scene_002",
+      "duration_seconds": 5,
+      "location_id": "PLANT",
+      "character_ids": [],
+      "prop_ids": [
+        "AERATION_TANK",
+        "AIR_DIFFUSERS"
+      ],
+      "action": "Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.",
+      "visual_description": "Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.",
+      "camera": {
+        "shot_type": "Medium cutaway",
+        "angle": "Eye level with the tank wall section",
+        "movement": "Slow lateral tracking along the tank",
+        "lens": "35 mm"
+      },
+      "continuity": {
+        "character_state": "No characters are present.",
+        "environment_state": "Same plant yard and daylight; aeration tank downstream of the settling tank.",
+        "required_start_state": "The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.",
+        "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation."
+      },
+      "blocking": "Keep the diffuser grid and the water surface in frame.",
+      "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+      "visual_continuity": "Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.",
+      "negative_prompt": "people, text, labels, logos, sludge bed, settled sludge, clear water, waterfall, outlet weir, fountain jets, separate vertical water columns"
+    }
+  ]
+}

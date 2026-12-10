@@ -1,0 +1,23 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "The same person as @mohan: identical face, hairstyle, skin tone, age and build; only the outfit and accessories are as described here. Stylised 3D animated cartoon character, Pixar-style feature film render, crisp sharp focus, soft studio lighting. Exactly one man, centred, standing alone facing the camera, full body head to shoes, plain light grey background. Mohan exactly as in the reference: same slim build, face, glasses, moustache and hair. He wears the same navy-blue formal shirt and charcoal-grey trousers, plus a yellow safety helmet, a fluorescent orange high-visibility safety vest with silver reflective stripes over the shirt, an employee ID card on a blue lanyard, black safety shoes. Avoid: duplicate person, second figure, back view, side view, text, watermark, photorealistic, overweight, chubby, beard, blurry.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_3070a5b3\\rv_cd24566ba7\\image.png",
+        "tag": "mohan",
+        "sha256": "c3a3eeba79f60a2a6afb846da26bf97cf4b068fa70157e59ec4e80ae8cf03098"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T06:52:49.734324+00:00",
+  "status": "completed",
+  "task_id": "8b5e332d-c78f-4ddb-9241-9d31105474e7",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+  "completed_at_utc": "2026-12-03T06:53:16.714846+00:00"
+}

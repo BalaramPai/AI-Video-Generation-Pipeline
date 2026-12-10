@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261126T171827Z_488bb9ff",
+  "created_at": "2026-11-26T17:18:29.393820+00:00",
+  "provider": "runway",
+  "model": "kling3.0_standard",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\storyboard.json",
+  "storyboard_sha256": "e42c48b21022dcbdf5b091cd9e334783fa7b31b64de952e23e4215217fe86665",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_004",
+      "genre": "process_explainer",
+      "objective": "A glossy yellow film of oil and grease spreads slowly across the surface of the second compartment and thickens downward into a smooth yellow FOG layer, while the water level stays at the top and the murky brown liquid below stays still",
+      "visual_content": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: Oil and grease rise.",
+      "object_relationships": [
+        "Second compartment: Yellow FOG layer over blue water above brown sludge"
+      ],
+      "object_ids": [
+        "COMP2"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the whole cutaway, every pipe and every label in frame and in place.",
+        "people, camera movement, extra pipes, rearranged labels, changed text"
+      ],
+      "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "The second compartment has murky water above a brown sludge layer, with no oil layer yet.",
+        "ending_state": "A thick, smooth yellow FOG layer floats at the top of the second compartment, above the same murky brown liquid and the brown sludge layer. The other compartments stay exactly as they are."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_004",
+        "duration_seconds": 6.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 4: Oil and grease rise.",
+        "narrative_action": "A glossy yellow film of oil and grease spreads slowly across the surface of the second compartment and thickens downward into a smooth yellow FOG layer, while the water level stays at the top and the murky brown liquid below stays still",
+        "visual_constraints": [
+          "Keep the whole cutaway, every pipe and every label in frame and in place.",
+          "people, camera movement, extra pipes, rearranged labels, changed text"
+        ],
+        "shot_intent": "Show the lighter oil and grease rising to the surface.",
+        "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+        "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+        "genre": "process_explainer",
+        "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image; Photorealistic 3D technical cutaway illustration",
+        "environment": {
+          "entity_id": "INTERCEPTOR",
+          "name": "Grease interceptor cutaway",
+          "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+          "visual_style": "Photorealistic 3D technical cutaway illustration",
+          "lighting": "Even, soft studio lighting on a white background"
+        },
+        "camera": {
+          "shot_type": "Wide, the whole cutaway in frame",
+          "angle": "Straight-on side elevation",
+          "movement": "Locked-off camera",
+          "lens": "50 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Even, soft studio lighting on a white background"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "The second compartment has murky water above a brown sludge layer, with no oil layer yet.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "A thick, smooth yellow FOG layer floats at the top of the second compartment, above the same murky brown liquid and the brown sludge layer. The other compartments stay exactly as they are.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "INTERCEPTOR",
+            "name": "Grease interceptor cutaway",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+              "visual_style": "Photorealistic 3D technical cutaway illustration",
+              "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "COMP2",
+            "name": "Second compartment",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Middle compartment with a yellow FOG layer on top and brown sludge at the bottom",
+              "continuity_anchor": "Yellow FOG layer over blue water above brown sludge"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_not_recognized",
+            "message": "No registered operation was found in the scene action; the natural-language action remains for review.",
+            "action_id": null,
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\reference\\run_20261126T171827Z_472511b6",
+  "asset_registry_project_id": "proj_fcddbb2372",
+  "registered_scene_contexts": {
+    "scene_004": "Registered scene objects: INTERCEPTOR is Grease interceptor cutaway (The same labelled cutaway as the reference image, seen straight on.); COMP2 is Second compartment (Yellow FOG layer over blue water above brown sludge)"
+  },
+  "scenes": {
+    "scene_004": {
+      "scene_id": "scene_004",
+      "status": "completed",
+      "provider": "runway",
+      "model": "kling3.0_standard",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "video.render"
+        ],
+        "capabilities_used": [
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo",
+          "ffmpeg",
+          "blender"
+        ]
+      },
+      "requested_duration_seconds": 6,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "The locked-off camera remains perfectly still as a glossy yellow film of oil and grease spreads slowly across the surface of the second compartment and thickens downward into a smooth yellow FOG layer, while the water level stays at the top and the murky brown liquid below stays still. By the end of the shot, a thick, smooth yellow FOG layer floats at the top of the second compartment, above the same murky brown liquid and the brown sludge layer. The other compartments stay exactly as they are. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "5f05a0c0e7e6eccd8bc6a58657bb804c06c1ff720ea005f7c0000abc3096950b",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001.mp4",
+          "sha256": "b2dbfe7a5fb0b4bdcfdeedfc4119f5f06eda5e745422a8a2b6de55f545802e40",
+          "provider": "runway",
+          "provider_task_id": "e82ff3b5-c2fe-48f4-9d84-18ee0d3136e8",
+          "created_at_utc": "2026-11-26T17:19:55.548511+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001.mp4",
+      "active_video_sha256": "b2dbfe7a5fb0b4bdcfdeedfc4119f5f06eda5e745422a8a2b6de55f545802e40",
+      "is_stale": true,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "kling3.0_standard",
+        "promptText": "The locked-off camera remains perfectly still as a glossy yellow film of oil and grease spreads slowly across the surface of the second compartment and thickens downward into a smooth yellow FOG layer, while the water level stays at the top and the murky brown liquid below stays still. By the end of the shot, a thick, smooth yellow FOG layer floats at the top of the second compartment, above the same murky brown liquid and the brown sludge layer. The other compartments stay exactly as they are. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "duration": 6,
+        "ratio": "1280:720",
+        "audio": false,
+        "promptImage": {
+          "sha256": "5f05a0c0e7e6eccd8bc6a58657bb804c06c1ff720ea005f7c0000abc3096950b",
+          "mime_type": "image/png",
+          "size_bytes": 624401,
+          "position": "first",
+          "last_frame_sha256": "27a53986eda447efc205f12eb976009d2a614dffecf00f4625b635beccb90668"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "e82ff3b5-c2fe-48f4-9d84-18ee0d3136e8",
+      "video_estimated_cost_credits": 54,
+      "video_final_cost_credits": 54,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\reference\\run_20261126T171827Z_472511b6",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\reference\\run_20261126T171827Z_472511b6\\scene_001_reference.png",
+        "sha256": "5f05a0c0e7e6eccd8bc6a58657bb804c06c1ff720ea005f7c0000abc3096950b",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "b2dbfe7a5fb0b4bdcfdeedfc4119f5f06eda5e745422a8a2b6de55f545802e40",
+      "asset_ids": {
+        "first_frame": "asset_60b5bfb9b5df4804b5a2305736596c42",
+        "video": "asset_0b791d3d6c6247659e80d9bcd05677f2"
+      },
+      "stale_reason": "An approved scene reference changed."
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\final_video.mp4",
+    "sha256": "0e3cab1302c8305450b772741496e2e73b9faf91f9c75e06c0259a29e9686e5f",
+    "size_bytes": 533866
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_b8ffe6ede8ce4fe096c1197be6358585",
+        "run_id": "run_20261126T171827Z_488bb9ff",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-26T17:19:56.349709+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_004": {
+            "scene_id": "scene_004",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-26T17:19:56.532492+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_b8ffe6ede8ce4fe096c1197be6358585",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_488bb9ffa583493f8141cee5fd1584a1",
+    "run_id": "run_20261126T171827Z_488bb9ff",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\clips\\clip_083b273a\\generations\\gen_f3992537ff\\run_20261126T171827Z_488bb9ff",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-26T17:18:27.803680Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-26T17:18:27.803704Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-26T17:18:27.803708Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-26T17:18:27.831535Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-26T17:18:27.843480Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-26T17:19:56.320279Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-26T17:19:56.545134Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-26T17:19:57.005561Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_004": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_004": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-26T17:18:29.404201Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-26T17:19:56.293677Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-26T17:18:27.831516Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  },
+  "potentially_stale_scenes": [
+    "scene_004"
+  ],
+  "final_composition_is_stale": true
+}

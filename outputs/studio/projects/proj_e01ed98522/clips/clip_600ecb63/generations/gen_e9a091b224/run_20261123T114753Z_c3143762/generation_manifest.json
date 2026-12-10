@@ -1,0 +1,461 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261123T114753Z_c3143762",
+  "created_at": "2026-11-23T11:47:57.347867+00:00",
+  "provider": "runway",
+  "model": "grok_imagine_1_5",
+  "storyboard_snapshot": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\storyboard.json",
+  "storyboard_sha256": "ce1a3114e1300fde026e98ac3158bb0ca3f25a53de95562bce7e41458548b0b2",
+  "scene_execution_plans": [
+    {
+      "scene_id": "scene_003",
+      "genre": "process_explainer",
+      "objective": "Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.",
+      "visual_content": "Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.",
+      "object_relationships": [
+        "Aeration tank: Grey concrete tank matching the settling tank",
+        "Air diffusers: Grid of disc diffusers on the aeration tank floor releasing fine bubbles"
+      ],
+      "object_ids": [
+        "AERATION_TANK",
+        "AIR_DIFFUSERS"
+      ],
+      "character_requirements": [],
+      "camera_requirements": {
+        "shot_type": "Medium cutaway",
+        "angle": "Eye level with the tank wall section",
+        "movement": "Slow lateral tracking along the tank",
+        "lens": "35 mm"
+      },
+      "motion_requirements": [],
+      "geometry_requirements": [],
+      "physical_constraints": [
+        "Keep the diffuser grid and the water surface in frame.",
+        "people, text, labels, logos, sludge bed, settled sludge, clear water, waterfall, outlet weir, fountain jets, separate vertical water columns"
+      ],
+      "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+      "continuity_requirements": {
+        "previous_scene_id": null,
+        "starting_state": "The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.",
+        "ending_state": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation."
+      },
+      "reference_requirements": [],
+      "required_reference_capabilities": [],
+      "duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "required_capabilities": [
+        "camera.prompted_motion",
+        "video.render"
+      ],
+      "backend_configuration": {},
+      "preferred_reference_backend": null,
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo"
+        ]
+      },
+      "auxiliary_routes": {},
+      "layer_routes": {},
+      "registered_visual_context": "Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); AERATION_TANK is Aeration tank (Grey concrete tank matching the settling tank); AIR_DIFFUSERS is Air diffusers (Grid of disc diffusers on the aeration tank floor releasing fine bubbles)",
+      "scene_specification": {
+        "schema_version": 1,
+        "scene_id": "scene_003",
+        "duration_seconds": 5.0,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frame_rate": 24,
+        "visual_description": "Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.",
+        "narrative_action": "Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.",
+        "visual_constraints": [
+          "Keep the diffuser grid and the water surface in frame.",
+          "people, text, labels, logos, sludge bed, settled sludge, clear water, waterfall, outlet weir, fountain jets, separate vertical water columns"
+        ],
+        "shot_intent": "Show air bubbles oxygenating and mixing the water.",
+        "visual_continuity": "Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.",
+        "negative_prompt": "people, text, labels, logos, sludge bed, settled sludge, clear water, waterfall, outlet weir, fountain jets, separate vertical water columns",
+        "genre": "process_explainer",
+        "visual_style": "Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale; Clean industrial 3D cutaway, grey concrete and galvanised steel",
+        "environment": {
+          "entity_id": "PLANT",
+          "name": "Wastewater treatment plant process line",
+          "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+          "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+          "lighting": "Soft overcast daylight"
+        },
+        "camera": {
+          "shot_type": "Medium cutaway",
+          "angle": "Eye level with the tank wall section",
+          "movement": "Slow lateral tracking along the tank",
+          "lens": "35 mm",
+          "position": null,
+          "target": null,
+          "lens_mm": null
+        },
+        "lighting": {
+          "description": "Soft overcast daylight"
+        },
+        "dependencies": [],
+        "entry_state": {
+          "summary": "The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.",
+          "entity_states": {}
+        },
+        "exit_state": {
+          "summary": "The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.",
+          "entity_states": {}
+        },
+        "entities": [
+          {
+            "entity_id": "PLANT",
+            "name": "Wastewater treatment plant process line",
+            "entity_type": "environment",
+            "visual_properties": {
+              "description": "Outdoor concrete treatment units connected in a straight process line on a paved yard.",
+              "visual_style": "Clean industrial 3D cutaway, grey concrete and galvanised steel",
+              "continuity_anchor": "Grey concrete units with galvanised steel fittings under overcast daylight."
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "AERATION_TANK",
+            "name": "Aeration tank",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Deep open concrete tank holding greyish-brown mixed liquor",
+              "continuity_anchor": "Grey concrete tank matching the settling tank"
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          },
+          {
+            "entity_id": "AIR_DIFFUSERS",
+            "name": "Air diffusers",
+            "entity_type": "object",
+            "visual_properties": {
+              "description": "Grid of disc diffusers on the aeration tank floor releasing fine bubbles",
+              "continuity_anchor": ""
+            },
+            "initial_state": {},
+            "position": null,
+            "orientation": null,
+            "dimensions": null,
+            "shape": null,
+            "appearance": {},
+            "asset_uri": null,
+            "relationships": []
+          }
+        ],
+        "actions": [
+          {
+            "action_id": "scene_003.action-1",
+            "operation": "rise",
+            "sequence_order": 0,
+            "start_time_seconds": null,
+            "end_time_seconds": null,
+            "duration_seconds": null,
+            "target_entity_id": null,
+            "source_entity_id": null,
+            "destination_entity_id": null,
+            "parameters": {},
+            "easing": null,
+            "execution_mode": "sequential",
+            "parallel_group": null,
+            "dependencies": [],
+            "preconditions": [],
+            "postconditions": [],
+            "expected_result": {}
+          }
+        ],
+        "layers": [],
+        "issues": [
+          {
+            "severity": "warning",
+            "code": "action_target_ambiguous",
+            "message": "Could not reliably identify the target entity for operation 'rise'; confirm it before deterministic execution.",
+            "action_id": "scene_003.action-1",
+            "entity_id": null
+          },
+          {
+            "severity": "warning",
+            "code": "action_timing_unspecified",
+            "message": "Operation 'rise' has no explicit timing; the compiler did not invent keyframe times.",
+            "action_id": "scene_003.action-1",
+            "entity_id": null
+          }
+        ],
+        "execution_status": "review_required"
+      }
+    }
+  ],
+  "scene_reference_source_run": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\reference\\run_20261123T114753Z_6f976970",
+  "asset_registry_project_id": "proj_e01ed98522",
+  "registered_scene_contexts": {
+    "scene_003": "Registered scene objects: PLANT is Wastewater treatment plant process line (Grey concrete units with galvanised steel fittings under overcast daylight.); AERATION_TANK is Aeration tank (Grey concrete tank matching the settling tank); AIR_DIFFUSERS is Air diffusers (Grid of disc diffusers on the aeration tank floor releasing fine bubbles)"
+  },
+  "scenes": {
+    "scene_003": {
+      "scene_id": "scene_003",
+      "status": "completed",
+      "provider": "runway",
+      "model": "grok_imagine_1_5",
+      "backend_route": {
+        "backend_id": "runway",
+        "backend_type": "video",
+        "required_capabilities": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "capabilities_used": [
+          "camera.prompted_motion",
+          "video.render"
+        ],
+        "reason": "Selected by explicit scene backend override.",
+        "alternatives": [
+          "veo"
+        ]
+      },
+      "requested_duration_seconds": 5,
+      "aspect_ratio": "16:9",
+      "image_prompt": null,
+      "image_prompt_path": null,
+      "video_prompt": "Subject lock: same Aeration tank, Air diffusers; preserve its shape and appearance throughout the shot. Starting state: The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.. Action: Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.. Ending state: The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.. Camera: Medium cutaway, Eye level with the tank wall section, Slow lateral tracking along the tank. Props: Aeration tank; Air diffusers. No extra or duplicate props. Blocking: Keep the diffuser grid and the water surface in frame. Lens: 35 mm. Avoid: No people; No text; No labels; No logos; No sludge bed; No settled sludge; No clear water; No waterfall; No outlet weir; No fountain jets; No separate vertical water columns Visual: Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.. Relevant props: Deep open concrete tank holding greyish-brown mixed liquor, Grey concrete tank matching the settling tank, Grid of disc diffusers on the aeration tank floor releasing fine bubbles. Subject state: No characters are present.. Environment: Same plant yard and daylight; aeration tank downstream of the settling tank.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show air bubbles oxygenating and mixing the water.. Visual continuity: Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+      "video_prompt_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001_video_prompt.txt",
+      "first_frame_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001_first_frame.png",
+      "first_frame_image_sha256": "0b33e7b18d7594d9121fb2ed581b686cc0b1b30ff5e8e4f469e5b71d9c8d80e2",
+      "previous_scene_id": null,
+      "depends_on_scene_ids": [],
+      "video_versions": [
+        {
+          "version": 1,
+          "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001.mp4",
+          "sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+          "provider": "runway",
+          "provider_task_id": "23e4d1e4-b3e7-4f7b-851f-c5f63115be57",
+          "created_at_utc": "2026-11-23T11:48:36.754474+00:00",
+          "status": "completed"
+        }
+      ],
+      "active_video_version": 1,
+      "active_video_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001.mp4",
+      "active_video_sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+      "is_stale": false,
+      "selected_previous_scene_frame": null,
+      "provider_request_parameters": {
+        "model": "grok_imagine_1_5",
+        "promptText": "Subject lock: same Aeration tank, Air diffusers; preserve its shape and appearance throughout the shot. Starting state: The aeration tank is full of calm, opaque greyish-brown mixed liquor; the floor diffusers are idle and no sludge layer is present.. Action: Fine air bubbles start to rise from the floor diffusers, quickly becoming dense curtains of bubbles; the greyish-brown water begins to roll and circulate through the whole tank, and the surface boils with turbulence as oxygen mixes in.. Ending state: The aeration tank is fully mixed, with dense rising bubbles and continuous circulation.. Camera: Medium cutaway, Eye level with the tank wall section, Slow lateral tracking along the tank. Props: Aeration tank; Air diffusers. No extra or duplicate props. Blocking: Keep the diffuser grid and the water surface in frame. Lens: 35 mm. Avoid: No people; No text; No labels; No logos; No sludge bed; No settled sludge; No clear water; No waterfall; No outlet weir; No fountain jets; No separate vertical water columns Visual: Side cutaway of a deep concrete aeration tank full of opaque greyish-brown mixed liquor; dense clouds of fine bubbles rise from a grid of floor diffusers and the whole tank churns in a rolling circulation with a bubbling, turbulent surface.. Relevant props: Deep open concrete tank holding greyish-brown mixed liquor, Grey concrete tank matching the settling tank, Grid of disc diffusers on the aeration tank floor releasing fine bubbles. Subject state: No characters are present.. Environment: Same plant yard and daylight; aeration tank downstream of the settling tank.. Location and light: Wastewater treatment plant process line, Soft overcast daylight. Visual style: Clean industrial 3D cutaway of a municipal wastewater treatment plant; grey concrete, galvanised steel, muted brown wastewater becoming clearer; soft overcast daylight; schematic, not to scale. Shot intent: Show air bubbles oxygenating and mixing the water.. Visual continuity: Same paved grey plant yard and overcast sky as the earlier scenes; same concrete and steel materials; the water is opaque greyish-brown mixed liquor throughout.. Preserve the subject's shape, components, lighting, and composition; animate only this action naturally.",
+        "duration": 5,
+        "resolution": "720p",
+        "promptImage": {
+          "sha256": "0b33e7b18d7594d9121fb2ed581b686cc0b1b30ff5e8e4f469e5b71d9c8d80e2",
+          "mime_type": "image/png",
+          "size_bytes": 1002139,
+          "position": "first"
+        }
+      },
+      "image_provider": "scene_reference",
+      "image_model": null,
+      "image_provider_task_id": null,
+      "image_provider_request_parameters": null,
+      "image_estimated_cost_credits": null,
+      "image_final_cost_credits": null,
+      "provider_task_id": "23e4d1e4-b3e7-4f7b-851f-c5f63115be57",
+      "video_estimated_cost_credits": 81,
+      "video_final_cost_credits": 81,
+      "returned_video_clip": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001.mp4",
+      "diagnostics_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001_generation.json",
+      "image_approval_status": "approved",
+      "scene_reference": {
+        "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\reference\\run_20261123T114753Z_6f976970",
+        "version": 1,
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\reference\\run_20261123T114753Z_6f976970\\scene_001_reference.png",
+        "sha256": "0b33e7b18d7594d9121fb2ed581b686cc0b1b30ff5e8e4f469e5b71d9c8d80e2",
+        "approval_status": "approved"
+      },
+      "scene_image_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\scene_001.png",
+      "first_frame_image_format": "PNG",
+      "first_frame_image_dimensions": [
+        1280,
+        720
+      ],
+      "image_review_status": "approved",
+      "video_clip_sha256": "200c2ba033c484e79d612fa90845d09e163630769806dacdfea5bb09b0e93637",
+      "asset_ids": {
+        "first_frame": "asset_714f77fab62642538c52974d24949a17",
+        "video": "asset_9e917a9203a844cc9e4d8fce36a2726f"
+      }
+    }
+  },
+  "final_composition": {
+    "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\final_video.mp4",
+    "sha256": "9d63c999372077de7a0e0f416648c6cb6039a089f65d26198b6859346e6143e6",
+    "size_bytes": 8436508
+  },
+  "validation": {
+    "schema_version": 1,
+    "attempts": [
+      {
+        "validation_id": "validation_21948a7f46cd49d29a4112058579abd8",
+        "run_id": "run_20261123T114753Z_c3143762",
+        "mode": "deterministic",
+        "status": "validated",
+        "created_at": "2026-11-23T11:48:37.507570+00:00",
+        "configuration": {
+          "sampling": {
+            "strategy": "first_last",
+            "timestamps_seconds": [],
+            "interval_seconds": null,
+            "max_frames": 8
+          },
+          "analyzer_provider": null,
+          "analyzer_model": null
+        },
+        "scene_results": {
+          "scene_003": {
+            "scene_id": "scene_003",
+            "status": "validated",
+            "finding_ids": [],
+            "sampled_frame_ids": [],
+            "skipped_checks": []
+          }
+        },
+        "finding_ids": [],
+        "sampled_frame_ids": [],
+        "completed_at": "2026-11-23T11:48:38.417642+00:00",
+        "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\visual_validation_report_v001.md"
+      }
+    ],
+    "findings": [],
+    "sampled_frames": [],
+    "regeneration_requests": [],
+    "comparisons": [],
+    "latest_validation_id": "validation_21948a7f46cd49d29a4112058579abd8",
+    "status": "validated",
+    "summary": {
+      "scene_count": 1,
+      "finding_count": 0,
+      "status_counts": {
+        "validated": 1,
+        "validated_with_warnings": 0,
+        "requires_review": 0,
+        "failed_validation": 0,
+        "not_validated": 0
+      }
+    },
+    "report_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762\\visual_validation_report_v001.md"
+  },
+  "status": "completed",
+  "workflow": {
+    "workflow_id": "workflow_c3143762d6ff47e2bf4f7468562ef072",
+    "run_id": "run_20261123T114753Z_c3143762",
+    "status": "COMPLETED",
+    "run_directory": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_e01ed98522\\clips\\clip_600ecb63\\generations\\gen_e9a091b224\\run_20261123T114753Z_c3143762",
+    "history": [
+      {
+        "status": "CREATED",
+        "timestamp": "2026-11-23T11:47:54.042630Z",
+        "actor": "system",
+        "reason": "Workflow plan created."
+      },
+      {
+        "status": "PLANNING",
+        "timestamp": "2026-11-23T11:47:54.042655Z",
+        "actor": "system",
+        "reason": "Dry-run planning and configuration preflight started."
+      },
+      {
+        "status": "AWAITING_APPROVAL",
+        "timestamp": "2026-11-23T11:47:54.042660Z",
+        "actor": "system",
+        "reason": "Execution plan requires human approval."
+      },
+      {
+        "status": "READY",
+        "timestamp": "2026-11-23T11:47:54.063174Z",
+        "actor": "studio-user",
+        "reason": "Explicit Generate action in the studio UI."
+      },
+      {
+        "status": "EXECUTING",
+        "timestamp": "2026-11-23T11:47:54.075839Z",
+        "actor": "system",
+        "reason": "User explicitly started workflow execution."
+      },
+      {
+        "status": "VALIDATING",
+        "timestamp": "2026-11-23T11:48:37.480216Z",
+        "actor": "system",
+        "reason": "Scene outputs are entering validation."
+      },
+      {
+        "status": "COMPOSING",
+        "timestamp": "2026-11-23T11:48:38.433536Z",
+        "actor": "system",
+        "reason": "All required validations passed approval."
+      },
+      {
+        "status": "COMPLETED",
+        "timestamp": "2026-11-23T11:48:40.287256Z",
+        "actor": "system",
+        "reason": "Final composition completed."
+      }
+    ],
+    "scene_states": {
+      "scene_003": "COMPLETED"
+    },
+    "scene_history": {
+      "scene_003": [
+        {
+          "status": "EXECUTING",
+          "timestamp": "2026-11-23T11:47:57.358774Z",
+          "reason": "Existing pipeline started this scene.",
+          "attempt": 1
+        },
+        {
+          "status": "COMPLETED",
+          "timestamp": "2026-11-23T11:48:37.461826Z",
+          "reason": "Existing pipeline recorded the output as completed.",
+          "attempt": 1
+        }
+      ]
+    },
+    "plan_approval": {
+      "status": "approved",
+      "reviewer": "studio-user",
+      "reason": "Explicit Generate action in the studio UI.",
+      "decided_at": "2026-11-23T11:47:54.063141Z"
+    },
+    "final_approval": {
+      "status": "pending",
+      "reviewer": null,
+      "reason": null,
+      "decided_at": null
+    },
+    "requires_final_approval": false,
+    "error": null
+  }
+}

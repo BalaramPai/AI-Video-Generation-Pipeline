@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul is Rahul; @guard is Security guard. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that it shows: Rahul stands at the cabin window holding his ID card out to the guard, who reaches for it. Keep the camera framing, composition, background, every text label, colours, lighting and visual style exactly the same; change only what this new state requires.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_a9e3ca67\\rv_25b05be303\\image.png",
+        "tag": "start",
+        "sha256": "1e92d90857f0131510fcb7571810940094abf6dcaaa491c262488154e6d5c798"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c59d2603\\rv_3692c798cd\\upload.png",
+        "tag": "rahul",
+        "sha256": "e04b73ed8d21defeb02d02c81204c595a818961469da7a4934763bedd5f602f8"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_65fb0059\\rv_60bc8269f2\\image.png",
+        "tag": "guard",
+        "sha256": "e6bb8ca22367cf7d6e1824f5e2596b9b934d13e690dd459cfdeed2f998a4d5e6"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:03:15.937380+00:00",
+  "status": "completed",
+  "task_id": "df0b44ad-881b-4ac8-bcab-d5e46a349ced",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_c05bd3db\\rv_b572c6e297\\image.png",
+  "completed_at_utc": "2026-12-03T07:03:49.151409+00:00"
+}

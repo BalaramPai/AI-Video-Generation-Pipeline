@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that Rahul and Mohan have stopped walking a few steps before the puddle. Rahul points down and forward at the puddle on the floor in front of him with his arm extended towards it, looking at it; Mohan stands beside him, looking at the puddle and nodding. Keep the camera position and framing, the puddle, the walkway, the racks, colours, lighting, 3D animated style and both characters' faces and clothes exactly the same.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_d2ba3db2\\rv_68023c0600\\image.png",
+        "tag": "start",
+        "sha256": "eb0653e9fa9874abdd839e32b63e60a822e9336ec26312f5340bda5c829c21f8"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:09:30.731382+00:00",
+  "status": "completed",
+  "task_id": "79ab53c9-79df-4060-9d0b-7c58dba32357",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_ae02d2f4\\rv_667d36ad2d\\image.png",
+  "completed_at_utc": "2026-12-03T07:10:09.308643+00:00"
+}

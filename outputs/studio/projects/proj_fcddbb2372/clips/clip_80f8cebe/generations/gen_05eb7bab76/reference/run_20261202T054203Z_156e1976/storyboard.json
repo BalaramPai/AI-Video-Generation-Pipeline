@@ -1,0 +1,99 @@
+{
+  "video_type": "process_explainer",
+  "genre_config": {
+    "color_palette": [
+      "concrete grey",
+      "brushed steel",
+      "murky brown wastewater",
+      "yellow FOG layer",
+      "dark-brown sludge",
+      "cleaner blue-green water",
+      "bright clear light-blue clean water",
+      "blue arrows"
+    ],
+    "scene_planning": {
+      "scene_008": {
+        "video_prompt": "The locked-off camera remains perfectly still as murky brown wastewater pours down from the bottom of the inlet tee on the left into the empty first compartment and fills it from the bottom up until it is full, while the clean stream keeps flowing steadily out of the outlet tee on the right and the second and third compartments stay full. By the end of the shot, all three compartments are full: murky brown in the first, clear blue-green in the second, clean light-blue in the third, with clean water flowing out of the outlet tee. Continuous, seamless shot. Visual style throughout: clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background.",
+        "last_frame_image": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_fcddbb2372\\references\\ref_678ffac7\\rv_7ffea68b6a\\upload.png"
+      }
+    },
+    "project_id": "proj_fcddbb2372"
+  },
+  "project": {
+    "title": "How a Grease Interceptor Works (step by step)",
+    "description": "Six clips that fill the grease interceptor step by step, each animated between two keyframes: empty tank, compartment 1 dirty, compartment 2 dirty, sedimentation, oil and grease rising, compartment 2 clearing, compartment 3 clean.",
+    "duration_seconds": 6,
+    "aspect_ratio": "16:9",
+    "visual_style": "Clean photorealistic 3D technical cutaway illustration of a three-compartment grease interceptor on a plain white background; grey concrete walls, brushed steel pipes, blue direction arrows and dark text labels exactly as in the reference image"
+  },
+  "characters": [],
+  "locations": [
+    {
+      "id": "INTERCEPTOR",
+      "name": "Grease interceptor cutaway",
+      "description": "Side cutaway of a long concrete three-compartment grease interceptor: inlet tee, two transfer tees, skimmer belt over the middle compartment, oil collection box and outlet tee, with a sludge hopper and screw pump underneath.",
+      "lighting": "Even, soft studio lighting on a white background",
+      "visual_style": "Photorealistic 3D technical cutaway illustration",
+      "continuity_anchor": "The same labelled cutaway as the reference image, seen straight on."
+    }
+  ],
+  "props": [
+    {
+      "id": "COMP3",
+      "name": "Third compartment",
+      "description": "Right compartment holding clear light-blue clean water",
+      "continuity_anchor": "Bright clear blue water on the right"
+    },
+    {
+      "id": "OUTLET_TEE",
+      "name": "Outlet tee",
+      "description": "Steel tee leaving the right compartment through the wall",
+      "continuity_anchor": "Steel tee on the right wall with a blue outflow arrow"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "scene_008",
+      "previous_scene_id": null,
+      "duration_seconds": 6,
+      "location_id": "INTERCEPTOR",
+      "character_ids": [],
+      "prop_ids": [
+        "COMP3",
+        "OUTLET_TEE"
+      ],
+      "action": "Murky brown wastewater pours down from the bottom of the inlet tee on the left into the empty first compartment and fills it from the bottom up until it is full, while the clean stream keeps flowing steadily out of the outlet tee on the right and the second and third compartments stay full",
+      "dialogue": null,
+      "visual_description": "Straight-on view of the full labelled grease interceptor cutaway, as in the keyframe images. Step 8: The interceptor runs full: new wastewater in, clean water out.",
+      "camera": {
+        "shot_type": "Wide, the whole cutaway in frame",
+        "angle": "Straight-on side elevation",
+        "movement": "Locked-off camera",
+        "lens": "50 mm"
+      },
+      "continuity": {
+        "previous_scene_id": null,
+        "character_state": "No characters are present.",
+        "environment_state": "White background; the whole labelled cutaway stays in frame with the same layout.",
+        "required_start_state": "The first compartment is empty, the second and third compartments are full and clean water is flowing out of the outlet tee.",
+        "ending_state": "All three compartments are full: murky brown in the first, clear blue-green in the second, clean light-blue in the third, with clean water flowing out of the outlet tee.",
+        "expected_start": null,
+        "expected_end": null
+      },
+      "blocking": "Keep the whole cutaway, every pipe and every label in frame and in place.",
+      "shot_intent": "Show the interceptor in continuous operation with all three compartments full.",
+      "visual_continuity": "Identical cutaway, pipes, labels and white background in every clip; each clip ends exactly where the next begins.",
+      "negative_prompt": "people, camera movement, extra pipes, rearranged labels, changed text",
+      "initial_image_prompt_instructions": "",
+      "initial_image_negative_prompt": "",
+      "validation": {
+        "state_transition": "",
+        "object_requirements": [],
+        "required_asset_ids": [],
+        "sampling_strategy": "first_last",
+        "sample_timestamps_seconds": [],
+        "sample_interval_seconds": null
+      }
+    }
+  ]
+}

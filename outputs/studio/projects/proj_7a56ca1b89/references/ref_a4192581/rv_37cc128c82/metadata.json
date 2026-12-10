@@ -1,0 +1,33 @@
+{
+  "provider": "runway",
+  "model": "gen4_image",
+  "request_parameters": {
+    "model": "gen4_image",
+    "promptText": "@rahul_site is Rahul; @mohan_site is Mohan. Keep each person's face, hairstyle, skin tone, build and clothing exactly as in their reference; each person appears once. Edit the image @start so that it shows: Both stand still on the walkway; Mohan holds up an open palm towards Rahul, Rahul nods with the phone in his hand. Keep the camera framing, composition, background, every text label, colours, lighting and visual style exactly the same; change only what this new state requires.",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_cc734f9f\\rv_8887df45f6\\chained.png",
+        "tag": "start",
+        "sha256": "0df8da5a65bea916b349f17fca122c23591264840dd04b391674cdebb21325c3"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_6b9a7986\\rv_bfbe589d7c\\image.png",
+        "tag": "rahul_site",
+        "sha256": "4eb01508aa1b0df08ebb4a2b229c875dddb99578aaf53d129ab307ddda9ee22d"
+      },
+      {
+        "path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_31eacbaf\\rv_70fbd0218b\\image.png",
+        "tag": "mohan_site",
+        "sha256": "17f6a133e652868d208c66687100fc3fd20d60c0a5d0997d440f92fc7c6d6019"
+      }
+    ]
+  },
+  "submitted_at_utc": "2026-12-03T07:08:19.380176+00:00",
+  "status": "completed",
+  "task_id": "56d5b513-b36f-46d1-9d93-c526fe821fe7",
+  "estimated_cost_credits": 8,
+  "final_cost_credits": 8,
+  "output_path": "D:\\IOOLabs\\Ai_dev\\ai-video-pipeline\\outputs\\studio\\projects\\proj_7a56ca1b89\\references\\ref_a4192581\\rv_37cc128c82\\image.png",
+  "completed_at_utc": "2026-12-03T07:08:57.747683+00:00"
+}
